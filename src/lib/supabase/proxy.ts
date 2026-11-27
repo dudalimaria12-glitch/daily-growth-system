@@ -13,7 +13,15 @@ function isPublic(pathname: string) {
  */
 export async function updateSession(request: NextRequest) {
   const env = getSupabaseEnv();
-  const { pathname } = request.nextUrl;
+  const { pathname, searchParams } = request.nextUrl;
+
+  // Se o Supabase devolver o login para a raiz do site (Site URL), encaminha
+  // para a rota que troca o código pela sessão, em vez de perder o código.
+  if (pathname === "/" && (searchParams.has("code") || searchParams.has("error_description"))) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/auth/callback";
+    return NextResponse.redirect(url);
+  }
 
   if (!env) {
     if (pathname.startsWith("/configurar")) return NextResponse.next();
