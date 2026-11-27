@@ -1,0 +1,56 @@
+import {
+  BookOpen,
+  CalendarDays,
+  CalendarRange,
+  ClipboardCheck,
+  Compass,
+  FolderKanban,
+  Inbox,
+  LayoutGrid,
+  Settings,
+  Sun,
+  Target,
+  Wallet,
+  type LucideIcon,
+} from "lucide-react";
+
+export type NavItem = {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+  description: string;
+};
+
+/** As 10 telas da seção 4 do Documento Mestre, na ordem do menu. */
+export const NAV_ITEMS: NavItem[] = [
+  { href: "/hoje", label: "Hoje", icon: Sun, description: "Compromissos, Top 3 e próximos passos do dia." },
+  { href: "/semana", label: "Semana", icon: CalendarRange, description: "Tarefas, projetos ativos e agenda da semana." },
+  { href: "/inbox", label: "Inbox", icon: Inbox, description: "Captura rápida de tudo que ainda não foi organizado." },
+  { href: "/projetos", label: "Projetos", icon: FolderKanban, description: "Iniciativas com resultado definido, tarefas e prazo." },
+  { href: "/metas", label: "Metas", icon: Target, description: "Objetivos anuais, trimestrais e mensais." },
+  { href: "/minha-vida", label: "Minha vida", icon: Compass, description: "Suas áreas da vida, com metas e projetos de cada uma." },
+  { href: "/calendario", label: "Calendário", icon: CalendarDays, description: "Compromissos e blocos sincronizados com o Google Calendar." },
+  { href: "/financas", label: "Finanças", icon: Wallet, description: "Finanças pessoais e, separadas, as de cada negócio." },
+  { href: "/biblioteca", label: "Biblioteca", icon: BookOpen, description: "Materiais, referências, protocolos e aprendizados." },
+  { href: "/revisoes", label: "Revisões", icon: ClipboardCheck, description: "Revisões diária, semanal, mensal e anual." },
+];
+
+export const SETTINGS_ITEM: NavItem = {
+  href: "/configuracoes",
+  label: "Configurações",
+  icon: Settings,
+  description: "Conta, fuso horário, integrações e exportação.",
+};
+
+/** Barra inferior do celular: as 4 telas mais usadas + "Mais". */
+export const MOBILE_TABS: NavItem[] = [
+  NAV_ITEMS[0],
+  NAV_ITEMS[1],
+  NAV_ITEMS[2],
+  NAV_ITEMS[5],
+  { href: "/mais", label: "Mais", icon: LayoutGrid, description: "Todas as telas." },
+];
+
+export function findNavItem(href: string) {
+  return [...NAV_ITEMS, SETTINGS_ITEM].find((i) => i.href === href);
+}
