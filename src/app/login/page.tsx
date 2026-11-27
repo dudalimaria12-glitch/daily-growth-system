@@ -7,6 +7,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const params = await searchParams;
   const next = typeof params.next === "string" ? params.next : "/hoje";
   const failed = typeof params.erro === "string";
+  const detail = typeof params.detalhe === "string" ? params.detalhe.slice(0, 300) : null;
 
   return (
     <main className="flex min-h-dvh items-center justify-center px-4">
@@ -23,6 +24,9 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         {failed && (
           <p role="alert" className="mb-4 rounded-xl bg-danger-soft px-3 py-2 text-sm text-danger">
             Não foi possível entrar com o Google. Tente de novo.
+            {detail && (
+              <span className="mt-1 block break-words text-xs opacity-80">Motivo: {detail}</span>
+            )}
           </p>
         )}
 
