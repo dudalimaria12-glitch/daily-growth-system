@@ -50,12 +50,15 @@ na Etapa 3, vai servir para o Google Calendar.
    ID e a chave secreta e salve.
 5. No Supabase: **Authentication → URL Configuration**:
    - **Site URL**: o endereço da Vercel (passo 4), ex. `https://duda-os.vercel.app`.
-   - **Redirect URLs**: adicione
-     - `https://duda-os.vercel.app/auth/callback`
-     - `http://localhost:3000/auth/callback` (para testar no computador)
+   - **Redirect URLs**: adicione (com os dois asteriscos no fim)
+     - `https://duda-os.vercel.app/**`
+     - `http://localhost:3000/**` (para testar no computador)
 6. Recomendado, já que o app é só seu: em **Authentication → Sign In / Providers**,
-   desligue **Allow new users to sign up** depois do seu primeiro login. Assim
-   ninguém mais consegue criar conta.
+   desligue **Allow new users to sign up** só **depois** do seu primeiro login
+   (antes disso ele bloquearia você também). Assim ninguém mais consegue criar conta.
+7. Enquanto o app estiver em modo "Teste" no Google, adicione o seu e-mail em
+   **Google Auth Platform → Público-alvo → Usuários de teste**. A publicação
+   ("Em produção") exige a página de Branding completa e fica para a Etapa 3.
 
 ## 4. Publicar na Vercel
 
@@ -97,5 +100,6 @@ build de produção (`npm run build && npm start`).
 | --- | --- |
 | Abre a tela "Falta ligar o banco de dados" | Variáveis do Supabase ausentes ou sem redeploy depois de cadastrá-las. |
 | Erro `redirect_uri_mismatch` no Google | A URI do passo 3.3 não é exatamente `https://xxxx.supabase.co/auth/v1/callback`. |
-| Volta para o login depois de escolher a conta | O endereço do app não está em **Redirect URLs** do Supabase (passo 3.5). |
+| Volta para o login depois de escolher a conta | O endereço do app não está em **Redirect URLs** do Supabase (passo 3.5). A tela de login mostra o motivo exato devolvido pelo Supabase. |
+| Depois do Google, abre `localhost:3000` | A **Site URL** do Supabase ainda está como `http://localhost:3000`. |
 | "Minha vida" vazia | A migração do passo 2 foi aplicada depois do primeiro login. Apague seu usuário em **Authentication → Users** e entre de novo: o perfil e as áreas são recriados. |
