@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sem conexão · Duda OS</title>
+    <style>
+      :root { color-scheme: light dark; --bg:#faf7f8; --fg:#231a20; --muted:#6e6168; --brand:#7e345c; }
+      @media (prefers-color-scheme: dark) { :root { --bg:#151114; --fg:#f3ecef; --muted:#b2a4ab; --brand:#e59bbf; } }
+      body { margin:0; min-height:100dvh; display:grid; place-items:center; background:var(--bg); color:var(--fg);
+             font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding:16px; }
+      main { max-width:22rem; text-align:center; }
+      img { border-radius:14px; }
+      p { color:var(--muted); line-height:1.5; }
+      button { margin-top:8px; border:0; border-radius:12px; padding:12px 20px; background:var(--brand); color:#fff; font:inherit; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/icons/icon-192.png" alt="" width="56" height="56" />
+      <h1>Sem conexão</h1>
+      <p>O Duda OS precisa de internet para carregar esta tela. Assim que a conexão voltar, é só tentar de novo.</p>
+      <button onclick="location.reload()">Tentar de novo</button>
+    </main>
+  </body>
+</html>

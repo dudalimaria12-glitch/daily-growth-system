@@ -1,0 +1,2 @@
+-- Sem dados de exemplo: as áreas padrão são criadas automaticamente no primeiro
+-- login (função public.handle_new_user na migração da Etapa 1).
