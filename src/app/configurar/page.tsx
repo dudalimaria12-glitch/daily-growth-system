@@ -12,7 +12,7 @@ export default function ConfigurarPage() {
       <h1 className="text-2xl font-semibold">Falta ligar o banco de dados</h1>
       <p className="text-muted">
         O app está rodando, mas ainda não sabe qual projeto do Supabase usar (a variável
-        está vazia ou com um endereço inválido). A URL deve ser como
+        está vazia ou com um endereço inválido). A URL deve ser como{" "}
         <code>https://SEU-PROJETO.supabase.co</code>. Preencha
         estas variáveis de ambiente (na Cloudflare ou no arquivo <code>.env.local</code>):
       </p>
