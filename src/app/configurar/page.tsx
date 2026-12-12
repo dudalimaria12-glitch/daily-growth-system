@@ -11,7 +11,9 @@ export default function ConfigurarPage() {
     <main className="mx-auto flex min-h-dvh max-w-lg flex-col justify-center gap-4 px-4 py-10">
       <h1 className="text-2xl font-semibold">Falta ligar o banco de dados</h1>
       <p className="text-muted">
-        O app está rodando, mas ainda não sabe qual projeto do Supabase usar. Preencha
+        O app está rodando, mas ainda não sabe qual projeto do Supabase usar (a variável
+        está vazia ou com um endereço inválido). A URL deve ser como
+        <code>https://SEU-PROJETO.supabase.co</code>. Preencha
         estas variáveis de ambiente (na Vercel ou no arquivo <code>.env.local</code>):
       </p>
       <ul className="list-disc space-y-1 pl-5 font-mono text-sm">
