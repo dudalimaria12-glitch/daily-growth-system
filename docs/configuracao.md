@@ -49,9 +49,9 @@ na Etapa 3, vai servir para o Google Calendar.
 4. No Supabase: **Authentication → Sign In / Providers → Google**: ative, cole o
    ID e a chave secreta e salve.
 5. No Supabase: **Authentication → URL Configuration**:
-   - **Site URL**: o endereço da Cloudflare (passo 4), ex. `https://duda-os.SEU-USUARIO.workers.dev`.
+   - **Site URL**: o endereço da Cloudflare (passo 4), ex. `https://daily-growth-system.SEU-USUARIO.workers.dev`.
    - **Redirect URLs**: adicione (com os dois asteriscos no fim)
-     - `https://duda-os.SEU-USUARIO.workers.dev/**`
+     - `https://daily-growth-system.SEU-USUARIO.workers.dev/**`
      - `http://localhost:3000/**` (para testar no computador)
 6. Recomendado, já que o app é só seu: em **Authentication → Sign In / Providers**,
    desligue **Allow new users to sign up** só **depois** do seu primeiro login
@@ -63,7 +63,7 @@ na Etapa 3, vai servir para o Google Calendar.
 ## 4. Publicar na Cloudflare
 
 O app roda como um Worker da Cloudflare (adaptador OpenNext). A configuração
-está em `wrangler.jsonc` e `open-next.config.ts`; o Worker se chama `duda-os`.
+está em `wrangler.jsonc` e `open-next.config.ts`; o Worker se chama `daily-growth-system`.
 
 1. Entre em <https://dash.cloudflare.com> e vá em **Workers e Pages → Criar →
    Importar um repositório** (Workers Builds). Conecte o GitHub e escolha
@@ -71,11 +71,11 @@ está em `wrangler.jsonc` e `open-next.config.ts`; o Worker se chama `duda-os`.
 2. Configuração do build:
    - **Comando de build**: `npx opennextjs-cloudflare build`
    - **Comando de deploy**: `npx opennextjs-cloudflare deploy`
-   - **Nome do projeto**: `duda-os` (tem que ser igual ao `name` do `wrangler.jsonc`).
+   - **Nome do projeto**: `daily-growth-system` (tem que ser igual ao `name` do `wrangler.jsonc`).
 3. Em **Variáveis de build** (as `NEXT_PUBLIC_` entram no app na hora do build), cadastre:
    - `NEXT_PUBLIC_SUPABASE_URL` = `https://SEU-PROJETO.supabase.co`
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
-   - `NEXT_PUBLIC_SITE_URL` = o endereço final (ex. `https://duda-os.SEU-USUARIO.workers.dev`)
+   - `NEXT_PUBLIC_SITE_URL` = o endereço final (ex. `https://daily-growth-system.SEU-USUARIO.workers.dev`)
 4. Salve e faça o deploy. Cada push na `main` publica de novo sozinho. Se mudar
    uma variável depois, rode um novo build (**Deployments → Retry build**).
 5. Volte ao passo 3.5 e coloque o endereço da Cloudflare como **Site URL** e nas

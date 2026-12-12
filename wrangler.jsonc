@@ -4,7 +4,7 @@
 	// Deploy: "npm run deploy" localmente, ou automático pela integração
 	// Workers Builds ligada ao GitHub (branch main).
 	"main": ".open-next/worker.js",
-	"name": "duda-os",
+	"name": "daily-growth-system",
 	"compatibility_date": "2026-12-01",
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
 	"assets": {
@@ -15,7 +15,7 @@
 		{
 			// Auto-referência usada pelo OpenNext; o nome tem que ser igual ao "name" acima.
 			"binding": "WORKER_SELF_REFERENCE",
-			"service": "duda-os"
+			"service": "daily-growth-system"
 		}
 	],
 	"observability": { "enabled": true }
