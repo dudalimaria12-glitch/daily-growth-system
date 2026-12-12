@@ -9,7 +9,7 @@ o código está organizado. Atualize este arquivo a cada etapa.
 Celular / computador (PWA)
         │  HTTPS
         ▼
-Next.js na Vercel ── proxy.ts renova a sessão e protege as telas
+Next.js na Cloudflare (Workers) ── proxy.ts renova a sessão e protege as telas
         │  @supabase/ssr (cookies httpOnly)
         ▼
 Supabase: Auth (Google) + Postgres com RLS (+ Storage e Cron nas próximas etapas)

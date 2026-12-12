@@ -1,0 +1,22 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Duda OS na Cloudflare (Workers + OpenNext).
+	// Deploy: "npm run deploy" localmente, ou automático pela integração
+	// Workers Builds ligada ao GitHub (branch main).
+	"main": ".open-next/worker.js",
+	"name": "duda-os",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// Auto-referência usada pelo OpenNext; o nome tem que ser igual ao "name" acima.
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "duda-os"
+		}
+	],
+	"observability": { "enabled": true }
+}

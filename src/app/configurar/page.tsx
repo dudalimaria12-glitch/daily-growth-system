@@ -14,7 +14,7 @@ export default function ConfigurarPage() {
         O app está rodando, mas ainda não sabe qual projeto do Supabase usar (a variável
         está vazia ou com um endereço inválido). A URL deve ser como
         <code>https://SEU-PROJETO.supabase.co</code>. Preencha
-        estas variáveis de ambiente (na Vercel ou no arquivo <code>.env.local</code>):
+        estas variáveis de ambiente (na Cloudflare ou no arquivo <code>.env.local</code>):
       </p>
       <ul className="list-disc space-y-1 pl-5 font-mono text-sm">
         <li>NEXT_PUBLIC_SUPABASE_URL</li>

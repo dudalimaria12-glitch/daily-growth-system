@@ -24,7 +24,7 @@ function clean(value: string | undefined) {
 }
 
 /**
- * Aceita os erros mais comuns ao cadastrar a URL na Vercel:
+ * Aceita os erros mais comuns ao cadastrar a URL na hospedagem:
  * - só o ID do projeto (ex.: "abcd1234...");
  * - sem "https://" (ex.: "abcd1234.supabase.co");
  * - com caminho no final (ex.: ".../rest/v1/" ou "/").

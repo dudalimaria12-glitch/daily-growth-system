@@ -11,7 +11,7 @@ Este repositório também abriga o **Duda OS**, o aplicativo pessoal de organiza
 - App web responsivo e instalável (PWA), em Next.js.
 - Banco de dados próprio (Postgres no Supabase), com segurança por linha.
 - Login com a conta Google.
-- Hospedagem na Vercel.
+- Hospedagem na Cloudflare (Workers, adaptador OpenNext).
 - O Notion é só referência e fonte de uma migração única; o app não depende dele.
 
 ### Estado atual: Etapa 1 (Fundação)
@@ -26,7 +26,7 @@ Este repositório também abriga o **Duda OS**, o aplicativo pessoal de organiza
 
 ### Documentação
 
-- [Configuração passo a passo](docs/configuracao.md): Supabase, login Google, Vercel e rodar localmente.
+- [Configuração passo a passo](docs/configuracao.md): Supabase, login Google, Cloudflare e rodar localmente.
 - [Arquitetura e decisões](docs/arquitetura.md).
 
 ### Comandos
