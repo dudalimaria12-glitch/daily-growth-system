@@ -84,3 +84,25 @@ Tabelas criadas: `profiles`, `areas`, `goals`, `projects`, `tasks`, `inbox_items
 - Redirecionamentos após o login só aceitam caminhos internos (evita open redirect).
 - O app é de uso individual: depois do primeiro login, desligar novos cadastros no Supabase.
 - Sem dados identificáveis de pacientes (regra do Documento Mestre).
+
+## Etapa 2 (dezembro de 2026): ferramentas das abas
+
+Migração `20261212000000_etapa2_ferramentas.sql` (idempotente, já aplicada no Supabase):
+`transactions`, `budgets`, `library_items`, `content_items`, `study_logs`, `habits`,
+`habit_logs`; `areas.template` (decide a ferramenta especial de cada área) e
+`contacts.stage`/`contacts.amount` (pipeline de patrocinadores e clientes).
+
+- Escritas por Server Actions em `src/lib/actions/*` (sempre com a usuária validada;
+  o RLS filtra por `user_id`). Exclusão = `deleted_at` (lixeira).
+- Telas: Hoje (Top 3, atrasadas, compromissos, hábitos), Semana, Inbox (converter em
+  tarefa/projeto/meta/biblioteca/despesa), Projetos e Metas (com detalhe), Minha vida
+  (página por área com a ferramenta do modelo), Calendário (mês + link para o Google
+  Agenda), Finanças (livros separados, orçamento, recorrentes, CSV), Biblioteca, Revisões
+  (diária/semanal/mensal/anual) e Configurações (senha e exportação JSON).
+- Ferramentas por área (`src/components/area-tools`): estudos (questões, revisão
+  espaçada, temas frágeis), conteúdo (pipeline ideia → publicado com métricas), contatos
+  (patrocinadores/clientes), hábitos, resumo financeiro e listas/checklists da biblioteca.
+- Login: Google **e** e-mail/senha (cadastro, recuperação de senha, `/auth/confirm`).
+  O "Confirm email" do Supabase está ligado: o envio padrão do Supabase só entrega para
+  e-mails da equipe do projeto e tem limite por hora; para abrir cadastro a outras pessoas,
+  configure um SMTP próprio em Authentication → Emails.

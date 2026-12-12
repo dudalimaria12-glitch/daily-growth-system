@@ -1,51 +1,69 @@
 import type { Metadata } from "next";
-import { signInWithGoogle } from "./actions";
+import Link from "next/link";
+import { AuthAlert, AuthShell, authButton, authInput } from "@/components/auth/auth-shell";
+import { SubmitButton } from "@/components/submit-button";
+import { signInWithGoogle, signInWithPassword } from "./actions";
 
 export const metadata: Metadata = { title: "Entrar" };
 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const params = await searchParams;
   const next = typeof params.next === "string" ? params.next : "/hoje";
-  const failed = typeof params.erro === "string";
+  const erro = typeof params.erro === "string" ? params.erro : null;
   const detail = typeof params.detalhe === "string" ? params.detalhe.slice(0, 300) : null;
+  const email = typeof params.email === "string" ? params.email.slice(0, 200) : "";
+  const aviso = params.aviso === "confirme";
 
   return (
-    <main className="flex min-h-dvh items-center justify-center px-4">
-      <div className="w-full max-w-sm rounded-3xl border border-line bg-surface p-8 shadow-sm">
-        <div className="mb-8 flex items-center gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icons/icon-192.png" alt="" width={44} height={44} className="rounded-xl" />
-          <div>
-            <h1 className="text-xl font-semibold">Duda OS</h1>
-            <p className="text-sm text-muted">Sua central da vida</p>
-          </div>
-        </div>
+    <AuthShell>
+      {aviso && (
+        <AuthAlert tone="ok">
+          Conta criada! Enviamos um link de confirmação para <strong>{email}</strong>. Abra o e-mail neste mesmo aparelho para ativar a conta.
+        </AuthAlert>
+      )}
+      {erro && (
+        <AuthAlert>
+          {erro === "senha" ? detail ?? "Não foi possível entrar." : "Não foi possível entrar com o Google. Tente de novo."}
+          {erro !== "senha" && detail && <span className="mt-1 block break-words text-xs opacity-80">Motivo: {detail}</span>}
+        </AuthAlert>
+      )}
 
-        {failed && (
-          <p role="alert" className="mb-4 rounded-xl bg-danger-soft px-3 py-2 text-sm text-danger">
-            Não foi possível entrar com o Google. Tente de novo.
-            {detail && (
-              <span className="mt-1 block break-words text-xs opacity-80">Motivo: {detail}</span>
-            )}
-          </p>
-        )}
+      <form action={signInWithGoogle}>
+        <input type="hidden" name="next" value={next} />
+        <SubmitButton className={authButton} pendingText="Abrindo o Google…">
+          <GoogleMark />
+          Entrar com Google
+        </SubmitButton>
+      </form>
 
-        <form action={signInWithGoogle}>
-          <input type="hidden" name="next" value={next} />
-          <button
-            type="submit"
-            className="flex w-full items-center justify-center gap-3 rounded-xl bg-brand px-4 py-3 font-medium text-on-brand transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-          >
-            <GoogleMark />
-            Entrar com Google
-          </button>
-        </form>
-
-        <p className="mt-6 text-xs leading-relaxed text-muted">
-          O login usa sua conta Google. O Duda OS nunca vê nem guarda sua senha.
-        </p>
+      <div className="my-5 flex items-center gap-3 text-xs text-muted">
+        <span className="h-px flex-1 bg-line" /> ou com e-mail <span className="h-px flex-1 bg-line" />
       </div>
-    </main>
+
+      <form action={signInWithPassword} className="grid gap-3">
+        <input type="hidden" name="next" value={next} />
+        <label className="grid gap-1 text-xs font-medium text-muted">
+          E-mail
+          <input type="email" name="email" required autoComplete="email" defaultValue={email} className={authInput} />
+        </label>
+        <label className="grid gap-1 text-xs font-medium text-muted">
+          Senha
+          <input type="password" name="password" required autoComplete="current-password" className={authInput} />
+        </label>
+        <SubmitButton className={authButton} pendingText="Entrando…">
+          Entrar
+        </SubmitButton>
+      </form>
+
+      <div className="mt-5 flex justify-between text-sm">
+        <Link href="/cadastro" className="font-medium text-brand">
+          Criar conta
+        </Link>
+        <Link href="/recuperar-senha" className="text-muted hover:text-fg">
+          Esqueci a senha
+        </Link>
+      </div>
+    </AuthShell>
   );
 }
 
