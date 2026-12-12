@@ -18,5 +18,12 @@
 			"service": "daily-growth-system"
 		}
 	],
-	"observability": { "enabled": true }
+	"observability": { "enabled": true },
+	// Valores públicos do Supabase (a chave "publishable" é feita para ir ao
+	// navegador; a segurança vem do RLS). Ficam aqui porque o deploy pelo
+	// wrangler apaga variáveis criadas só no painel da Cloudflare.
+	"vars": {
+		"NEXT_PUBLIC_SUPABASE_URL": "https://kmmfnigiulmrealcsqsc.supabase.co",
+		"NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_-IvvNFI5DWrtNh3u2kCbDg__KxO16sE"
+	}
 }
