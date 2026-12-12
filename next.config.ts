@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 // O Duda OS é um app 100% autenticado: toda tela depende da sessão da usuária.
 // Por isso deixamos o cache de componentes desligado e cada página é
@@ -39,3 +40,6 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+// Permite usar os recursos da Cloudflare (bindings) no `next dev`.
+initOpenNextCloudflareForDev();

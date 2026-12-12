@@ -1,9 +1,9 @@
 # Configuração do Duda OS
 
 Este guia liga o código às suas contas. Nenhuma senha ou chave vai para o
-GitHub: tudo fica nas configurações do Supabase, do Google Cloud e da Vercel.
+GitHub: tudo fica nas configurações do Supabase, do Google Cloud e da Cloudflare.
 
-Ordem: **1. Supabase → 2. Banco → 3. Google (login) → 4. Vercel → 5. Instalar no celular.**
+Ordem: **1. Supabase → 2. Banco → 3. Google (login) → 4. Cloudflare → 5. Instalar no celular.**
 
 ---
 
@@ -49,9 +49,9 @@ na Etapa 3, vai servir para o Google Calendar.
 4. No Supabase: **Authentication → Sign In / Providers → Google**: ative, cole o
    ID e a chave secreta e salve.
 5. No Supabase: **Authentication → URL Configuration**:
-   - **Site URL**: o endereço da Vercel (passo 4), ex. `https://duda-os.vercel.app`.
+   - **Site URL**: o endereço da Cloudflare (passo 4), ex. `https://duda-os.SEU-USUARIO.workers.dev`.
    - **Redirect URLs**: adicione (com os dois asteriscos no fim)
-     - `https://duda-os.vercel.app/**`
+     - `https://duda-os.SEU-USUARIO.workers.dev/**`
      - `http://localhost:3000/**` (para testar no computador)
 6. Recomendado, já que o app é só seu: em **Authentication → Sign In / Providers**,
    desligue **Allow new users to sign up** só **depois** do seu primeiro login
@@ -60,17 +60,30 @@ na Etapa 3, vai servir para o Google Calendar.
    **Google Auth Platform → Público-alvo → Usuários de teste**. A publicação
    ("Em produção") exige a página de Branding completa e fica para a Etapa 3.
 
-## 4. Publicar na Vercel
+## 4. Publicar na Cloudflare
 
-1. Entre em <https://vercel.com> com a conta do GitHub e clique em **Add New → Project**.
-2. Importe o repositório `daily-growth-system`. O framework (Next.js) é detectado sozinho.
-3. Em **Environment Variables**, cadastre:
-   - `NEXT_PUBLIC_SUPABASE_URL`
+O app roda como um Worker da Cloudflare (adaptador OpenNext). A configuração
+está em `wrangler.jsonc` e `open-next.config.ts`; o Worker se chama `duda-os`.
+
+1. Entre em <https://dash.cloudflare.com> e vá em **Workers e Pages → Criar →
+   Importar um repositório** (Workers Builds). Conecte o GitHub e escolha
+   `daily-growth-system`, branch `main`.
+2. Configuração do build:
+   - **Comando de build**: `npx opennextjs-cloudflare build`
+   - **Comando de deploy**: `npx opennextjs-cloudflare deploy`
+   - **Nome do projeto**: `duda-os` (tem que ser igual ao `name` do `wrangler.jsonc`).
+3. Em **Variáveis de build** (as `NEXT_PUBLIC_` entram no app na hora do build), cadastre:
+   - `NEXT_PUBLIC_SUPABASE_URL` = `https://SEU-PROJETO.supabase.co`
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
-   - `NEXT_PUBLIC_SITE_URL` = o endereço final (ex. `https://duda-os.vercel.app`)
-4. **Deploy**. Se mudar uma variável depois, faça **Redeploy** (as variáveis
-   `NEXT_PUBLIC_` entram no app na hora do build).
-5. Volte ao passo 3.5 e confira que o endereço da Vercel está nas URLs do Supabase.
+   - `NEXT_PUBLIC_SITE_URL` = o endereço final (ex. `https://duda-os.SEU-USUARIO.workers.dev`)
+4. Salve e faça o deploy. Cada push na `main` publica de novo sozinho. Se mudar
+   uma variável depois, rode um novo build (**Deployments → Retry build**).
+5. Volte ao passo 3.5 e coloque o endereço da Cloudflare como **Site URL** e nas
+   **Redirect URLs** do Supabase (com `/**` no fim).
+
+Testar a versão da Cloudflare no computador: crie `.env.local` com as variáveis e
+rode `npm run preview`. Publicar direto do computador: `npx wrangler login` e
+`npm run deploy`.
 
 ## 5. Instalar no celular e no computador
 
