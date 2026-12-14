@@ -172,7 +172,7 @@ export default async function FinancasPage({ searchParams }: PageProps<"/financa
           <form action={saveBudget} className="mt-4 flex flex-wrap gap-2 border-t border-line pt-3">
             <input type="hidden" name="ledger" value={ledger} />
             <input name="category" required list={`cats-${ledger}`} placeholder="Categoria" className={`${inputCls} min-w-32 flex-1`} aria-label="Categoria do orçamento" />
-            <input name="amount" required inputMode="decimal" placeholder="Limite R$" className={`${inputCls} w-28`} aria-label="Limite mensal" />
+            <input name="amount" required inputMode="decimal" placeholder="Limite R$" className={`${inputCls} w-28!`} aria-label="Limite mensal" />
             <SubmitButton className={btnGhostCls}>Definir orçamento</SubmitButton>
           </form>
         </Card>
