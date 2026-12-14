@@ -118,7 +118,7 @@ export async function AreaNotes({
         <div className="flex flex-wrap gap-2">
           <input name="title" required placeholder={placeholder} className={`${inputCls} min-w-40 flex-1`} aria-label="Título" />
           {kinds.length > 1 ? (
-            <select name="kind" className={`${inputCls} w-auto`} aria-label="Tipo" defaultValue={kinds[0]}>
+            <select name="kind" className={`${inputCls} w-auto!`} aria-label="Tipo" defaultValue={kinds[0]}>
               {kinds.map((k) => (
                 <option key={k} value={k}>
                   {LIBRARY_KIND[k]}
@@ -128,7 +128,7 @@ export async function AreaNotes({
           ) : (
             <input type="hidden" name="kind" value={kinds[0]} />
           )}
-          {withDue && <input type="date" name="due_date" className={`${inputCls} w-auto`} aria-label="Vencimento" />}
+          {withDue && <input type="date" name="due_date" className={`${inputCls} w-auto!`} aria-label="Vencimento" />}
           <SubmitButton className={btnCls}>Adicionar</SubmitButton>
         </div>
         {withBody && <textarea name="body" rows={2} placeholder="Detalhes (opcional)" className={inputCls} aria-label="Detalhes" />}

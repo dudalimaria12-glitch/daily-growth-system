@@ -105,7 +105,7 @@ export async function HabitWeek({
               <option key={s} value={s} />
             ))}
           </datalist>
-          <select name="target_per_week" defaultValue="3" className={`${inputCls} w-auto`} aria-label="Vezes por semana">
+          <select name="target_per_week" defaultValue="3" className={`${inputCls} w-auto!`} aria-label="Vezes por semana">
             {[1, 2, 3, 4, 5, 6, 7].map((n) => (
               <option key={n} value={n}>
                 {n}x/semana

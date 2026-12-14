@@ -94,7 +94,7 @@ export default async function RevisoesPage({ searchParams }: PageProps<"/revisoe
               </Field>
             ))}
             <Field label="Data">
-              <input type="date" name="review_date" defaultValue={today} max={addDays(today, 1)} className={`${inputCls} w-auto`} />
+              <input type="date" name="review_date" defaultValue={today} max={addDays(today, 1)} className={`${inputCls} w-auto!`} />
             </Field>
             <div>
               <SubmitButton className={btnCls}>Salvar revisão</SubmitButton>

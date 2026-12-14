@@ -50,7 +50,7 @@ export default async function InboxPage() {
           <form action={captureInbox} className="grid gap-2">
             <textarea name="body" required rows={2} placeholder="Ideia, tarefa, lembrete, contato, despesa…" className={inputCls} aria-label="Captura" />
             <div className="flex gap-2">
-              <select name="kind" className={`${inputCls} w-auto`} aria-label="Tipo (opcional)" defaultValue="">
+              <select name="kind" className={`${inputCls} w-auto!`} aria-label="Tipo (opcional)" defaultValue="">
                 <Options map={INBOX_KIND} empty="Tipo (opcional)" />
               </select>
               <SubmitButton className={btnCls}>Capturar</SubmitButton>
@@ -90,8 +90,8 @@ export default async function InboxPage() {
                   <form action={processInbox} className="mt-2 flex flex-wrap items-center gap-2">
                     <input type="hidden" name="id" value={i.id} />
                     <input type="hidden" name="to" value="transactions" />
-                    <input name="amount" inputMode="decimal" placeholder="R$ 0,00" className={`${inputCls} w-28`} aria-label="Valor" required />
-                    <select name="ledger" className={`${inputCls} w-auto`} aria-label="Livro" defaultValue="pessoal">
+                    <input name="amount" inputMode="decimal" placeholder="R$ 0,00" className={`${inputCls} w-28!`} aria-label="Valor" required />
+                    <select name="ledger" className={`${inputCls} w-auto!`} aria-label="Livro" defaultValue="pessoal">
                       <Options map={LEDGERS} />
                     </select>
                     <SubmitButton className={btnGhostCls} pendingText="">Registrar como despesa</SubmitButton>

@@ -174,7 +174,7 @@ export function QuickTaskForm({
       <div className="flex gap-2">
         <input name="title" required placeholder={placeholder} className={inputCls} aria-label="Título da tarefa" />
         {withDate && (
-          <input type="date" name="due_date" defaultValue={defaults.due_date ?? ""} className={`${inputCls} w-auto`} aria-label="Data" />
+          <input type="date" name="due_date" defaultValue={defaults.due_date ?? ""} className={`${inputCls} w-auto!`} aria-label="Data" />
         )}
         <SubmitButton className={btnCls} pendingText="…">Adicionar</SubmitButton>
       </div>
@@ -182,8 +182,8 @@ export function QuickTaskForm({
         <div className="flex flex-wrap gap-2">
           {withTime && (
             <>
-              <input type="time" name="start_time" className={`${inputCls} w-auto`} aria-label="Início" />
-              <input type="time" name="end_time" className={`${inputCls} w-auto`} aria-label="Fim" />
+              <input type="time" name="start_time" className={`${inputCls} w-auto!`} aria-label="Início" />
+              <input type="time" name="end_time" className={`${inputCls} w-auto!`} aria-label="Fim" />
             </>
           )}
           {pickers && (
