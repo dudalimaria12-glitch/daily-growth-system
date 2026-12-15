@@ -8,6 +8,7 @@ const SECTIONS = [
   { path: "/financas", label: "Visão geral" },
   { path: "/financas/lancamentos", label: "Lançamentos" },
   { path: "/financas/impostos", label: "Impostos" },
+  { path: "/financas/wishlist", label: "Wishlist" },
 ] as const;
 
 /** Cabeçalho comum das telas de Finanças: mês, seção e livro. */
