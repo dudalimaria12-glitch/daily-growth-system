@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { Mic, Plus } from "lucide-react";
 import { BottomTabs, SidebarNav } from "@/components/nav-links";
 import { UserMenu } from "@/components/user-menu";
 import { requireUser } from "@/lib/auth";
@@ -48,12 +48,17 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
             <img src="/icons/icon-192.png" alt="" width={28} height={28} className="rounded-lg" />
             <span className="font-display text-lg font-medium">Duda OS</span>
           </Link>
+          <div className="flex items-center gap-2">
+          <Link href="/ideias?gravar=1" className="grid size-10 place-items-center rounded-full bg-brand text-on-brand shadow-sm" aria-label="Gravar uma ideia">
+            <Mic size={18} aria-hidden />
+          </Link>
           <Link href="/inbox" className="relative flex min-h-10 items-center gap-1.5 rounded-full bg-fg px-3.5 text-sm font-semibold text-bg" aria-label={`Capturar na Inbox (${inboxCount} itens)`}>
             <Plus size={16} aria-hidden /> Inbox
             {inboxCount > 0 && (
               <span className="absolute -top-1 -right-1 grid min-w-5 place-items-center rounded-full bg-brand px-1 text-[10px] font-bold text-on-brand">{inboxCount}</span>
             )}
           </Link>
+          </div>
         </header>
         <main id="conteudo" className="mx-auto w-full max-w-6xl px-4 pt-6 pb-32 md:px-10 md:pt-10 md:pb-14">
           {children}

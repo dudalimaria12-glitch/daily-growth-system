@@ -23,7 +23,8 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           {
             key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=()",
+            // Microfone liberado só para o próprio site (gravação de ideias).
+            value: "camera=(), microphone=(self), geolocation=()",
           },
         ],
       },
@@ -42,4 +43,5 @@ const nextConfig: NextConfig = {
 export default nextConfig;
 
 // Permite usar os recursos da Cloudflare (bindings) no `next dev`.
-initOpenNextCloudflareForDev();
+// Só no dev: a IA (binding AI) é remota e não deve ser aberta durante o build.
+if (process.env.NODE_ENV === "development") initOpenNextCloudflareForDev();

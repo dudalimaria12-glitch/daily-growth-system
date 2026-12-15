@@ -19,6 +19,8 @@
 		}
 	],
 	"observability": { "enabled": true },
+	// IA da Cloudflare (Workers AI): transcreve e organiza a aba Ideias.
+	"ai": { "binding": "AI" },
 	// Valores públicos do Supabase (a chave "publishable" é feita para ir ao
 	// navegador; a segurança vem do RLS). Ficam aqui porque o deploy pelo
 	// wrangler apaga variáveis criadas só no painel da Cloudflare.

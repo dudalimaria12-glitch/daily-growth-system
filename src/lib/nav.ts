@@ -7,6 +7,7 @@ import {
   FolderKanban,
   Inbox,
   LayoutGrid,
+  Lightbulb,
   Settings,
   Sun,
   Target,
@@ -21,11 +22,12 @@ export type NavItem = {
   description: string;
 };
 
-/** As 10 telas da seção 4 do Documento Mestre, na ordem do menu. */
+/** As telas da seção 4 do Documento Mestre, na ordem do menu. */
 export const NAV_ITEMS: NavItem[] = [
   { href: "/hoje", label: "Hoje", icon: Sun, description: "Compromissos, Top 3 e próximos passos do dia." },
   { href: "/semana", label: "Semana", icon: CalendarRange, description: "Tarefas, projetos ativos e agenda da semana." },
   { href: "/inbox", label: "Inbox", icon: Inbox, description: "Captura rápida de tudo que ainda não foi organizado." },
+  { href: "/ideias", label: "Ideias", icon: Lightbulb, description: "Fale suas ideias em áudio e a IA organiza por área." },
   { href: "/projetos", label: "Projetos", icon: FolderKanban, description: "Iniciativas com resultado definido, tarefas e prazo." },
   { href: "/metas", label: "Metas", icon: Target, description: "Objetivos anuais, trimestrais e mensais." },
   { href: "/minha-vida", label: "Minha vida", icon: Compass, description: "Suas áreas da vida, com metas e projetos de cada uma." },
@@ -44,17 +46,17 @@ export const SETTINGS_ITEM: NavItem = {
 
 /** Menu lateral em grupos, do dia a dia ao longo prazo. */
 export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
-  { label: "Dia a dia", items: [NAV_ITEMS[0], NAV_ITEMS[1], NAV_ITEMS[2], NAV_ITEMS[6]] },
-  { label: "Planejar", items: [NAV_ITEMS[3], NAV_ITEMS[4], NAV_ITEMS[9]] },
-  { label: "Vida", items: [NAV_ITEMS[5], NAV_ITEMS[7], NAV_ITEMS[8]] },
+  { label: "Dia a dia", items: [NAV_ITEMS[0], NAV_ITEMS[1], NAV_ITEMS[2], NAV_ITEMS[3], NAV_ITEMS[7]] },
+  { label: "Planejar", items: [NAV_ITEMS[4], NAV_ITEMS[5], NAV_ITEMS[10]] },
+  { label: "Vida", items: [NAV_ITEMS[6], NAV_ITEMS[8], NAV_ITEMS[9]] },
 ];
 
 /** Barra inferior do celular: as 4 telas mais usadas + "Mais". A Inbox fica no botão de captura. */
 export const MOBILE_TABS: NavItem[] = [
   NAV_ITEMS[0],
   NAV_ITEMS[1],
-  NAV_ITEMS[5],
-  NAV_ITEMS[7],
+  NAV_ITEMS[6],
+  NAV_ITEMS[8],
   { href: "/mais", label: "Mais", icon: LayoutGrid, description: "Todas as telas." },
 ];
 
