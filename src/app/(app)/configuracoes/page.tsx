@@ -24,7 +24,7 @@ export default async function ConfiguracoesPage({ searchParams }: PageProps<"/co
 
   return (
     <>
-      <PageHeader title="Configurações" />
+      <PageHeader eyebrow="Conta" title="Configurações" />
       <div className="grid gap-4">
         <Section title="Conta">
           <UserMenu user={user} />
@@ -76,8 +76,8 @@ export default async function ConfiguracoesPage({ searchParams }: PageProps<"/co
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-line bg-surface p-4">
-      <h2 className="mb-3 text-sm font-medium text-muted">{title}</h2>
+    <section className="rounded-3xl border border-line bg-surface p-5 shadow-card">
+      <h2 className="mb-3 text-[11px] font-semibold tracking-wider text-muted uppercase">{title}</h2>
       {children}
     </section>
   );

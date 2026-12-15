@@ -21,8 +21,9 @@ export default async function MinhaVidaPage() {
   return (
     <>
       <PageHeader
+        eyebrow="Áreas"
         title="Minha vida"
-        subtitle="Áreas são responsabilidades contínuas. Toque numa área para ver as ferramentas dela."
+        subtitle="Cada área é uma responsabilidade contínua, com as ferramentas certas para ela."
       />
 
       {error ? (
@@ -34,7 +35,7 @@ export default async function MinhaVidaPage() {
           As áreas padrão são criadas no seu primeiro login.
         </EmptyState>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {areas.map((area) => {
             const t = count(tasks.data, area.id);
             const p = count(projects.data, area.id);
@@ -43,19 +44,22 @@ export default async function MinhaVidaPage() {
               <li key={area.id}>
                 <Link
                   href={`/minha-vida/${area.id}`}
-                  className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 transition hover:border-brand"
+                  className="group relative flex h-full items-center gap-3 overflow-hidden rounded-3xl border border-line bg-surface p-4 shadow-card transition hover:-translate-y-0.5 hover:border-brand/40"
                 >
+                  <span aria-hidden className="absolute inset-y-0 left-0 w-1" style={{ backgroundColor: area.color ?? "#8c2f5a" }} />
                   <span
                     aria-hidden
-                    className="grid size-10 shrink-0 place-items-center rounded-xl text-lg"
-                    style={{ backgroundColor: `${area.color ?? "#7e345c"}22` }}
+                    className="grid size-12 shrink-0 place-items-center rounded-2xl text-xl"
+                    style={{ backgroundColor: `${area.color ?? "#8c2f5a"}1f` }}
                   >
                     {area.icon ?? "•"}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="font-medium">{area.name}</p>
-                    <p className="text-xs text-muted">
-                      {t} tarefas · {p} projetos · {g} metas
+                    <p className="font-semibold tracking-tight">{area.name}</p>
+                    <p className="mt-1 flex flex-wrap gap-1.5 text-[11px] text-muted">
+                      <span className="rounded-full bg-surface-2 px-2 py-0.5">{t} tarefas</span>
+                      <span className="rounded-full bg-surface-2 px-2 py-0.5">{p} projetos</span>
+                      <span className="rounded-full bg-surface-2 px-2 py-0.5">{g} metas</span>
                     </p>
                   </div>
                   {area.is_private && <Lock aria-label="Área privada" size={16} className="text-muted" />}

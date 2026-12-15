@@ -1,111 +1,267 @@
 # Graph Report - daily-growth-system  (2026-12-15)
 
 ## Corpus Check
-- 86 files · ~28,726 words
+- 247 files · ~237,190 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 4 file(s) not represented in the graph (top: .example 1, (none) 1, .ico 1)
+- Unclassified: 45 file(s) not represented in the graph (top: .csv 36, (none) 6, .example 1)
 
 ## Summary
-- 481 nodes · 1889 edges · 29 communities (21 shown, 8 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.85)
+- 1613 nodes · 3391 edges · 183 communities (75 shown, 108 thin omitted)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 6 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `abeed9ad`
+- Built from commit: `48f03787`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - getDb
-- lucide-react
-- ui.tsx
-- financas/page.tsx
+- validate_data.py
 - minha-vida/[id]/page.tsx
-- todayISO
+- lancamentos/page.tsx
+- .generate
+- React View Transitions
 - createClient
 - Configuração do Duda OS
-- SubmitButton
+- React View Transitions
 - package.json
 - compilerOptions
 - 20261127000000_fundacao.sql
 - steps
 - dependencies
 - scripts
-- react
+- app/layout.tsx
 - eslint.config.mjs
 - @opennextjs/cloudflare
 - AGENTS.md
-- package.json
-- metas/page.tsx
+- design_system.py
+- Rules
+- preview.py
+- Changelog
+- format_ascii_box
+- _normalize
+- UI/UX Pro Max - Design Intelligence
+- CSS Animation Recipes
+- CSS Animation Recipes
+- Supabase
+- Changelog
+- generate_design_system
+- write_preview_html
+- 5. Re-render Optimization
+- Writing Guidelines for Postgres References
+- 7. JavaScript Performance
+- Quick Reference
+- BM25
+- Patterns and Guidelines
+- View Transitions in Next.js
+- View Transitions in Next.js
+- Patterns and Guidelines
+- Common Rules for Professional UI + Pre-Delivery Checklist
+- Quick Reference
+- 6. Rendering Performance
+- _rewrite_query_for_domain
+- React Best Practices
+- 3. Server-Side Performance
+- core.py
+- search
+- workers-best-practices/SKILL.md
+- Configuration
+- with_server.py
+- Skill feedback
+- React Best Practices
+- Sections
+- Section Definitions
+- Workers Runtime Patterns
+- react-view-transitions/REFERENCE.md
+- getSupabaseEnv
+- Implementation Workflow
+- Implementation Workflow
+- search.py
+- Web Application Testing
+- Type Validation
+- Frontend Design
+- 1. Eliminating Waterfalls
+- 2. Bundle Size Optimization
+- supabase/proxy.ts
+- React View Transitions Skill
+- Supabase Postgres Best Practices
+- _row_identities
+- _select_palette_for_mode
+- 8. Advanced Patterns
+- Architecture
+- Skill feedback
+- async-cheap-condition-before-await.md
+- Prefer Statically Analyzable Paths
+- server-hoist-static-io.md
+- _flatten_tokens
+- Request & Response Handling
+- advanced-effect-event-deps.md
+- advanced-event-handler-refs.md
+- advanced-init-once.md
+- advanced-use-latest.md
+- async-api-routes.md
+- async-dependencies.md
+- async-parallel.md
+- async-suspense-boundaries.md
+- bundle-barrel-imports.md
+- bundle-conditional.md
+- bundle-defer-third-party.md
+- bundle-dynamic-imports.md
+- bundle-preload.md
+- client-event-listeners.md
+- client-localstorage-schema.md
+- client-passive-event-listeners.md
+- client-swr-dedup.md
+- js-batch-dom-css.md
+- js-cache-function-results.md
+- js-cache-property-access.md
+- js-cache-storage.md
+- js-combine-iterations.md
+- js-early-exit.md
+- js-flatmap-filter.md
+- js-hoist-regexp.md
+- js-index-maps.md
+- js-length-check-first.md
+- js-min-max-loop.md
+- js-request-idle-callback.md
+- js-set-map-lookups.md
+- js-tosorted-immutable.md
+- rendering-activity.md
+- rendering-animate-svg-wrapper.md
+- rendering-conditional-render.md
+- rendering-content-visibility.md
+- rendering-hoist-jsx.md
+- rendering-hydration-no-flicker.md
+- rendering-hydration-suppress-warning.md
+- rendering-resource-hints.md
+- rendering-script-defer-async.md
+- rendering-svg-precision.md
+- rendering-usetransition-loading.md
+- rerender-defer-reads.md
+- rerender-dependencies.md
+- rerender-derived-state.md
+- rerender-derived-state-no-effect.md
+- rerender-functional-setstate.md
+- rerender-lazy-state-init.md
+- rerender-memo.md
+- rerender-memo-with-default-value.md
+- rerender-move-effect-to-event.md
+- rerender-no-inline-components.md
+- rerender-simple-expression-in-memo.md
+- rerender-split-combined-hooks.md
+- rerender-transitions.md
+- rerender-use-deferred-value.md
+- rerender-use-ref-transient-values.md
+- server-after-nonblocking.md
+- server-auth-actions.md
+- server-cache-lru.md
+- server-dedup-props.md
+- server-parallel-fetching.md
+- server-parallel-nested-fetching.md
+- server-serialization.md
+- rules/_template.md
+- advanced-full-text-search.md
+- advanced-jsonb-indexing.md
+- conn-idle-timeout.md
+- conn-limits.md
+- conn-pooling.md
+- conn-prepared-statements.md
+- data-batch-inserts.md
+- data-n-plus-one.md
+- data-pagination.md
+- data-upsert.md
+- lock-advisory.md
+- lock-deadlock-prevention.md
+- lock-short-transactions.md
+- lock-skip-locked.md
+- monitor-explain-analyze.md
+- monitor-pg-stat-statements.md
+- monitor-vacuum-analyze.md
+- query-composite-indexes.md
+- query-covering-indexes.md
+- query-index-types.md
+- query-missing-indexes.md
+- query-partial-indexes.md
+- schema-constraints.md
+- schema-data-types.md
+- schema-foreign-key-indexes.md
+- schema-lowercase-identifiers.md
+- schema-partitioning.md
+- schema-primary-keys.md
+- security-privileges.md
+- security-rls-basics.md
+- security-rls-performance.md
+- references/_template.md
 
 ## God Nodes (most connected - your core abstractions)
-1. `getDb()` - 91 edges
-2. `refresh()` - 51 edges
+1. `getDb()` - 94 edges
+2. `refresh()` - 52 edges
 3. `check()` - 50 edges
-4. `next` - 44 edges
-5. `uuid()` - 42 edges
-6. `todayISO()` - 42 edges
-7. `SubmitButton()` - 41 edges
-8. `Card()` - 36 edges
-9. `PageHeader()` - 31 edges
-10. `Empty()` - 31 edges
+4. `next` - 47 edges
+5. `SubmitButton()` - 43 edges
+6. `uuid()` - 42 edges
+7. `todayISO()` - 42 edges
+8. `Card()` - 40 edges
+9. `Empty()` - 33 edges
+10. `shortDate()` - 32 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `createContact()` --calls--> `todayISO()`  [EXTRACTED]
-  src/lib/actions/areas.ts → src/lib/dates.ts
-- `createStudyLog()` --calls--> `addDays()`  [EXTRACTED]
-  src/lib/actions/areas.ts → src/lib/dates.ts
-- `createStudyLog()` --calls--> `todayISO()`  [EXTRACTED]
-  src/lib/actions/areas.ts → src/lib/dates.ts
-- `saveReview()` --calls--> `todayISO()`  [EXTRACTED]
-  src/lib/actions/areas.ts → src/lib/dates.ts
-- `updateContact()` --calls--> `todayISO()`  [EXTRACTED]
-  src/lib/actions/areas.ts → src/lib/dates.ts
+- `_generate_intelligent_overrides()` --calls--> `search()`  [EXTRACTED]
+  .claude/skills/ui-ux-pro-max/scripts/design_system.py → .claude/skills/ui-ux-pro-max/scripts/core.py
+- `generate_design_system()` --calls--> `write_preview_html()`  [EXTRACTED]
+  .claude/skills/ui-ux-pro-max/scripts/design_system.py → .claude/skills/ui-ux-pro-max/scripts/preview.py
+- `BibliotecaPage()` --calls--> `getDb()`  [EXTRACTED]
+  src/app/(app)/biblioteca/page.tsx → src/lib/db.ts
+- `CalendarioPage()` --calls--> `isValidMonth()`  [EXTRACTED]
+  src/app/(app)/calendario/page.tsx → src/lib/dates.ts
+- `CalendarioPage()` --calls--> `monthInfo()`  [EXTRACTED]
+  src/app/(app)/calendario/page.tsx → src/lib/dates.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (29 total, 8 thin omitted)
+## Communities (183 total, 108 thin omitted)
 
 ### Community 0 - "getDb"
-Cohesion: 0.19
-Nodes (60): advanceContent(), createContact(), createContent(), createHabit(), createStudyLog(), deleteContact(), deleteContent(), deleteHabit() (+52 more)
+Cohesion: 0.18
+Nodes (62): advanceContent(), createContact(), createContent(), createHabit(), createStudyLog(), deleteContact(), deleteContent(), deleteHabit() (+54 more)
 
-### Community 1 - "lucide-react"
-Cohesion: 0.19
-Nodes (16): lucide-react, ConfiguracoesPage(), Section(), AppLayout(), MaisPage(), metadata, BottomTabs(), isActive() (+8 more)
+### Community 1 - "validate_data.py"
+Cohesion: 0.08
+Nodes (41): _object_without_duplicates(), parse_decision_rules(), _validate_action(), _catalog_date(), _check_app_interface_contract(), _check_catalog_contract(), _check_catalog_summary(), _check_chart_contract() (+33 more)
 
-### Community 2 - "ui.tsx"
-Cohesion: 0.12
-Nodes (27): next, react, server-only, Item, metadata, metadata, PASSWORD_MSG, Item (+19 more)
+### Community 2 - "minha-vida/[id]/page.tsx"
+Cohesion: 0.07
+Nodes (104): lucide-react, next, react, BibliotecaPage(), Item, metadata, CalendarioPage(), googleLink() (+96 more)
 
-### Community 3 - "financas/page.tsx"
-Cohesion: 0.12
-Nodes (24): csvCell(), GET(), CATEGORIES, metadata, Content, PILLARS, FinanceSummary(), Stat() (+16 more)
+### Community 3 - "lancamentos/page.tsx"
+Cohesion: 0.06
+Nodes (66): csvCell(), GET(), CHECKLIST, fmtNum(), ImpostosPage(), metadata, LancamentosPage(), metadata (+58 more)
 
-### Community 4 - "minha-vida/[id]/page.tsx"
-Cohesion: 0.22
-Nodes (18): CalendarioPage(), googleLink(), metadata, metadata, metadata, ProjetoPage(), metadata, PickerSelect() (+10 more)
+### Community 4 - ".generate"
+Cohesion: 0.07
+Nodes (9): _chinese_script(), _collect_dial_conflicts(), DesignSystemGenerator, _filter_anti_patterns_for_mode(), _light_mode_search_query(), _pattern_is_landing(), _resolve_dial(), _style_is_blur_heavy() (+1 more)
 
-### Community 5 - "todayISO"
-Cohesion: 0.23
-Nodes (14): GET(), TABLES, HojePage(), metadata, SemanaPage(), Habit, HabitWeek(), WEEK (+6 more)
+### Community 5 - "React View Transitions"
+Cohesion: 0.06
+Nodes (32): Accessibility, Animation Triggers, Availability, Choosing Animation Style, Common Patterns, Composing Shared Elements with List Identity, Core Concepts, Critical Placement Rule (+24 more)
 
 ### Community 6 - "createClient"
 Cohesion: 0.07
-Nodes (44): @supabase/ssr@^0.12.7, @supabase/ssr, metadata, MinhaVidaPage(), GET(), loginWithError(), GET(), POST() (+36 more)
+Nodes (47): server-only, GET(), TABLES, AppLayout(), MaisPage(), metadata, metadata, MinhaVidaPage() (+39 more)
 
 ### Community 7 - "Configuração do Duda OS"
 Cohesion: 0.09
 Nodes (20): Arquitetura do Duda OS, Banco de dados (Etapa 1), Decisões, Estrutura de pastas, Etapa 2 (dezembro de 2026): ferramentas das abas, Segurança, Visão geral, 1. Criar o projeto no Supabase (+12 more)
 
-### Community 8 - "SubmitButton"
-Cohesion: 0.26
-Nodes (30): BibliotecaPage(), FinancasPage(), InboxPage(), MetaPage(), MetasPage(), AreaPage(), AreaTool(), INTRO (+22 more)
+### Community 8 - "React View Transitions"
+Cohesion: 0.06
+Nodes (31): Accessibility, Animation Triggers, Availability, Choosing Animation Style, Common Patterns, Composing Shared Elements with List Identity, Core Concepts, Critical Placement Rule (+23 more)
 
 ### Community 9 - "package.json"
-Cohesion: 0.18
-Nodes (11): devDependencies, tailwindcss@4.3.3, @tailwindcss/turbopack@4.3.3, @types/react@^19, @types/react-dom@^19, typescript@^5, tailwindcss, @tailwindcss/turbopack (+3 more)
+Cohesion: 0.13
+Nodes (20): devDependencies, tailwindcss@4.3.3, @tailwindcss/turbopack@4.3.3, @types/node@^20, @types/react@^19, @types/react-dom@^19, typescript@^5, wrangler@^4.173.1 (+12 more)
 
 ### Community 10 - "compilerOptions"
 Cohesion: 0.11
@@ -120,16 +276,16 @@ Cohesion: 0.13
 Nodes (14): jobs, verificar, name, on, pull_request, push, branches, run (+6 more)
 
 ### Community 13 - "dependencies"
-Cohesion: 0.22
-Nodes (9): dependencies, lucide-react@^1.81.0, next@16.4.6, react@19.3.0, react-dom@19.3.0, server-only@^0.0.1, @supabase/supabase-js@^2.119.2, react-dom (+1 more)
+Cohesion: 0.18
+Nodes (11): dependencies, lucide-react@^1.81.0, next@16.4.6, react@19.3.0, react-dom@19.3.0, server-only@^0.0.1, @supabase/ssr@^0.12.7, @supabase/supabase-js@^2.119.2 (+3 more)
 
 ### Community 14 - "scripts"
 Cohesion: 0.20
 Nodes (10): scripts, build, cf:build, cf-typegen, deploy, dev, lint, preview (+2 more)
 
-### Community 15 - "react"
-Cohesion: 0.38
-Nodes (4): metadata, RootLayout(), viewport, ServiceWorkerRegister()
+### Community 15 - "app/layout.tsx"
+Cohesion: 0.28
+Nodes (6): body, metadata, RootLayout(), serif, viewport, ServiceWorkerRegister()
 
 ### Community 16 - "eslint.config.mjs"
 Cohesion: 0.33
@@ -140,34 +296,250 @@ Cohesion: 0.40
 Nodes (3): nextConfig, @opennextjs/cloudflare@^1.21.0, @opennextjs/cloudflare
 
 ### Community 18 - "AGENTS.md"
-Cohesion: 0.50
-Nodes (3): graphify, graphify, This is NOT the Next.js you know
-
-### Community 22 - "package.json"
-Cohesion: 0.20
-Nodes (9): @types/node@^20, wrangler@^4.173.1, engines, node, name, private, version, @types/node (+1 more)
-
-### Community 23 - "metas/page.tsx"
 Cohesion: 0.40
-Nodes (4): Goal, metadata, GOAL_HORIZON, GOAL_STATUS
+Nodes (4): graphify, graphify, Skills do projeto (.claude/skills), This is NOT the Next.js you know
+
+### Community 22 - "design_system.py"
+Cohesion: 0.09
+Nodes (13): _detect_page_type(), format_page_override_md(), _generate_intelligent_overrides(), _infer_chinese_lang(), _is_negated_dark(), _matches_phrase(), _query_wants_app_shell(), _query_wants_dark() (+5 more)
+
+### Community 23 - "Rules"
+Cohesion: 0.07
+Nodes (25): Accessibility, Animation, Anti-patterns (flag these), Content & Copy, Content Handling, Dark Mode & Theming, Focus States, Forms (+17 more)
+
+### Community 24 - "preview.py"
+Cohesion: 0.14
+Nodes (15): _button_outline_text_color(), _contrast_ratio(), _palette_is_dark(), _relative_luminance(), resolve_preview_locale(), _attr(), _css_color(), _css_font() (+7 more)
+
+### Community 25 - "Changelog"
+Cohesion: 0.10
+Nodes (20): [0.1.3](https://github.com/supabase/agent-skills/compare/v0.1.2...v0.1.3) (2026-06-02), [0.1.4](https://github.com/supabase/agent-skills/compare/v0.1.3...v0.1.4) (2026-06-05), [0.1.5](https://github.com/supabase/agent-skills/compare/v0.1.4...v0.1.5) (2026-07-10), [0.1.6](https://github.com/supabase/agent-skills/compare/v0.1.5...supabase-v0.1.6) (2026-07-30), [0.1.7](https://github.com/supabase/agent-skills/compare/v0.1.6...supabase-v0.1.7) (2026-08-12), [0.1.8](https://github.com/supabase/agent-skills/compare/v0.1.7...supabase-v0.1.8) (2026-09-24), [0.1.9](https://github.com/supabase/agent-skills/compare/v0.1.8...supabase-v0.1.9) (2026-09-28), Bug Fixes (+12 more)
+
+### Community 26 - "format_ascii_box"
+Cohesion: 0.12
+Nodes (11): ansi_ljust(), _char_display_width(), display_width(), format_ascii_box(), add_wrapped(), wrap_text(), format_markdown(), hex_to_ansi() (+3 more)
+
+### Community 29 - "_normalize"
+Cohesion: 0.13
+Nodes (11): _exact_match_diagnostic(), _exact_stack_identifier(), _legacy_successor_guidance(), _normalize(), _project_row(), _search_csv(), _search_csv_detailed(), search_stack() (+3 more)
+
+### Community 30 - "UI/UX Pro Max - Design Intelligence"
+Cohesion: 0.11
+Nodes (18): Before Delivering App UI, Example Workflow, If a search returns 0 results, Output Formats, Query Contract, Rule Categories by Priority, Running the search tool, Step 1: Analyze User Requirements (+10 more)
+
+### Community 31 - "CSS Animation Recipes"
+Cohesion: 0.11
+Nodes (18): Backdrop-Blur Workaround, CSS Animation Recipes, Directional Navigation, Fade, Floating Element Isolation (popovers, menus, tooltips, control clusters), Interactivity During Transitions, No Root Cross-Fade (Live Root), Persistent Element Isolation (+10 more)
+
+### Community 32 - "CSS Animation Recipes"
+Cohesion: 0.11
+Nodes (18): Backdrop-Blur Workaround, CSS Animation Recipes, Directional Navigation, Fade, Floating Element Isolation (popovers, menus, tooltips, control clusters), Interactivity During Transitions, No Root Cross-Fade (Live Root), Persistent Element Isolation (+10 more)
+
+### Community 33 - "Supabase"
+Cohesion: 0.11
+Nodes (15): Fix suggestion, Source, What happened, Skill Feedback, Steps, Core Principles, Debugging, Making and Committing Schema Changes (+7 more)
+
+### Community 34 - "Changelog"
+Cohesion: 0.12
+Nodes (16): [1.2.0](https://github.com/supabase/agent-skills/compare/v1.1.1...v1.2.0) (2026-06-02), [1.3.0](https://github.com/supabase/agent-skills/compare/v1.2.0...v1.3.0) (2026-06-05), [1.4.0](https://github.com/supabase/agent-skills/compare/v1.3.0...v1.4.0) (2026-07-10), [1.5.0](https://github.com/supabase/agent-skills/compare/supabase-postgres-best-practices-v1.4.0...supabase-postgres-best-practices-v1.5.0) (2026-07-30), [1.6.0](https://github.com/supabase/agent-skills/compare/supabase-postgres-best-practices-v1.5.0...supabase-postgres-best-practices-v1.6.0) (2026-07-30), Bug Fixes, Bug Fixes, Bug Fixes (+8 more)
+
+### Community 35 - "generate_design_system"
+Cohesion: 0.14
+Nodes (9): build_design_tokens(), _css_font_family(), format_master_md(), format_tokens_css(), format_tokens_dtcg(), generate_design_system(), persist_design_system(), _root_block() (+1 more)
+
+### Community 36 - "write_preview_html"
+Cohesion: 0.13
+Nodes (4): safe_slug(), _write_persisted_file(), preview_destination(), write_preview_html()
+
+### Community 37 - "5. Re-render Optimization"
+Cohesion: 0.12
+Nodes (16): 5.10 Subscribe to Derived State, 5.11 Use Functional setState Updates, 5.12 Use Lazy State Initialization, 5.13 Use Transitions for Non-Urgent Updates, 5.14 Use useDeferredValue for Expensive Derived Renders, 5.15 Use useRef for Transient Values, 5.1 Calculate Derived State During Rendering, 5.2 Defer State Reads to Usage Point (+8 more)
+
+### Community 38 - "Writing Guidelines for Postgres References"
+Cohesion: 0.12
+Nodes (15): 1. Concrete Transformation Patterns, 2. Error-First Structure, 3. Quantified Impact, 4. Self-Contained Examples, 5. Semantic Naming, Code Example Standards, Comments, Impact Level Guidelines (+7 more)
+
+### Community 39 - "7. JavaScript Performance"
+Cohesion: 0.13
+Nodes (15): 7.10 Hoist RegExp Creation, 7.11 Use flatMap to Map and Filter in One Pass, 7.12 Use Loop for Min/Max Instead of Sort, 7.13 Use Set/Map for O(1) Lookups, 7.14 Use toSorted() Instead of sort() for Immutability, 7.1 Avoid Layout Thrashing, 7.2 Build Index Maps for Repeated Lookups, 7.3 Cache Property Access in Loops (+7 more)
+
+### Community 40 - "Quick Reference"
+Cohesion: 0.13
+Nodes (14): 1. Eliminating Waterfalls (CRITICAL), 2. Bundle Size Optimization (CRITICAL), 3. Server-Side Performance (HIGH), 4. Client-Side Data Fetching (MEDIUM-HIGH), 5. Re-render Optimization (MEDIUM), 6. Rendering Performance (MEDIUM), 7. JavaScript Performance (LOW-MEDIUM), 8. Advanced Patterns (LOW) (+6 more)
+
+### Community 41 - "BM25"
+Cohesion: 0.17
+Nodes (3): BM25, _get_bm25(), _suggest_identities()
+
+### Community 42 - "Patterns and Guidelines"
+Cohesion: 0.14
+Nodes (14): Animation Timing, Card Expand/Collapse with `startTransition`, Composing with Activity, Cross-Fade Without Remount, Exclude Elements with `useOptimistic`, Isolate Elements from Parent Animations, Layout Displacement Morph, Patterns and Guidelines (+6 more)
+
+### Community 43 - "View Transitions in Next.js"
+Cohesion: 0.14
+Nodes (14): Layout-Level ViewTransition, `loading.tsx` as Suspense Boundary, Next.js Implementation Additions, Programmatic Navigation, Routing-Driven Tabs, Same-Route Dynamic Segment Transitions, Server Components, Server-Side Filtering with `router.replace` (+6 more)
+
+### Community 44 - "View Transitions in Next.js"
+Cohesion: 0.14
+Nodes (14): Layout-Level ViewTransition, `loading.tsx` as Suspense Boundary, Next.js Implementation Additions, Programmatic Navigation, Routing-Driven Tabs, Same-Route Dynamic Segment Transitions, Server Components, Server-Side Filtering with `router.replace` (+6 more)
+
+### Community 45 - "Patterns and Guidelines"
+Cohesion: 0.14
+Nodes (14): Animation Timing, Card Expand/Collapse with `startTransition`, Composing with Activity, Cross-Fade Without Remount, Exclude Elements with `useOptimistic`, Isolate Elements from Parent Animations, Layout Displacement Morph, Patterns and Guidelines (+6 more)
+
+### Community 46 - "Common Rules for Professional UI + Pre-Delivery Checklist"
+Cohesion: 0.14
+Nodes (13): Accessibility, Common Rules for Professional UI + Pre-Delivery Checklist, Contents, Icons & Visual Elements, Interaction, Interaction (App), Layout, Layout & Spacing (+5 more)
+
+### Community 47 - "Quick Reference"
+Cohesion: 0.14
+Nodes (13): 10. Charts & Data (LOW), 1. Accessibility (CRITICAL), 2. Touch & Interaction (CRITICAL), 3. Performance (HIGH), 4. Style Selection (HIGH), 5. Layout & Responsive (HIGH), 6. Typography & Color (MEDIUM), 7. Animation (MEDIUM) (+5 more)
+
+### Community 48 - "6. Rendering Performance"
+Cohesion: 0.17
+Nodes (12): 6.10 Use React DOM Resource Hints, 6.11 Use useTransition Over Manual Loading States, 6.1 Animate SVG Wrapper Instead of SVG Element, 6.2 CSS content-visibility for Long Lists, 6.3 Hoist Static JSX Elements, 6.4 Optimize SVG Precision, 6.5 Prevent Hydration Mismatch Without Flickering, 6.6 Suppress Expected Hydration Mismatches (+4 more)
+
+### Community 49 - "_rewrite_query_for_domain"
+Cohesion: 0.18
+Nodes (7): _domain_keywords(), _file_signature(), _load_csv(), _load_csv_snapshot(), _load_product_keywords(), _load_rows_or_empty(), _rewrite_query_for_domain()
+
+### Community 50 - "React Best Practices"
+Cohesion: 0.18
+Nodes (10): Acknowledgments, Contributing, Creating a New Rule, File Naming Convention, Getting Started, Impact Levels, React Best Practices, Rule File Structure (+2 more)
+
+### Community 51 - "3. Server-Side Performance"
+Cohesion: 0.18
+Nodes (10): 3.10 Use after() for Non-Blocking Operations, 3.1 Authenticate Server Actions Like API Routes, 3.2 Avoid Duplicate Serialization in RSC Props, 3.3 Avoid Shared Module State for Request Data, 3.4 Cross-Request LRU Caching, 3.5 Hoist Static I/O to Module Level, 3.6 Minimize Serialization at RSC Boundaries, 3.7 Parallel Data Fetching with Component Composition (+2 more)
+
+### Community 52 - "core.py"
+Cohesion: 0.22
+Nodes (4): _passes_threshold(), _query_coverage(), _suggest_terms(), _synonym_rule()
+
+### Community 53 - "search"
+Cohesion: 0.20
+Nodes (6): _contains_phrase(), detect_domain(), _normalize_rtl_level(), _rtl_row_filter(), search(), _style_search_destination()
+
+### Community 54 - "workers-best-practices/SKILL.md"
+Cohesion: 0.20
+Nodes (8): Anti-Patterns to Flag, Enable Observability, Keep Compatibility Dates Current, Place Compute Near Regional Databases, References, Scope, Skill feedback, Validation
+
+### Community 55 - "Configuration"
+Cohesion: 0.18
+Nodes (11): Binding-code consistency, Configuration, Enable nodejs_compat, Enable Workers Logs and Traces, Generate binding types with wrangler types, Keep compatibility_date current, Observability, Place compute near regional databases (+3 more)
+
+### Community 57 - "Skill feedback"
+Cohesion: 0.20
+Nodes (8): Issue body, Skill feedback, Steps, What not to include, Next.js on Cloudflare, Skill feedback, Use the upstream workflow, Why vinext
+
+### Community 58 - "React Best Practices"
+Cohesion: 0.20
+Nodes (9): 4.1 Deduplicate Global Event Listeners, 4.2 Use Passive Event Listeners for Scrolling Performance, 4.3 Use SWR for Automatic Deduplication, 4.4 Version and Minimize localStorage Data, 4. Client-Side Data Fetching, Abstract, React Best Practices, References (+1 more)
+
+### Community 59 - "Sections"
+Cohesion: 0.20
+Nodes (9): 1. Eliminating Waterfalls (async), 2. Bundle Size Optimization (bundle), 3. Server-Side Performance (server), 4. Client-Side Data Fetching (client), 5. Re-render Optimization (rerender), 6. Rendering Performance (rendering), 7. JavaScript Performance (js), 8. Advanced Patterns (advanced) (+1 more)
+
+### Community 60 - "Section Definitions"
+Cohesion: 0.20
+Nodes (9): 1. Query Performance (query), 2. Connection Management (conn), 3. Security & RLS (security), 4. Schema Design (schema), 5. Concurrency & Locking (lock), 6. Data Access Patterns (data), 7. Monitoring & Diagnostics (monitor), 8. Advanced Features (advanced) (+1 more)
+
+### Community 61 - "Workers Runtime Patterns"
+Cohesion: 0.20
+Nodes (10): Always await or waitUntil Promises, Be aware of platform limits, Code Patterns, Development & Testing, Do not store request-scoped state in global scope, Explicit error handling over passThroughOnException, Security, Test with @cloudflare/vitest-plugin (+2 more)
+
+### Community 63 - "getSupabaseEnv"
+Cohesion: 0.42
+Nodes (7): ConfigurarPage(), metadata, clean(), getSupabaseEnv(), isSupabaseConfigured(), normalizeSupabaseUrl(), runtimeEnv()
+
+### Community 64 - "Implementation Workflow"
+Cohesion: 0.25
+Nodes (8): Implementation Workflow, Step 1: Audit the App, Step 2: Add CSS Recipes, Step 3: Isolate Persistent Elements, Step 4: Add Directional Page Transitions, Step 5: Add Suspense Reveals, Step 6: Add Shared Element Transitions, Step 7: Verify Each Navigation Path
+
+### Community 65 - "Implementation Workflow"
+Cohesion: 0.25
+Nodes (8): Implementation Workflow, Step 1: Audit the App, Step 2: Add CSS Recipes, Step 3: Isolate Persistent Elements, Step 4: Add Directional Page Transitions, Step 5: Add Suspense Reveals, Step 6: Add Shared Element Transitions, Step 7: Verify Each Navigation Path
+
+### Community 66 - "search.py"
+Cohesion: 0.29
+Nodes (3): format_output(), _require_design_system(), validate_args()
+
+### Community 67 - "Web Application Testing"
+Cohesion: 0.25
+Nodes (7): Best Practices, Common Pitfall, Decision Tree: Choosing Your Approach, Example: Using with_server.py, Reconnaissance-Then-Action Pattern, Reference Files, Web Application Testing
+
+### Community 68 - "Type Validation"
+Cohesion: 0.25
+Nodes (7): Binding access — the most common error, Env interface, Handler and class signatures, Serialization Boundaries, Stale class patterns, Type Validation, Workers Platform API Checks
+
+### Community 69 - "Frontend Design"
+Cohesion: 0.29
+Nodes (6): Design principles, Frontend Design, Ground your designs in the subject matter, More on writing in design, Process: plan, review against the brief, build, critique, Restraint and self-critique
+
+### Community 70 - "1. Eliminating Waterfalls"
+Cohesion: 0.29
+Nodes (7): 1.1 Check Cheap Conditions Before Async Flags, 1.2 Defer Await Until Needed, 1.3 Dependency-Based Parallelization, 1.4 Prevent Waterfall Chains in API Routes, 1.5 Promise.all() for Independent Operations, 1.6 Strategic Suspense Boundaries, 1. Eliminating Waterfalls
+
+### Community 71 - "2. Bundle Size Optimization"
+Cohesion: 0.29
+Nodes (7): 2.1 Avoid Barrel File Imports, 2.2 Conditional Module Loading, 2.3 Defer Non-Critical Third-Party Libraries, 2.4 Dynamic Imports for Heavy Components, 2.5 Prefer Statically Analyzable Paths, 2.6 Preload Based on User Intent, 2. Bundle Size Optimization
+
+### Community 72 - "supabase/proxy.ts"
+Cohesion: 0.43
+Nodes (5): isPublic(), PUBLIC_PATHS, updateSession(), config, proxy()
+
+### Community 73 - "React View Transitions Skill"
+Cohesion: 0.33
+Nodes (5): Installation, React View Transitions Skill, Resources, Skill Structure, What This Skill Covers
+
+### Community 74 - "Supabase Postgres Best Practices"
+Cohesion: 0.33
+Nodes (5): How to Use, References, Rule Categories by Priority, Supabase Postgres Best Practices, When to Apply
+
+### Community 75 - "_row_identities"
+Cohesion: 0.33
+Nodes (3): _exact_row_identity(), _row_identities(), _style_identity()
+
+### Community 76 - "_select_palette_for_mode"
+Cohesion: 0.33
+Nodes (3): _derive_dark_palette(), _derive_light_palette(), _select_palette_for_mode()
+
+### Community 77 - "8. Advanced Patterns"
+Cohesion: 0.40
+Nodes (5): 8.1 Do Not Put Effect Events in Dependency Arrays, 8.2 Initialize App Once, Not Per Mount, 8.3 Store Event Handlers in Refs, 8.4 useEffectEvent for Stable Callback Refs, 8. Advanced Patterns
+
+### Community 78 - "Architecture"
+Cohesion: 0.40
+Nodes (5): Architecture, Use bindings for Cloudflare services, not REST APIs, Use Hyperdrive for external database connections, Use Queues and Workflows for async and background work, Use service bindings for Worker-to-Worker communication
+
+### Community 79 - "Skill feedback"
+Cohesion: 0.40
+Nodes (4): Issue body, Skill feedback, Steps, What not to include
+
+### Community 81 - "Prefer Statically Analyzable Paths"
+Cohesion: 0.50
+Nodes (3): File-System Paths, Import Paths, Prefer Statically Analyzable Paths
+
+### Community 84 - "Request & Response Handling"
+Cohesion: 0.50
+Nodes (4): Request & Response Handling, Stream request and response bodies, Use waitUntil for work after the response, Use Zod 4.5.0 or later
 
 ## Knowledge Gaps
-- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **108 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `ui.tsx` to `getDb`, `lucide-react`, `financas/page.tsx`, `minha-vida/[id]/page.tsx`, `todayISO`, `createClient`, `SubmitButton`, `dependencies`, `react`, `@opennextjs/cloudflare`, `package.json`, `metas/page.tsx`, `manifest.ts`, `not-found.tsx`, `app/page.tsx`?**
-  _High betweenness centrality (0.187) - this node is a cross-community bridge._
-- **Should `ui.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.1214574898785425 - nodes in this community are weakly interconnected._
-- **Why does `getDb()` connect `getDb` to `lucide-react`, `ui.tsx`, `financas/page.tsx`, `minha-vida/[id]/page.tsx`, `todayISO`, `createClient`, `SubmitButton`, `metas/page.tsx`?**
-  _High betweenness centrality (0.073) - this node is a cross-community bridge._
-- **Should `financas/page.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.12183908045977011 - nodes in this community are weakly interconnected._
-- **Why does `lucide-react` connect `lucide-react` to `ui.tsx`, `financas/page.tsx`, `minha-vida/[id]/page.tsx`, `todayISO`, `createClient`, `SubmitButton`, `dependencies`, `package.json`?**
-  _High betweenness centrality (0.052) - this node is a cross-community bridge._
-- **Should `createClient` be split into smaller, more focused modules?**
-  _Cohesion score 0.07049180327868852 - nodes in this community are weakly interconnected._
-- **Should `Configuração do Duda OS` be split into smaller, more focused modules?**
-  _Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected._
+- **Why does `next` connect `minha-vida/[id]/page.tsx` to `getDb`, `lancamentos/page.tsx`, `createClient`, `supabase/proxy.ts`, `package.json`, `dependencies`, `app/layout.tsx`, `@opennextjs/cloudflare`, `getSupabaseEnv`?**
+  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+- **Should `validate_data.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.08181818181818182 - nodes in this community are weakly interconnected._
+- **Why does `getDb()` connect `getDb` to `minha-vida/[id]/page.tsx`, `lancamentos/page.tsx`, `createClient`?**
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
+- **Should `minha-vida/[id]/page.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.0734549138804458 - nodes in this community are weakly interconnected._
+- **Why does `lucide-react` connect `minha-vida/[id]/page.tsx` to `package.json`, `lancamentos/page.tsx`, `dependencies`, `createClient`?**
+  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+- **Should `lancamentos/page.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.0633964429145152 - nodes in this community are weakly interconnected._
+- **Should `.generate` be split into smaller, more focused modules?**
+  _Cohesion score 0.07152496626180836 - nodes in this community are weakly interconnected._

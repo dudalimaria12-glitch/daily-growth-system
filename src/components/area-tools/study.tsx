@@ -4,7 +4,7 @@ import { addDays, shortDate, todayISO } from "@/lib/dates";
 import { getDb } from "@/lib/db";
 import { STUDY_KIND } from "@/lib/options";
 import { SubmitButton } from "../submit-button";
-import { Badge, btnCls, Card, Empty, Field, iconBtnCls, inputCls, Options, Progress } from "../ui";
+import { Badge, btnCls, Card, Empty, Field, iconBtnCls, inputCls, Options, Progress, Stat } from "../ui";
 
 type Log = {
   id: string;
@@ -243,13 +243,4 @@ export async function StudyTool() {
   );
 }
 
-export function Stat({ label, value, tone }: { label: string; value: string; tone?: "ok" | "danger" }) {
-  return (
-    <div className="rounded-2xl border border-line bg-surface p-3">
-      <p className="text-[11px] text-muted">{label}</p>
-      <p className={`mt-1 text-lg font-semibold tabular-nums ${tone === "ok" ? "text-emerald-700 dark:text-emerald-400" : tone === "danger" ? "text-danger" : ""}`}>
-        {value}
-      </p>
-    </div>
-  );
-}
+export { Stat };

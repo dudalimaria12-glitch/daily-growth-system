@@ -8,6 +8,8 @@ export type CurrentUser = {
   email: string | null;
   name: string;
   avatarUrl: string | null;
+  /** Metadados livres da conta (ex.: perfil financeiro). */
+  metadata: Record<string, unknown>;
 };
 
 /** Usuária logada (verificada no servidor). Redireciona para /login se não houver. */
@@ -23,5 +25,6 @@ export const requireUser = cache(async (): Promise<CurrentUser> => {
     email: data.user.email ?? null,
     name: fullName.split(" ")[0] || "você",
     avatarUrl: meta.avatar_url ?? meta.picture ?? null,
+    metadata: meta,
   };
 });

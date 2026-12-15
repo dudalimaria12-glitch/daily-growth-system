@@ -44,7 +44,7 @@ export default async function InboxPage() {
 
   return (
     <>
-      <PageHeader title="Inbox" subtitle="Capture sem pensar. Organize depois, na revisão." />
+      <PageHeader eyebrow="Dia a dia" title="Inbox" subtitle="Capture sem pensar. Organize depois, na revisão." />
       <div className="grid gap-4">
         <Card>
           <form action={captureInbox} className="grid gap-2">

@@ -30,7 +30,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/metas", label: "Metas", icon: Target, description: "Objetivos anuais, trimestrais e mensais." },
   { href: "/minha-vida", label: "Minha vida", icon: Compass, description: "Suas áreas da vida, com metas e projetos de cada uma." },
   { href: "/calendario", label: "Calendário", icon: CalendarDays, description: "Compromissos e blocos sincronizados com o Google Calendar." },
-  { href: "/financas", label: "Finanças", icon: Wallet, description: "Finanças pessoais e, separadas, as de cada negócio." },
+  { href: "/financas", label: "Finanças", icon: Wallet, description: "Gráficos, lançamentos, impostos e assistente financeiro." },
   { href: "/biblioteca", label: "Biblioteca", icon: BookOpen, description: "Materiais, referências, protocolos e aprendizados." },
   { href: "/revisoes", label: "Revisões", icon: ClipboardCheck, description: "Revisões diária, semanal, mensal e anual." },
 ];
@@ -42,12 +42,19 @@ export const SETTINGS_ITEM: NavItem = {
   description: "Conta, fuso horário, integrações e exportação.",
 };
 
-/** Barra inferior do celular: as 4 telas mais usadas + "Mais". */
+/** Menu lateral em grupos, do dia a dia ao longo prazo. */
+export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
+  { label: "Dia a dia", items: [NAV_ITEMS[0], NAV_ITEMS[1], NAV_ITEMS[2], NAV_ITEMS[6]] },
+  { label: "Planejar", items: [NAV_ITEMS[3], NAV_ITEMS[4], NAV_ITEMS[9]] },
+  { label: "Vida", items: [NAV_ITEMS[5], NAV_ITEMS[7], NAV_ITEMS[8]] },
+];
+
+/** Barra inferior do celular: as 4 telas mais usadas + "Mais". A Inbox fica no botão de captura. */
 export const MOBILE_TABS: NavItem[] = [
   NAV_ITEMS[0],
   NAV_ITEMS[1],
-  NAV_ITEMS[2],
   NAV_ITEMS[5],
+  NAV_ITEMS[7],
   { href: "/mais", label: "Mais", icon: LayoutGrid, description: "Todas as telas." },
 ];
 

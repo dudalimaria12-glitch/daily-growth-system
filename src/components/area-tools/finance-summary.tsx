@@ -3,8 +3,8 @@ import { monthTransactions, summarize } from "@/lib/data/finance";
 import { monthInfo, todayISO } from "@/lib/dates";
 import { formatMoney } from "@/lib/form";
 import { LEDGERS } from "@/lib/options";
-import { Card } from "../ui";
-import { Stat } from "./study";
+
+import { Card, Stat } from "../ui";
 
 /** Resumo do mês de um ou mais livros, com link para a tela de Finanças. */
 export async function FinanceSummary({ ledgers }: { ledgers: (keyof typeof LEDGERS)[] }) {

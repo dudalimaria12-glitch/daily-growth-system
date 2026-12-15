@@ -56,6 +56,7 @@ export default async function CalendarioPage({ searchParams }: PageProps<"/calen
   return (
     <>
       <PageHeader
+        eyebrow="Dia a dia"
         title="Calendário"
         subtitle={label.charAt(0).toUpperCase() + label.slice(1)}
         action={
@@ -71,7 +72,7 @@ export default async function CalendarioPage({ searchParams }: PageProps<"/calen
           <QuickTaskForm placeholder="Ex.: Consulta, plantão, reunião…" defaults={{ due_date: today }} pickers={pickers} withTime />
         </Card>
 
-        <div className="overflow-hidden rounded-2xl border border-line bg-surface">
+        <div className="overflow-hidden rounded-3xl border border-line bg-surface shadow-card">
           <div className="grid grid-cols-7 border-b border-line text-center text-[11px] font-medium text-muted">
             {["seg", "ter", "qua", "qui", "sex", "sáb", "dom"].map((d) => (
               <div key={d} className="py-1.5">{d}</div>

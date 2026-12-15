@@ -39,7 +39,7 @@ export default async function MetaPage({ params }: PageProps<"/metas/[id]">) {
       <Link href="/metas" className="mb-2 inline-block text-sm text-muted hover:text-fg">
         ← Metas
       </Link>
-      <PageHeader title={g.title} subtitle={`${GOAL_HORIZON[g.horizon as keyof typeof GOAL_HORIZON]} · ${GOAL_STATUS[g.status as keyof typeof GOAL_STATUS]}`} />
+      <PageHeader eyebrow="Meta" title={g.title} subtitle={`${GOAL_HORIZON[g.horizon as keyof typeof GOAL_HORIZON]} · ${GOAL_STATUS[g.status as keyof typeof GOAL_STATUS]}`} />
       <div className="grid gap-4">
         <Card title="Progresso">
           <Progress value={g.progress} />
