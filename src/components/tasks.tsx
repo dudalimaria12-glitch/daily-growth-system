@@ -171,10 +171,10 @@ export function QuickTaskForm({
       {defaults.project_id && <input type="hidden" name="project_id" value={defaults.project_id} />}
       {defaults.goal_id && <input type="hidden" name="goal_id" value={defaults.goal_id} />}
       {defaults.area_id && !pickers && <input type="hidden" name="area_id" value={defaults.area_id} />}
-      <div className="flex gap-2">
-        <input name="title" required placeholder={placeholder} className={inputCls} aria-label="Título da tarefa" />
+      <div className={`flex gap-2 ${withDate ? "flex-wrap sm:flex-nowrap" : ""}`}>
+        <input name="title" required placeholder={placeholder} className={`${inputCls} ${withDate ? "basis-full sm:basis-auto" : ""}`} aria-label="Título da tarefa" />
         {withDate && (
-          <input type="date" name="due_date" defaultValue={defaults.due_date ?? ""} className={`${inputCls} w-auto!`} aria-label="Data" />
+          <input type="date" name="due_date" defaultValue={defaults.due_date ?? ""} className={`${inputCls} flex-1 sm:w-auto! sm:flex-none`} aria-label="Data" />
         )}
         <SubmitButton className={btnCls} pendingText="…">Adicionar</SubmitButton>
       </div>

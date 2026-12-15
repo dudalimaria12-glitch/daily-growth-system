@@ -1,240 +1,280 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Repeat, Trash2 } from "lucide-react";
-import { Stat } from "@/components/area-tools/study";
-import { PageHeader } from "@/components/page-header";
-import { SubmitButton } from "@/components/submit-button";
-import { Badge, btnCls, btnGhostCls, Card, Disclosure, Empty, Field, iconBtnCls, inputCls, Progress, Tabs } from "@/components/ui";
-import { copyRecurring, createTransaction, deleteBudget, deleteTransaction, saveBudget, toggleTransactionStatus } from "@/lib/actions/finance";
-import { monthTransactions, summarize } from "@/lib/data/finance";
-import { isValidMonth, monthInfo, shortDate, todayISO } from "@/lib/dates";
+import {
+  AlertTriangle,
+  ArrowDownLeft,
+  ArrowUpRight,
+  CalendarClock,
+  Landmark,
+  PiggyBank,
+  Plus,
+  Sparkles,
+  TrendingUp,
+  type LucideIcon,
+} from "lucide-react";
+import { MonthlyBars, RankBars, Ring, SplitBar } from "@/components/charts";
+import { FinanceHeader } from "@/components/finance-header";
+import { btnCls, Callout, Card, Empty, Stat, type Tone } from "@/components/ui";
+import { shortDate } from "@/lib/dates";
 import { getDb } from "@/lib/db";
+import { getFinanceProfile } from "@/lib/finance/profile";
+import { REGIMES, pct } from "@/lib/finance/tax";
+import { estimateTax, financeParams, monthlySeries, shortMonth, summarize, workIncome } from "@/lib/finance/view";
 import { formatMoney } from "@/lib/form";
 import { LEDGERS } from "@/lib/options";
 
 export const metadata: Metadata = { title: "Finanças" };
 
-const CATEGORIES: Record<keyof typeof LEDGERS, { receita: string[]; despesa: string[] }> = {
-  pessoal: {
-    receita: ["Salário", "Plantão", "Bolsa", "Outros"],
-    despesa: ["Moradia", "Alimentação", "Transporte", "Saúde", "Estudos", "Lazer", "Roupas", "Assinaturas", "Dízimo/doações", "Dívidas", "Outros"],
-  },
-  glow: {
-    receita: ["Ingressos", "Patrocínio", "Produtos", "Desafio", "Parceria"],
-    despesa: ["Local", "Buffet", "Brindes", "Decoração", "Fotografia", "Marketing", "Taxas", "Outros"],
-  },
-  agencia: {
-    receita: ["Mensalidade", "Projeto avulso", "Consultoria"],
-    despesa: ["Ferramentas", "Freelancers", "Impostos", "Tráfego", "Equipamento", "Outros"],
-  },
-  daily: {
-    receita: ["Publi", "Afiliados", "Produto digital", "UGC"],
-    despesa: ["Equipamento", "Edição", "Ferramentas", "Cenário", "Outros"],
-  },
-};
+type Insight = { tone: Tone; icon: LucideIcon; title: string; text: string; href?: string };
 
 export default async function FinancasPage({ searchParams }: PageProps<"/financas">) {
-  const sp = await searchParams;
-  const ledger = (typeof sp.livro === "string" && sp.livro in LEDGERS ? sp.livro : "pessoal") as keyof typeof LEDGERS;
-  const today = todayISO();
-  const ym = isValidMonth(sp.mes) ? sp.mes : today.slice(0, 7);
-  const { first, last, label, prev, next } = monthInfo(ym);
-  const prevInfo = monthInfo(prev);
+  const { ledger, ym, info } = financeParams(await searchParams);
+  const { label, prev, next } = info;
   const { supabase } = await getDb();
+  const isPersonal = ledger === "pessoal";
 
-  const [rows, budgets] = await Promise.all([
-    monthTransactions(first, last, [ledger]),
-    supabase.from("budgets").select("id, category, amount").eq("ledger", ledger).is("deleted_at", null).order("category"),
+  const [{ months, byMonth }, budgets, profile] = await Promise.all([
+    monthlySeries(ym, 6, [ledger]),
+    supabase.from("budgets").select("category, amount").eq("ledger", ledger).is("deleted_at", null),
+    getFinanceProfile(),
   ]);
+  const rows = byMonth.get(ym) ?? [];
   const s = summarize(rows);
-  const q = (extra: Record<string, string>) => `/financas?${new URLSearchParams({ livro: ledger, mes: ym, ...extra }).toString()}`;
+  const q = (path: string) => `${path}?${new URLSearchParams({ livro: ledger, mes: ym }).toString()}`;
 
-  // Despesas por categoria x orçamento.
+  // Série mensal (pago + pendente para mostrar o mês inteiro).
+  const series = months.map((m) => {
+    const list = byMonth.get(m) ?? [];
+    return {
+      key: m,
+      label: shortMonth(m),
+      income: list.filter((r) => r.kind === "receita").reduce((t, r) => t + r.amount, 0),
+      expense: list.filter((r) => r.kind === "despesa").reduce((t, r) => t + r.amount, 0),
+    };
+  });
+  const previous = series.slice(0, -1).filter((m) => m.income || m.expense);
+  const avgExpense = previous.length ? previous.slice(-3).reduce((t, m) => t + m.expense, 0) / Math.min(3, previous.length) : 0;
+  const current = series[series.length - 1];
+
+  // Categorias x orçamento.
   const byCat = new Map<string, number>();
   for (const r of rows) if (r.kind === "despesa") byCat.set(r.category ?? "Sem categoria", (byCat.get(r.category ?? "Sem categoria") ?? 0) + r.amount);
-  const budgetList = ((budgets.data ?? []) as { id: string; category: string; amount: number }[]).map((b) => ({ ...b, amount: Number(b.amount) }));
-  const cats = new Set([...byCat.keys(), ...budgetList.map((b) => b.category)]);
-  const cat = CATEGORIES[ledger];
+  const budgetList = ((budgets.data ?? []) as { category: string; amount: number }[]).map((b) => ({ ...b, amount: Number(b.amount) }));
+  const catItems = [...byCat.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6)
+    .map(([c, v]) => ({ label: c, value: v, limit: budgetList.find((b) => b.category.toLowerCase() === c.toLowerCase())?.amount }));
+  const overBudget = catItems.filter((c) => c.limit && c.value > c.limit);
+
+  // Impostos do mês (livro pessoal) a partir da receita do trabalho médico.
+  const work = isPersonal ? workIncome(rows, profile) : 0;
+  const tax = isPersonal ? estimateTax(work, profile) : null;
+  const taxReserve = tax?.total ?? 0;
+
+  // Reserva de emergência.
+  const monthlyCost = Math.max(avgExpense, current.expense);
+  const reserveGoal = monthlyCost * profile.reservaMeses;
+  const reserveMonths = monthlyCost > 0 ? profile.reservaAtual / monthlyCost : 0;
+
+  const pending = rows.filter((r) => r.status === "pendente").sort((a, b) => a.occurred_on.localeCompare(b.occurred_on));
+  const income = current.income;
+  const leftover = income - current.expense - taxReserve;
+  const savingsRate = income > 0 ? leftover / income : 0;
+
+  // O "assistente": observações automáticas sobre o mês.
+  const insights: Insight[] = [];
+  if (tax && work > 0)
+    insights.push({
+      tone: "brand",
+      icon: Landmark,
+      title: `Separe ${formatMoney(tax.total)} para impostos`,
+      text: `Sobre ${formatMoney(work)} de trabalho médico neste mês, no regime ${REGIMES[profile.regime].toLowerCase()} (${pct(tax.aliquotaEfetiva)} da receita).`,
+      href: q("/financas/impostos"),
+    });
+  if (isPersonal && work === 0 && income > 0)
+    insights.push({
+      tone: "muted",
+      icon: Sparkles,
+      title: "Marque suas receitas de trabalho",
+      text: `Use categorias como ${profile.categoriasTrabalho.slice(0, 3).join(", ")} para eu calcular os impostos do mês.`,
+      href: q("/financas/impostos"),
+    });
+  if (overBudget.length)
+    insights.push({
+      tone: "danger",
+      icon: AlertTriangle,
+      title: `${overBudget.length === 1 ? "1 categoria passou" : `${overBudget.length} categorias passaram`} do limite`,
+      text: overBudget.map((c) => `${c.label} (${formatMoney(c.value - (c.limit ?? 0))} acima)`).join(", "),
+      href: q("/financas/lancamentos"),
+    });
+  if (avgExpense > 0 && current.expense > avgExpense * 1.2)
+    insights.push({
+      tone: "warn",
+      icon: TrendingUp,
+      title: "Gastos acima da média",
+      text: `${formatMoney(current.expense)} neste mês contra ${formatMoney(avgExpense)} de média nos últimos meses.`,
+    });
+  if (pending.length)
+    insights.push({
+      tone: "warn",
+      icon: CalendarClock,
+      title: `${pending.length} ${pending.length === 1 ? "lançamento pendente" : "lançamentos pendentes"}`,
+      text: `A receber ${formatMoney(s.pendingIn)} · a pagar ${formatMoney(s.pendingOut)}.`,
+      href: q("/financas/lancamentos"),
+    });
+  if (isPersonal && monthlyCost > 0 && reserveMonths < profile.reservaMeses)
+    insights.push({
+      tone: "muted",
+      icon: PiggyBank,
+      title: `Reserva cobre ${reserveMonths.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} de ${profile.reservaMeses} meses`,
+      text: `Faltam ${formatMoney(Math.max(0, reserveGoal - profile.reservaAtual))}. Para quem vive de plantão, a reserva é o que segura um mês fraco.`,
+      href: q("/financas/impostos"),
+    });
+  if (income > 0 && savingsRate >= 0.2)
+    insights.push({ tone: "ok", icon: Sparkles, title: `Você guardou ${pct(savingsRate, 0)} da receita`, text: "Acima de 20% já é um ótimo ritmo." });
 
   return (
     <>
-      <PageHeader
-        title="Finanças"
-        subtitle={label.charAt(0).toUpperCase() + label.slice(1)}
-        action={
-          <div className="flex gap-1 text-sm">
-            <Link href={`/financas?livro=${ledger}&mes=${prev}`} className="rounded-lg px-2 py-1 hover:bg-surface-2" aria-label="Mês anterior">←</Link>
-            <Link href={`/financas?livro=${ledger}`} className="rounded-lg px-2 py-1 hover:bg-surface-2">Hoje</Link>
-            <Link href={`/financas?livro=${ledger}&mes=${next}`} className="rounded-lg px-2 py-1 hover:bg-surface-2" aria-label="Próximo mês">→</Link>
-          </div>
-        }
-      />
-      <Tabs
-        current={ledger}
-        items={(Object.keys(LEDGERS) as (keyof typeof LEDGERS)[]).map((l) => ({ value: l, label: LEDGERS[l], href: `/financas?livro=${l}&mes=${ym}` }))}
-      />
-      <div className="grid gap-4">
-        <div className="grid grid-cols-3 gap-2">
-          <Stat label="Receitas" value={formatMoney(s.income)} />
-          <Stat label="Despesas" value={formatMoney(s.expense)} />
-          <Stat label="Resultado" value={formatMoney(s.result)} tone={s.result >= 0 ? "ok" : "danger"} />
-        </div>
-        {(s.pendingIn > 0 || s.pendingOut > 0) && (
-          <p className="-mt-2 text-xs text-muted">
-            Pendente: a receber {formatMoney(s.pendingIn)} · a pagar {formatMoney(s.pendingOut)} · saldo previsto {formatMoney(s.result + s.pendingIn - s.pendingOut)}
-          </p>
+      <FinanceHeader section="/financas" ledger={ledger} ym={ym} label={label} prev={prev} next={next} />
+
+      <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat label="Receitas" value={formatMoney(s.income)} icon={ArrowDownLeft} hint={s.pendingIn ? `${formatMoney(s.pendingIn)} a receber` : "no mês"} />
+        <Stat label="Despesas" value={formatMoney(s.expense)} icon={ArrowUpRight} hint={s.pendingOut ? `${formatMoney(s.pendingOut)} a pagar` : "no mês"} />
+        {isPersonal ? (
+          <Stat
+            label="Impostos a separar"
+            value={formatMoney(taxReserve)}
+            icon={Landmark}
+            tone="brand"
+            hint={work ? `${pct(tax?.aliquotaEfetiva ?? 0)} do trabalho` : "sem receita de trabalho"}
+            href={q("/financas/impostos")}
+          />
+        ) : (
+          <Stat label="Resultado" value={formatMoney(current.income - current.expense)} tone={current.income >= current.expense ? "ok" : "danger"} hint="receitas − despesas" />
         )}
+        <Stat
+          label={isPersonal ? "Sobra prevista" : "Margem"}
+          value={isPersonal ? formatMoney(leftover) : income > 0 ? pct((income - current.expense) / income, 0) : "—"}
+          tone={(isPersonal ? leftover : income - current.expense) >= 0 ? "ok" : "danger"}
+          icon={PiggyBank}
+          hint={isPersonal ? "mês todo, após gastos e impostos" : "do faturamento"}
+        />
+      </div>
 
-        <Card title={`Novo lançamento · ${LEDGERS[ledger]}`}>
-          <form action={createTransaction} className="grid gap-2 sm:grid-cols-2">
-            <input type="hidden" name="ledger" value={ledger} />
-            <input type="hidden" name="back" value={q({})} />
-            <div className="flex gap-2 sm:col-span-2">
-              <label className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line p-2 text-sm has-checked:border-brand has-checked:bg-brand-soft has-checked:text-brand">
-                <input type="radio" name="kind" value="despesa" defaultChecked className="sr-only" /> Despesa
-              </label>
-              <label className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line p-2 text-sm has-checked:border-brand has-checked:bg-brand-soft has-checked:text-brand">
-                <input type="radio" name="kind" value="receita" className="sr-only" /> Receita
-              </label>
-            </div>
-            <Field label="Valor (R$)">
-              <input name="amount" required inputMode="decimal" placeholder="0,00" className={inputCls} />
-            </Field>
-            <Field label="Data">
-              <input type="date" name="occurred_on" defaultValue={ym === today.slice(0, 7) ? today : first} className={inputCls} />
-            </Field>
-            <Field label="Descrição">
-              <input name="description" className={inputCls} placeholder="Ex.: Mercado" />
-            </Field>
-            <Field label="Categoria">
-              <input name="category" list={`cats-${ledger}`} className={inputCls} />
-              <datalist id={`cats-${ledger}`}>
-                {[...cat.despesa, ...cat.receita].map((c) => (
-                  <option key={c} value={c} />
-                ))}
-              </datalist>
-            </Field>
-            <Field label="Conta / meio">
-              <input name="method" list="methods" className={inputCls} placeholder="Pix, cartão, dinheiro…" />
-              <datalist id="methods">
-                {["Pix", "Cartão de crédito", "Cartão de débito", "Dinheiro", "Boleto", "Transferência"].map((m) => (
-                  <option key={m} value={m} />
-                ))}
-              </datalist>
-            </Field>
-            <Field label="Situação">
-              <select name="status" defaultValue="pago" className={inputCls}>
-                <option value="pago">Pago / recebido</option>
-                <option value="pendente">Pendente</option>
-              </select>
-            </Field>
-            <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" name="is_recurring" /> Fixo / recorrente todo mês
-            </label>
-            <div className="sm:col-span-2">
-              <SubmitButton className={btnCls}>Lançar</SubmitButton>
-            </div>
-          </form>
-        </Card>
+      {/* No celular as colunas somem (contents) e a ordem prioriza o assistente. */}
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start">
+        <div className="contents lg:grid lg:gap-5">
+          <Card className="order-2 lg:order-none" eyebrow="Últimos 6 meses" title={`Receitas e despesas · ${LEDGERS[ledger]}`}>
+            {series.some((m) => m.income || m.expense) ? (
+              <MonthlyBars data={series} highlight={ym} />
+            ) : (
+              <EmptyFinance href={q("/financas/lancamentos")} />
+            )}
+          </Card>
 
-        <Card title="Despesas por categoria e orçamento">
-          {cats.size === 0 ? (
-            <Empty>Sem despesas neste mês.</Empty>
-          ) : (
-            <ul className="grid gap-3">
-              {[...cats]
-                .sort((a, b) => (byCat.get(b) ?? 0) - (byCat.get(a) ?? 0))
-                .map((c) => {
-                  const spent = byCat.get(c) ?? 0;
-                  const b = budgetList.find((x) => x.category.toLowerCase() === c.toLowerCase());
-                  return (
-                    <li key={c}>
-                      <div className="mb-1 flex items-center justify-between gap-2 text-sm">
-                        <span>{c}</span>
-                        <span className="flex items-center gap-1 text-xs text-muted">
-                          {formatMoney(spent)}
-                          {b && ` de ${formatMoney(b.amount)}`}
-                          {b && spent > b.amount && <Badge tone="danger">estourou</Badge>}
-                          {b && (
-                            <form action={deleteBudget}>
-                              <input type="hidden" name="id" value={b.id} />
-                              <SubmitButton pendingText="" title="Remover orçamento" className="ml-1 text-muted hover:text-danger">×</SubmitButton>
-                            </form>
-                          )}
-                        </span>
-                      </div>
-                      {b && <Progress value={(spent / b.amount) * 100} />}
-                    </li>
-                  );
-                })}
-            </ul>
+          {income > 0 && (
+            <Card className="order-3 lg:order-none" eyebrow="Para onde foi a receita" title="Cada real que entrou neste mês">
+              <SplitBar
+                total={Math.max(income, current.expense + taxReserve)}
+                parts={[
+                  { label: "Despesas", value: current.expense, color: "var(--expense)" },
+                  ...(isPersonal ? [{ label: "Impostos (estimativa)", value: taxReserve, color: "var(--warn)" }] : []),
+                  { label: leftover >= 0 ? "Sobra" : "Faltou", value: Math.abs(leftover), color: leftover >= 0 ? "var(--income)" : "var(--danger)" },
+                ]}
+              />
+            </Card>
           )}
-          <form action={saveBudget} className="mt-4 flex flex-wrap gap-2 border-t border-line pt-3">
-            <input type="hidden" name="ledger" value={ledger} />
-            <input name="category" required list={`cats-${ledger}`} placeholder="Categoria" className={`${inputCls} min-w-32 flex-1`} aria-label="Categoria do orçamento" />
-            <input name="amount" required inputMode="decimal" placeholder="Limite R$" className={`${inputCls} w-28!`} aria-label="Limite mensal" />
-            <SubmitButton className={btnGhostCls}>Definir orçamento</SubmitButton>
-          </form>
-        </Card>
 
-        <Card
-          title={`Lançamentos (${rows.length})`}
-          action={
-            <a href={`/financas/exportar?livro=${ledger}&mes=${ym}`} className="text-xs text-brand">
-              Exportar CSV
-            </a>
-          }
-        >
-          {rows.length === 0 ? (
-            <Empty>Nenhum lançamento neste mês.</Empty>
-          ) : (
-            <ul className="divide-y divide-line">
-              {rows.map((r) => (
-                <li key={r.id} className="flex items-center gap-2 py-2 text-sm">
-                  <span className="w-12 shrink-0 text-xs text-muted">{shortDate(r.occurred_on)}</span>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate">
-                      {r.description ?? r.category ?? (r.kind === "receita" ? "Receita" : "Despesa")}
-                      {r.is_recurring && <Repeat size={12} className="ml-1 inline text-muted" aria-label="recorrente" />}
-                    </p>
-                    <p className="truncate text-xs text-muted">{[r.category, r.method].filter(Boolean).join(" · ")}</p>
+          <Card className="order-5 lg:order-none" eyebrow="Despesas do mês" title="Maiores categorias" action={<Link href={q("/financas/lancamentos")} className="text-xs font-semibold text-brand">Orçamentos →</Link>}>
+            <RankBars items={catItems} empty="Sem despesas neste mês." />
+          </Card>
+        </div>
+
+        <div className="contents lg:grid lg:gap-5">
+          <Card className="order-1 lg:order-none" eyebrow="Assistente financeiro" title="O que merece sua atenção">
+            {insights.length === 0 ? (
+              <Empty>Tudo em ordem por aqui. Lance receitas e despesas para eu acompanhar o mês com você.</Empty>
+            ) : (
+              <ul className="grid gap-2">
+                {insights.map((i) => (
+                  <li key={i.title}>
+                    {i.href ? (
+                      <Link href={i.href} className="block rounded-2xl transition hover:opacity-85">
+                        <Callout tone={i.tone} icon={i.icon} title={i.title}>
+                          {i.text}
+                        </Callout>
+                      </Link>
+                    ) : (
+                      <Callout tone={i.tone} icon={i.icon} title={i.title}>
+                        {i.text}
+                      </Callout>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+
+          {isPersonal && (
+            <Card className="order-4 lg:order-none" eyebrow="Reserva de emergência" title={`Meta: ${profile.reservaMeses} meses de custo de vida`}>
+              <div className="flex items-center gap-4">
+                <Ring value={reserveGoal > 0 ? profile.reservaAtual / reserveGoal : 0}>
+                  <span className="text-lg font-semibold tabular-nums">{reserveGoal > 0 ? pct(Math.min(1, profile.reservaAtual / reserveGoal), 0) : "—"}</span>
+                </Ring>
+                <dl className="grid flex-1 gap-1.5 text-sm">
+                  <div className="flex justify-between gap-2">
+                    <dt className="text-muted">Guardado</dt>
+                    <dd className="font-semibold tabular-nums">{formatMoney(profile.reservaAtual)}</dd>
                   </div>
-                  <form action={toggleTransactionStatus}>
-                    <input type="hidden" name="id" value={r.id} />
-                    <input type="hidden" name="status" value={r.status} />
-                    <SubmitButton pendingText="" title="Alternar pago/pendente">
-                      <Badge tone={r.status === "pago" ? "muted" : "danger"}>{r.status === "pago" ? (r.kind === "receita" ? "recebido" : "pago") : "pendente"}</Badge>
-                    </SubmitButton>
-                  </form>
-                  <span className={`w-24 text-right font-medium tabular-nums ${r.kind === "receita" ? "text-emerald-700 dark:text-emerald-400" : ""}`}>
-                    {r.kind === "receita" ? "+" : "−"}
-                    {formatMoney(r.amount)}
-                  </span>
-                  <form action={deleteTransaction}>
-                    <input type="hidden" name="id" value={r.id} />
-                    <SubmitButton pendingText="" title="Apagar lançamento" className={iconBtnCls}>
-                      <Trash2 size={14} aria-hidden />
-                    </SubmitButton>
-                  </form>
-                </li>
-              ))}
-            </ul>
+                  <div className="flex justify-between gap-2">
+                    <dt className="text-muted">Meta</dt>
+                    <dd className="font-semibold tabular-nums">{reserveGoal ? formatMoney(reserveGoal) : "—"}</dd>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <dt className="text-muted">Custo mensal</dt>
+                    <dd className="tabular-nums">{monthlyCost ? formatMoney(monthlyCost) : "—"}</dd>
+                  </div>
+                </dl>
+              </div>
+              <Link href={`${q("/financas/impostos")}#perfil`} className="mt-3 inline-block text-xs font-semibold text-brand">
+                Atualizar valor guardado →
+              </Link>
+            </Card>
           )}
-        </Card>
 
-        <Disclosure summary="Fixos e recorrentes">
-          <p className="mb-2 text-sm text-muted">
-            Copia para {label} os lançamentos marcados como recorrentes em {prevInfo.label}, como pendentes, para você confirmar quando pagar.
-          </p>
-          <form action={copyRecurring}>
-            <input type="hidden" name="ledger" value={ledger} />
-            <input type="hidden" name="from_first" value={prevInfo.first} />
-            <input type="hidden" name="from_last" value={prevInfo.last} />
-            <input type="hidden" name="target_month" value={ym} />
-            <SubmitButton className={btnGhostCls}>Copiar recorrentes do mês anterior</SubmitButton>
-          </form>
-        </Disclosure>
+          <Card className="order-6 lg:order-none" eyebrow="Pendentes" title="A pagar e a receber">
+            {pending.length === 0 ? (
+              <Empty>Nada pendente neste mês.</Empty>
+            ) : (
+              <ul className="divide-y divide-line text-sm">
+                {pending.slice(0, 8).map((r) => (
+                  <li key={r.id} className="flex items-center justify-between gap-3 py-2">
+                    <span className="min-w-0">
+                      <span className="block truncate">{r.description ?? r.category ?? "Lançamento"}</span>
+                      <span className="text-xs text-muted">{shortDate(r.occurred_on)}</span>
+                    </span>
+                    <span className={`shrink-0 font-semibold tabular-nums ${r.kind === "receita" ? "text-income" : ""}`}>
+                      {r.kind === "receita" ? "+" : "−"}
+                      {formatMoney(r.amount)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+        </div>
       </div>
     </>
+  );
+}
+
+function EmptyFinance({ href }: { href: string }) {
+  return (
+    <div className="grid place-items-center gap-3 py-8 text-center">
+      <p className="max-w-xs text-sm text-muted">Ainda não há lançamentos. Comece pelos plantões e pelas contas fixas do mês.</p>
+      <Link href={href} className={btnCls}>
+        <Plus size={16} aria-hidden /> Primeiro lançamento
+      </Link>
+    </div>
   );
 }

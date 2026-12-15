@@ -61,7 +61,7 @@ export default async function RevisoesPage({ searchParams }: PageProps<"/revisoe
 
   return (
     <>
-      <PageHeader title="Revisões" subtitle="Rituais curtos para manter tudo em dia." />
+      <PageHeader eyebrow="Planejar" title="Revisões" subtitle="Rituais curtos para manter tudo em dia." />
       <Tabs current={kind} items={(Object.keys(KINDS) as Kind[]).map((k) => ({ value: k, label: KINDS[k], href: `/revisoes?tipo=${k}` }))} />
       <div className="grid gap-4">
         <Card title="Antes de começar">

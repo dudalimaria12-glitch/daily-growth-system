@@ -32,7 +32,7 @@ export default async function ProjetosPage({ searchParams }: PageProps<"/projeto
 
   return (
     <>
-      <PageHeader title="Projetos" subtitle="Iniciativas com resultado definido, tarefas e prazo." />
+      <PageHeader eyebrow="Planejar" title="Projetos" subtitle="Iniciativas com resultado definido, tarefas e prazo." />
       <div className="grid gap-4">
         <Disclosure summary="Novo projeto" open={list.length === 0 && filter === "abertos"}>
           <form action={createProject} className="grid gap-2 sm:grid-cols-2">
@@ -82,7 +82,7 @@ export default async function ProjetosPage({ searchParams }: PageProps<"/projeto
               const pct = p.status === "concluido" ? 100 : ts.length ? (done / ts.length) * 100 : 0;
               return (
                 <li key={p.id}>
-                  <Link href={`/projetos/${p.id}`} className="block rounded-2xl border border-line bg-surface p-4 transition hover:border-brand">
+                  <Link href={`/projetos/${p.id}`} className="block rounded-3xl border border-line bg-surface p-4 shadow-card transition hover:-translate-y-0.5 hover:border-brand/40">
                     <div className="mb-1 flex flex-wrap items-center gap-2">
                       <p className="min-w-0 flex-1 font-medium">{p.title}</p>
                       {p.due_date && (

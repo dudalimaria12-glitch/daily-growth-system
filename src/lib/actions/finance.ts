@@ -4,6 +4,7 @@ import { check, getDb } from "@/lib/db";
 import { bool, date, money, oneOf, required, str, uuid } from "@/lib/form";
 import { todayISO } from "@/lib/dates";
 import { keys, LEDGERS } from "@/lib/options";
+import { REGIMES } from "@/lib/finance/tax";
 import { nowISO, refresh } from "./shared";
 
 export async function createTransaction(fd: FormData) {
@@ -103,4 +104,34 @@ export async function deleteBudget(fd: FormData) {
   if (!id) return;
   check(await supabase.from("budgets").update({ deleted_at: nowISO() }).eq("id", id));
   refresh();
+}
+
+/** Salva o perfil financeiro (regime, dependentes, reserva…) nos metadados da conta. */
+export async function saveFinanceProfile(fd: FormData) {
+  const { supabase } = await getDb();
+  const n = (name: string, max = 1e9) => {
+    const v = name === "dependentes" ? (str(fd, name, 3) ?? "0") : str(fd, name, 30);
+    if (v === null) return 0;
+    const parsed = name === "dependentes" ? Number(v) : (money(fd, name) ?? 0);
+    return Math.min(max, Math.max(0, Number.isFinite(parsed) ? parsed : 0));
+  };
+  const categorias = (str(fd, "categoriasTrabalho", 600) ?? "")
+    .split(",")
+    .map((c) => c.trim())
+    .filter(Boolean)
+    .slice(0, 20);
+  const profile = {
+    regime: oneOf(fd, "regime", keys(REGIMES)) ?? "pf",
+    dependentes: Math.round(n("dependentes", 10)),
+    iss: n("iss", 5) / 100,
+    issFixoPf: n("issFixoPf"),
+    contador: n("contador"),
+    livroCaixa: n("livroCaixa"),
+    reservaAtual: n("reservaAtual"),
+    reservaMeses: Math.max(1, Math.round(n("reservaMeses", 24))) || 6,
+    categoriasTrabalho: categorias,
+  };
+  const { error } = await supabase.auth.updateUser({ data: { finance_profile: profile } });
+  if (error) throw new Error(error.message);
+  refresh(fd);
 }

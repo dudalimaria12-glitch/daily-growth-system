@@ -69,7 +69,7 @@ export default async function AreaPage({ params }: PageProps<"/minha-vida/[id]">
       <Link href="/minha-vida" className="mb-2 inline-block text-sm text-muted hover:text-fg">
         ← Minha vida
       </Link>
-      <PageHeader title={`${area.icon ?? ""} ${area.name}`.trim()} subtitle={INTRO[template] ?? "Tarefas, projetos e metas desta área."} />
+      <PageHeader eyebrow="Área" title={`${area.icon ?? ""} ${area.name}`.trim()} subtitle={INTRO[template] ?? "Tarefas, projetos e metas desta área."} />
 
       <div className="grid gap-4">
         <AreaTool template={template} areaId={id} pickers={pickers} today={today} />

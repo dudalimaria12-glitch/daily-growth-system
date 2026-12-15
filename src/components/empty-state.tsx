@@ -13,7 +13,7 @@ export function EmptyState({
   stage?: string;
 }) {
   return (
-    <section className="flex flex-col items-center rounded-3xl border border-dashed border-line bg-surface px-6 py-12 text-center">
+    <section className="flex flex-col items-center rounded-3xl border border-dashed border-line bg-surface/70 px-6 py-14 text-center">
       <span className="mb-4 grid size-12 place-items-center rounded-2xl bg-brand-soft text-brand">
         <Icon aria-hidden size={22} />
       </span>

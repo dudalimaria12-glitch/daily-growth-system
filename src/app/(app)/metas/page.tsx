@@ -42,7 +42,7 @@ export default async function MetasPage() {
 
   return (
     <>
-      <PageHeader title="Metas" subtitle="Objetivos anuais, trimestrais e mensais, com progresso e próxima ação." />
+      <PageHeader eyebrow="Planejar" title="Metas" subtitle="Objetivos anuais, trimestrais e mensais, com progresso e próxima ação." />
       <div className="grid gap-4">
         <Disclosure summary="Nova meta" open={all.length === 0}>
           <form action={createGoal} className="grid gap-2 sm:grid-cols-2">

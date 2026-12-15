@@ -39,7 +39,7 @@ export default async function ProjetoPage({ params }: PageProps<"/projetos/[id]"
       <Link href="/projetos" className="mb-2 inline-block text-sm text-muted hover:text-fg">
         ← Projetos
       </Link>
-      <PageHeader title={p.title} subtitle={p.outcome ?? undefined} />
+      <PageHeader eyebrow="Projeto" title={p.title} subtitle={p.outcome ?? undefined} />
       <div className="grid gap-4">
         <Card>
           <Progress value={pct} />

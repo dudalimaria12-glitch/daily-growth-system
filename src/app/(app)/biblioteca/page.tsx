@@ -47,7 +47,7 @@ export default async function BibliotecaPage({ searchParams }: PageProps<"/bibli
 
   return (
     <>
-      <PageHeader title="Biblioteca" subtitle="Materiais, referências, protocolos, cursos e aprendizados. Sem dados de pacientes." />
+      <PageHeader eyebrow="Vida" title="Biblioteca" subtitle="Materiais, referências, protocolos, cursos e aprendizados. Sem dados de pacientes." />
       <div className="grid gap-4">
         <Disclosure summary="Guardar algo" open={list.length === 0 && !search && !kind}>
           <form action={createLibraryItem} className="grid gap-2 sm:grid-cols-2">

@@ -55,6 +55,7 @@ export default async function SemanaPage({ searchParams }: PageProps<"/semana">)
   return (
     <>
       <PageHeader
+        eyebrow="Dia a dia"
         title="Esta semana"
         subtitle={`${shortDate(days[0])} a ${shortDate(days[6])} · ${open.length} abertas · ${doneCount} feitas${minutes ? ` · ${Math.round(minutes / 60)}h com horário` : ""}`}
         action={
@@ -70,12 +71,14 @@ export default async function SemanaPage({ searchParams }: PageProps<"/semana">)
           <QuickTaskForm placeholder="Planejar tarefa para a semana…" defaults={{ due_date: days.includes(today) ? today : days[0] }} pickers={pickers} withTime />
         </Card>
 
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
         {days.map((d) => {
           const list = all.filter((t) => t.due_date === d);
           const posts = (content.data ?? []).filter((c) => c.publish_on === d);
           return (
             <Card
               key={d}
+              className={d === today ? "border-brand/40 lg:col-span-2" : ""}
               title={
                 <span className={d === today ? "text-brand" : ""}>
                   {shortDate(d, true)}
@@ -95,6 +98,7 @@ export default async function SemanaPage({ searchParams }: PageProps<"/semana">)
             </Card>
           );
         })}
+        </div>
 
         <Card title="Projetos ativos">
           {(projects.data ?? []).length === 0 ? (

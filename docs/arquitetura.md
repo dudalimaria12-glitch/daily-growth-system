@@ -106,3 +106,11 @@ Migração `20261212000000_etapa2_ferramentas.sql` (idempotente, já aplicada no
   O "Confirm email" do Supabase está ligado: o envio padrão do Supabase só entrega para
   e-mails da equipe do projeto e tem limite por hora; para abrir cadastro a outras pessoas,
   configure um SMTP próprio em Authentication → Emails.
+
+## Etapa 3 (dezembro de 2026): nova cara e assistente financeiro
+
+- **Visual:** papel quente, tinta escura e bordô (tokens em `src/app/globals.css`), títulos em Fraunces e texto em Manrope (`next/font`). As peças comuns (`Card`, `Stat`, `Tabs`, `Callout`, botões e campos) ficam em `src/components/ui.tsx`. Menu lateral em grupos (Dia a dia, Planejar, Vida) e barra inferior flutuante no celular, com a Inbox no botão de captura do topo.
+- **Gráficos:** `src/components/charts.tsx`, em HTML/SVG renderizado no servidor, sem biblioteca. Receitas em azul e despesas em rosa (par validado para daltonismo), com legenda e tabela para leitor de tela.
+- **Finanças** virou três telas: `/financas` (visão geral com gráficos e o assistente), `/financas/lancamentos` (lançar, orçamentos, fixos, CSV) e `/financas/impostos` (simulador PF x PJ, agenda de obrigações, checklist e perfil).
+- **Motor de impostos:** `src/lib/finance/tax.ts`, com as tabelas de 2026 (IRPF com a redução da Lei 15.270/2025, INSS, Simples Anexos III e V com fator R, Lucro Presumido). Atualize `PARAMS` todo mês de janeiro.
+- **Perfil financeiro** (regime, dependentes, livro-caixa, ISS, reserva, categorias de trabalho) fica nos metadados da conta (`user_metadata.finance_profile`), sem tabela nova nem migração.
