@@ -25,3 +25,10 @@ Rules:
 # graphify
 - **graphify** (`.claude/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
 When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
+
+## Skills do projeto (.claude/skills)
+
+- Visual e UX: `ui-ux-pro-max`, `frontend-design`, `web-design-guidelines`, `react-view-transitions`.
+- Código: `react-best-practices` (React/Next.js), `supabase`, `supabase-postgres-best-practices` (tabelas, RLS, grants).
+- Deploy: `nextjs-on-cloudflare`, `workers-best-practices` (o app roda com OpenNext no Cloudflare Workers).
+- Testes: `webapp-testing` (Playwright, prints das telas).
