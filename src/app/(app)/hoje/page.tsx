@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AlarmClock, ArrowRight, CalendarCheck, Inbox, Landmark, Star, Wallet } from "lucide-react";
 import { HabitWeek } from "@/components/area-tools/habits";
+import { GoogleEventList, GoogleNotice } from "@/components/google-events";
 import { PageHeader } from "@/components/page-header";
 import { QuickTaskForm, TaskList } from "@/components/tasks";
 import { Card, Stat } from "@/components/ui";
@@ -11,6 +12,8 @@ import { requireUser } from "@/lib/auth";
 import { listPickers, TASK_COLS, type Task } from "@/lib/data/common";
 import { formatToday, greeting, monthInfo, todayISO } from "@/lib/dates";
 import { getDb } from "@/lib/db";
+import { listEvents, mergeWithTasks } from "@/lib/google/calendar";
+import { ensureRoutineTasks } from "@/lib/routines";
 
 export const metadata: Metadata = { title: "Hoje" };
 
@@ -21,7 +24,8 @@ export default async function HojePage() {
   const formatted = formatToday();
 
   const month = monthInfo(today.slice(0, 7));
-  const [open, doneToday, inbox, pickers, money] = await Promise.all([
+  await ensureRoutineTasks();
+  const [open, doneToday, inbox, pickers, money, google] = await Promise.all([
     supabase
       .from("tasks")
       .select(TASK_COLS)
@@ -41,10 +45,11 @@ export default async function HojePage() {
     supabase.from("inbox_items").select("id", { count: "exact", head: true }).is("processed_at", null).is("deleted_at", null),
     listPickers(),
     monthTransactions(month.first, month.last, ["pessoal"]),
+    listEvents(today, today),
   ]);
   const fin = summarize(money);
 
-  const tasks = (open.data ?? []) as Task[];
+  const { tasks, googleOnly } = await mergeWithTasks((open.data ?? []) as Task[], google.events);
   const top3 = tasks.filter((t) => t.top3_on === today);
   const appointments = tasks.filter((t) => t.starts_at && t.due_date === today && t.top3_on !== today);
   const late = tasks.filter((t) => t.due_date && t.due_date < today && t.top3_on !== today);
@@ -53,6 +58,7 @@ export default async function HojePage() {
 
   const done = (doneToday.data ?? []) as Task[];
   const dayTotal = top3.length + appointments.length + forToday.length + done.length;
+  const agendaCount = appointments.length + googleOnly.length;
 
   return (
     <>
@@ -68,7 +74,7 @@ export default async function HojePage() {
 
       <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="Top 3" value={`${top3.length}/3`} icon={Star} hint="prioridades do dia" />
-        <Stat label="Compromissos" value={String(appointments.length)} icon={CalendarCheck} hint="com horário hoje" href="/calendario" />
+        <Stat label="Compromissos" value={String(agendaCount)} icon={CalendarCheck} hint={google.connected ? "hoje, com o Google" : "com horário hoje"} href="/calendario" />
         <Stat label="Inbox" value={String(inboxCount)} icon={Inbox} hint={inboxCount ? "para organizar" : "tudo organizado"} tone={inboxCount ? "brand" : undefined} href="/inbox" />
         <Stat label="Saldo do mês" value={formatMoney(fin.result)} icon={Wallet} tone={fin.result >= 0 ? "ok" : "danger"} hint="finanças pessoais" href="/financas" />
       </div>
@@ -92,9 +98,11 @@ export default async function HojePage() {
             )}
           </Card>
 
-          {appointments.length > 0 && (
+          {(agendaCount > 0 || google.error) && (
             <Card eyebrow="Agenda" title="Compromissos de hoje">
-              <TaskList tasks={appointments} pickers={pickers} showDate={false} />
+              <GoogleNotice error={google.error} />
+              <GoogleEventList events={googleOnly} className={appointments.length ? "mb-2" : ""} />
+              {appointments.length > 0 && <TaskList tasks={appointments} pickers={pickers} showDate={false} />}
             </Card>
           )}
 

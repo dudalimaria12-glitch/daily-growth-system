@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CalendarPlus } from "lucide-react";
+import { GoogleEventList, GoogleNotice } from "@/components/google-events";
 import { PageHeader } from "@/components/page-header";
 import { QuickTaskForm, TaskList } from "@/components/tasks";
 import { Card, iconBtnCls } from "@/components/ui";
 import { listPickers, TASK_COLS, type Task } from "@/lib/data/common";
 import { addDays, isValidMonth, monthInfo, shortDate, timeOf, todayISO } from "@/lib/dates";
 import { getDb } from "@/lib/db";
+import { eventsOn, listEvents, mergeWithTasks } from "@/lib/google/calendar";
+import { ensureRoutineTasks } from "@/lib/routines";
 
 export const metadata: Metadata = { title: "Calendário" };
 
@@ -31,8 +34,15 @@ export default async function CalendarioPage({ searchParams }: PageProps<"/calen
   const ym = isValidMonth(sp.mes) ? sp.mes : today.slice(0, 7);
   const { first, last, label, prev, next } = monthInfo(ym);
   const { supabase } = await getDb();
+  await ensureRoutineTasks();
 
-  const [tasks, content, pickers] = await Promise.all([
+  // Grade começando na segunda-feira.
+  const firstWeekday = (new Date(`${first}T12:00:00Z`).getUTCDay() + 6) % 7;
+  const start = addDays(first, -firstWeekday);
+  const cells: string[] = [];
+  for (let d = start; d <= last || cells.length % 7 !== 0; d = addDays(d, 1)) cells.push(d);
+
+  const [tasks, content, pickers, google] = await Promise.all([
     supabase
       .from("tasks")
       .select(TASK_COLS)
@@ -43,14 +53,10 @@ export default async function CalendarioPage({ searchParams }: PageProps<"/calen
       .order("starts_at", { ascending: true, nullsFirst: false }),
     supabase.from("content_items").select("id, title, publish_on").is("deleted_at", null).gte("publish_on", first).lte("publish_on", last),
     listPickers(),
+    listEvents(cells[0], cells[cells.length - 1]),
   ]);
-  const all = (tasks.data ?? []) as Task[];
-
-  // Grade começando na segunda-feira.
-  const firstWeekday = (new Date(`${first}T12:00:00Z`).getUTCDay() + 6) % 7;
-  const start = addDays(first, -firstWeekday);
-  const cells: string[] = [];
-  for (let d = start; d <= last || cells.length % 7 !== 0; d = addDays(d, 1)) cells.push(d);
+  const { tasks: all, googleOnly } = await mergeWithTasks((tasks.data ?? []) as Task[], google.events);
+  const upcomingGoogle = googleOnly.filter((e) => e.endDate >= today && e.date.startsWith(ym)).slice(0, 30);
   const upcoming = all.filter((t) => t.starts_at && t.due_date! >= today && t.status !== "concluida");
 
   return (
@@ -68,6 +74,7 @@ export default async function CalendarioPage({ searchParams }: PageProps<"/calen
         }
       />
       <div className="grid gap-4">
+        <GoogleNotice error={google.error} />
         <Card title="Novo compromisso">
           <QuickTaskForm placeholder="Ex.: Consulta, plantão, reunião…" defaults={{ due_date: today }} pickers={pickers} withTime />
         </Card>
@@ -82,6 +89,8 @@ export default async function CalendarioPage({ searchParams }: PageProps<"/calen
             {cells.map((d) => {
               const items = all.filter((t) => t.due_date === d);
               const posts = (content.data ?? []).filter((c) => c.publish_on === d);
+              const events = eventsOn(googleOnly, d);
+              const more = items.length + events.length - 3;
               const inMonth = d.startsWith(ym);
               return (
                 <Link
@@ -92,7 +101,13 @@ export default async function CalendarioPage({ searchParams }: PageProps<"/calen
                   <span className={`mb-0.5 inline-grid size-5 place-items-center rounded-full ${d === today ? "bg-brand text-on-brand" : ""}`}>
                     {Number(d.slice(8))}
                   </span>
-                  {items.slice(0, 3).map((t) => (
+                  {events.slice(0, 3).map((e) => (
+                    <p key={`${e.calendarId}:${e.id}`} className="truncate rounded px-0.5" style={{ background: `color-mix(in srgb, ${e.color ?? "var(--brand)"} 18%, transparent)` }}>
+                      {e.allDay ? "" : `${timeOf(e.start)} `}
+                      {e.title}
+                    </p>
+                  ))}
+                  {items.slice(0, Math.max(0, 3 - events.length)).map((t) => (
                     <p key={t.id} className={`truncate ${t.status === "concluida" ? "text-muted line-through" : t.starts_at ? "text-brand" : ""}`}>
                       {t.starts_at ? `${timeOf(t.starts_at)} ` : "• "}
                       {t.title}
@@ -101,14 +116,27 @@ export default async function CalendarioPage({ searchParams }: PageProps<"/calen
                   {posts.slice(0, 1).map((p) => (
                     <p key={p.id} className="truncate text-muted">📱 {p.title}</p>
                   ))}
-                  {items.length > 3 && <p className="text-muted">+{items.length - 3}</p>}
+                  {more > 0 && <p className="text-muted">+{more}</p>}
                 </Link>
               );
             })}
           </div>
         </div>
 
-        <Card title="Próximos compromissos com horário">
+        {upcomingGoogle.length > 0 && (
+          <Card eyebrow="Google Agenda" title="Próximos eventos do mês">
+            <ul className="grid gap-3">
+              {[...new Set(upcomingGoogle.map((e) => e.date))].map((d) => (
+                <li key={d}>
+                  <p className="mb-1 text-xs font-semibold text-muted">{shortDate(d, true)}{d === today ? " · hoje" : ""}</p>
+                  <GoogleEventList events={upcomingGoogle.filter((e) => e.date === d)} />
+                </li>
+              ))}
+            </ul>
+          </Card>
+        )}
+
+        <Card title="Próximos compromissos do Duda OS">
           {upcoming.length === 0 ? (
             <TaskList tasks={[]} empty="Nenhum compromisso com horário neste mês." />
           ) : (
@@ -119,16 +147,25 @@ export default async function CalendarioPage({ searchParams }: PageProps<"/calen
                     {shortDate(t.due_date, true)} {timeOf(t.starts_at)}
                   </span>
                   <span className="min-w-0 flex-1 truncate">{t.title}</span>
+                  {google.connected ? (
+                    t.calendar_event_id && <span className="text-[11px] text-muted" title="Sincronizado com o Google Agenda">no Google ✓</span>
+                  ) : (
                   <a href={googleLink(t)} target="_blank" rel="noreferrer" className={iconBtnCls} title="Adicionar ao Google Agenda">
                     <CalendarPlus size={16} aria-hidden />
                   </a>
+                  )}
                 </li>
               ))}
             </ul>
           )}
-          <p className="mt-3 text-xs text-muted">
-            O botão <CalendarPlus size={12} className="inline" aria-hidden /> abre o Google Agenda já preenchido. A sincronização automática nos dois sentidos fica para a próxima etapa.
-          </p>
+          {google.connected ? (
+            <p className="mt-3 text-xs text-muted">Compromissos com horário criados aqui vão sozinhos para o seu Google Agenda.</p>
+          ) : (
+            <p className="mt-3 text-xs text-muted">
+              O botão <CalendarPlus size={12} className="inline" aria-hidden /> abre o Google Agenda já preenchido.{" "}
+              <Link href="/configuracoes#google" className="font-semibold text-brand">Conecte o Google Agenda</Link> para ver seus eventos aqui e sincronizar sozinho.
+            </p>
+          )}
         </Card>
       </div>
     </>

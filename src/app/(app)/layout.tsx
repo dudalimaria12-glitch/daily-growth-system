@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mic, Plus } from "lucide-react";
+import { Mic, Plus, Search } from "lucide-react";
 import { BottomTabs, SidebarNav } from "@/components/nav-links";
 import { UserMenu } from "@/components/user-menu";
 import { requireUser } from "@/lib/auth";
@@ -32,6 +32,10 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
         >
           <Plus size={16} aria-hidden /> Capturar algo…
         </Link>
+        <form action="/buscar" role="search" className="relative -mt-2">
+          <Search size={15} aria-hidden className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted" />
+          <input name="q" placeholder="Buscar…" aria-label="Buscar em tudo" className="min-h-10 w-full rounded-xl border border-line bg-bg/60 pr-3 pl-9 text-sm outline-none transition placeholder:text-muted/80 focus:border-brand focus:ring-4 focus:ring-brand/10" />
+        </form>
         <SidebarNav inboxCount={inboxCount} />
         <div className="rounded-2xl border border-line bg-surface p-3">
           <UserMenu user={user} />
@@ -49,6 +53,9 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
             <span className="font-display text-lg font-medium">Duda OS</span>
           </Link>
           <div className="flex items-center gap-2">
+          <Link href="/buscar" className="grid size-10 place-items-center rounded-full border border-line bg-surface text-fg" aria-label="Buscar">
+            <Search size={18} aria-hidden />
+          </Link>
           <Link href="/ideias?gravar=1" className="grid size-10 place-items-center rounded-full bg-brand text-on-brand shadow-sm" aria-label="Gravar uma ideia">
             <Mic size={18} aria-hidden />
           </Link>
