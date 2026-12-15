@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GoogleSettings } from "@/components/google-settings";
 import { PageHeader } from "@/components/page-header";
 import { SubmitButton } from "@/components/submit-button";
 import { btnCls, btnGhostCls, Field, inputCls } from "@/components/ui";
@@ -41,7 +42,7 @@ export default async function ConfiguracoesPage({ searchParams }: PageProps<"/co
           {msg && (
             <p role="status" className={`mb-3 rounded-xl px-3 py-2 text-sm ${msg[1] ? "bg-brand-soft text-brand" : "bg-danger-soft text-danger"}`}>
               {msg[0]}
-              {detail && <span className="block text-xs opacity-80">{detail}</span>}
+              {detail && !sp.google && <span className="block text-xs opacity-80">{detail}</span>}
             </p>
           )}
           <form action={changePassword} className="grid gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
@@ -57,11 +58,12 @@ export default async function ConfiguracoesPage({ searchParams }: PageProps<"/co
         <Section title="Fuso horário">
           <p className="text-sm">{TIMEZONE.replace("_", " ")}</p>
         </Section>
-        <Section title="Google Calendar">
-          <p className="text-sm text-muted">
-            Por enquanto, cada compromisso tem um botão para abrir o Google Agenda já preenchido (tela Calendário).
-            A sincronização automática nos dois sentidos fica para a próxima etapa.
-          </p>
+        <Section title="Google Agenda" id="google">
+          <GoogleSettings
+            status={typeof sp.google === "string" ? sp.google : undefined}
+            detail={typeof sp.google === "string" ? detail : null}
+            sent={typeof sp.n === "string" ? sp.n : undefined}
+          />
         </Section>
         <Section title="Exportar e backup">
           <p className="mb-3 text-sm text-muted">Baixe todos os seus dados (tarefas, projetos, metas, finanças, biblioteca…) em um arquivo JSON.</p>
@@ -74,9 +76,9 @@ export default async function ConfiguracoesPage({ searchParams }: PageProps<"/co
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, children, id }: { title: string; children: React.ReactNode; id?: string }) {
   return (
-    <section className="rounded-3xl border border-line bg-surface p-5 shadow-card">
+    <section id={id} className="scroll-mt-20 rounded-3xl border border-line bg-surface p-5 shadow-card">
       <h2 className="mb-3 text-[11px] font-semibold tracking-wider text-muted uppercase">{title}</h2>
       {children}
     </section>

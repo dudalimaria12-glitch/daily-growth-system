@@ -8,6 +8,8 @@ import {
   Inbox,
   LayoutGrid,
   Lightbulb,
+  Repeat,
+  Search,
   Settings,
   Sun,
   Target,
@@ -31,10 +33,12 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/projetos", label: "Projetos", icon: FolderKanban, description: "Iniciativas com resultado definido, tarefas e prazo." },
   { href: "/metas", label: "Metas", icon: Target, description: "Objetivos anuais, trimestrais e mensais." },
   { href: "/minha-vida", label: "Minha vida", icon: Compass, description: "Suas áreas da vida, com metas e projetos de cada uma." },
-  { href: "/calendario", label: "Calendário", icon: CalendarDays, description: "Compromissos e blocos sincronizados com o Google Calendar." },
+  { href: "/calendario", label: "Calendário", icon: CalendarDays, description: "Seus compromissos e os eventos do Google Agenda, sincronizados." },
   { href: "/financas", label: "Finanças", icon: Wallet, description: "Gráficos, lançamentos, impostos e assistente financeiro." },
   { href: "/biblioteca", label: "Biblioteca", icon: BookOpen, description: "Materiais, referências, protocolos e aprendizados." },
   { href: "/revisoes", label: "Revisões", icon: ClipboardCheck, description: "Revisões diária, semanal, mensal e anual." },
+  { href: "/rotinas", label: "Rotinas", icon: Repeat, description: "O que se repete (academia, plantões, contas) vira tarefa sozinho." },
+  { href: "/buscar", label: "Buscar", icon: Search, description: "Encontre qualquer tarefa, projeto, ideia, nota ou lançamento." },
 ];
 
 export const SETTINGS_ITEM: NavItem = {
@@ -47,7 +51,7 @@ export const SETTINGS_ITEM: NavItem = {
 /** Menu lateral em grupos, do dia a dia ao longo prazo. */
 export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
   { label: "Dia a dia", items: [NAV_ITEMS[0], NAV_ITEMS[1], NAV_ITEMS[2], NAV_ITEMS[3], NAV_ITEMS[7]] },
-  { label: "Planejar", items: [NAV_ITEMS[4], NAV_ITEMS[5], NAV_ITEMS[10]] },
+  { label: "Planejar", items: [NAV_ITEMS[4], NAV_ITEMS[5], NAV_ITEMS[11], NAV_ITEMS[10]] },
   { label: "Vida", items: [NAV_ITEMS[6], NAV_ITEMS[8], NAV_ITEMS[9]] },
 ];
 

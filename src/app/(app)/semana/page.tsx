@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GoogleEventList, GoogleNotice } from "@/components/google-events";
 import { PageHeader } from "@/components/page-header";
 import { QuickTaskForm, TaskList } from "@/components/tasks";
 import { Badge, Card, Empty } from "@/components/ui";
 import { listPickers, TASK_COLS, type Task } from "@/lib/data/common";
 import { addDays, mondayOf, shortDate, todayISO } from "@/lib/dates";
 import { getDb } from "@/lib/db";
+import { eventsOn, listEvents, mergeWithTasks } from "@/lib/google/calendar";
+import { ensureRoutineTasks } from "@/lib/routines";
 
 export const metadata: Metadata = { title: "Semana" };
 
@@ -15,8 +18,9 @@ export default async function SemanaPage({ searchParams }: PageProps<"/semana">)
   const base = typeof sp.de === "string" && /^\d{4}-\d{2}-\d{2}$/.test(sp.de) ? mondayOf(sp.de) : mondayOf(today);
   const days = Array.from({ length: 7 }, (_, i) => addDays(base, i));
   const { supabase } = await getDb();
+  await ensureRoutineTasks();
 
-  const [tasks, noDate, projects, content, pickers] = await Promise.all([
+  const [tasks, noDate, projects, content, pickers, google] = await Promise.all([
     supabase
       .from("tasks")
       .select(TASK_COLS)
@@ -42,9 +46,10 @@ export default async function SemanaPage({ searchParams }: PageProps<"/semana">)
       .is("deleted_at", null)
       .gte("publish_on", days[0])
       .lte("publish_on", days[6]),
-  listPickers(),
+    listPickers(),
+    listEvents(days[0], days[6]),
   ]);
-  const all = (tasks.data ?? []) as Task[];
+  const { tasks: all, googleOnly } = await mergeWithTasks((tasks.data ?? []) as Task[], google.events);
   const open = all.filter((t) => t.status !== "concluida");
   const doneCount = all.length - open.length;
   const minutes = open.reduce((s, t) => {
@@ -67,6 +72,7 @@ export default async function SemanaPage({ searchParams }: PageProps<"/semana">)
         }
       />
       <div className="grid gap-4">
+        <GoogleNotice error={google.error} />
         <Card>
           <QuickTaskForm placeholder="Planejar tarefa para a semana…" defaults={{ due_date: days.includes(today) ? today : days[0] }} pickers={pickers} withTime />
         </Card>
@@ -75,6 +81,7 @@ export default async function SemanaPage({ searchParams }: PageProps<"/semana">)
         {days.map((d) => {
           const list = all.filter((t) => t.due_date === d);
           const posts = (content.data ?? []).filter((c) => c.publish_on === d);
+          const events = eventsOn(googleOnly, d);
           return (
             <Card
               key={d}
@@ -94,7 +101,8 @@ export default async function SemanaPage({ searchParams }: PageProps<"/semana">)
                   ))}
                 </div>
               )}
-              <TaskList tasks={list} pickers={pickers} showDate={false} empty="Livre." />
+              <GoogleEventList events={events} className={list.length ? "mb-2" : ""} />
+              {(list.length > 0 || events.length === 0) && <TaskList tasks={list} pickers={pickers} showDate={false} empty="Livre." />}
             </Card>
           );
         })}
