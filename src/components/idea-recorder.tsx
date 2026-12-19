@@ -21,8 +21,31 @@ function clock(s: number) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
-/** Botão grande de gravar: fala, para, e a IA transcreve e organiza as ideias. */
-export function IdeaRecorder({ autoStart = false }: { autoStart?: boolean }) {
+export type RecorderCopy = {
+  /** Rota da página (ex.: "/ideias"); o áudio vai para `${base}/gravar`. */
+  base: string;
+  one: string;
+  many: string;
+  idleTitle: string;
+  idleHint: string;
+  record: string;
+  placeholder: string;
+  fileName: string;
+};
+
+const IDEAS_COPY: RecorderCopy = {
+  base: "/ideias",
+  one: "1 ideia organizada",
+  many: "ideias organizadas",
+  idleTitle: "Toque e fale suas ideias",
+  idleHint: "Pode misturar tudo: eu separo, dou título e organizo por área.",
+  record: "Gravar ideia",
+  placeholder: "Escreva solto, do jeito que vier. Eu separo e organizo.",
+  fileName: "ideia",
+};
+
+/** Botão grande de gravar: fala, para, e a IA transcreve e organiza (ideias, afazeres…). */
+export function IdeaRecorder({ autoStart = false, copy = IDEAS_COPY }: { autoStart?: boolean; copy?: RecorderCopy }) {
   const router = useRouter();
   const [phase, setPhase] = useState<Phase>("idle");
   const [seconds, setSeconds] = useState(0);
@@ -55,7 +78,7 @@ export function IdeaRecorder({ autoStart = false }: { autoStart?: boolean }) {
     setPhase("sending");
     setResult(null);
     try {
-      const res = await fetch("/ideias/gravar", { method: "POST", body });
+      const res = await fetch(`${copy.base}/gravar`, { method: "POST", body });
       const data = (await res.json().catch(() => ({}))) as { error?: string; count?: number; organized?: boolean; transcript?: string };
       if (!res.ok) throw new Error(data.error ?? "Algo deu errado. Tente de novo.");
       const n = data.count ?? 0;
@@ -63,8 +86,8 @@ export function IdeaRecorder({ autoStart = false }: { autoStart?: boolean }) {
         ok: true,
         msg: data.organized
           ? n === 1
-            ? "Pronto! 1 ideia organizada."
-            : `Pronto! ${n} ideias organizadas.`
+            ? `Pronto! ${copy.one}.`
+            : `Pronto! ${n} ${copy.many}.`
           : "Guardei o que você disse. A organização automática falhou desta vez, mas dá para editar abaixo.",
         transcript: data.transcript,
       });
@@ -105,7 +128,7 @@ export function IdeaRecorder({ autoStart = false }: { autoStart?: boolean }) {
       const type = r.mimeType || mime || "audio/webm";
       const blob = new Blob(chunks.current, { type });
       const fd = new FormData();
-      fd.append("audio", blob, `ideia.${type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm"}`);
+      fd.append("audio", blob, `${copy.fileName}.${type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm"}`);
       void send(fd);
     };
     r.start(1000);
@@ -149,11 +172,11 @@ export function IdeaRecorder({ autoStart = false }: { autoStart?: boolean }) {
     stop();
   }
 
-  // Atalho do celular (/ideias?gravar=1): já abre gravando.
+  // Atalho do celular (?gravar=1): já abre gravando.
   useEffect(() => {
     if (!autoStart) return;
     const t = setTimeout(() => {
-      router.replace("/ideias", { scroll: false });
+      router.replace(copy.base, { scroll: false });
       void start();
     }, 0);
     return () => clearTimeout(t);
@@ -179,7 +202,7 @@ export function IdeaRecorder({ autoStart = false }: { autoStart?: boolean }) {
               type="button"
               onClick={recording ? stop : start}
               disabled={sending}
-              aria-label={recording ? "Parar e organizar" : "Gravar ideia"}
+              aria-label={recording ? "Parar e organizar" : copy.record}
               className={[
                 "relative grid size-28 cursor-pointer place-items-center rounded-full shadow-lg transition active:scale-95 disabled:cursor-wait",
                 recording ? "bg-danger text-white" : "bg-brand text-on-brand hover:bg-brand-strong",
@@ -201,8 +224,8 @@ export function IdeaRecorder({ autoStart = false }: { autoStart?: boolean }) {
               </>
             ) : (
               <>
-                <p className="font-semibold">Toque e fale suas ideias</p>
-                <p className="text-sm text-muted">Pode misturar tudo: eu separo, dou título e organizo por área.</p>
+                <p className="font-semibold">{copy.idleTitle}</p>
+                <p className="text-sm text-muted">{copy.idleHint}</p>
               </>
             )}
           </div>
@@ -235,9 +258,9 @@ export function IdeaRecorder({ autoStart = false }: { autoStart?: boolean }) {
             onChange={(e) => setText(e.target.value)}
             rows={5}
             required
-            placeholder="Escreva solto, do jeito que vier. Eu separo e organizo."
+            placeholder={copy.placeholder}
             className={inputCls}
-            aria-label="Suas ideias"
+            aria-label={copy.idleTitle}
           />
           <div className="flex flex-wrap gap-2">
             <button type="submit" disabled={sending || !text.trim()} className={btnCls}>
