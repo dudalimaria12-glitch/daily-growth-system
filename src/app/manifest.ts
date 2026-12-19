@@ -21,6 +21,8 @@ export default function manifest(): MetadataRoute.Manifest {
     shortcuts: [
       { name: "Hoje", url: "/hoje" },
       { name: "Inbox", url: "/inbox" },
+      { name: "Falar afazeres", url: "/afazeres?gravar=1" },
+      { name: "Gravar ideia", url: "/ideias?gravar=1" },
     ],
   };
 }
