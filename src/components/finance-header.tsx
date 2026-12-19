@@ -7,6 +7,7 @@ import type { Ledger } from "@/lib/finance/view";
 const SECTIONS = [
   { path: "/financas", label: "Visão geral" },
   { path: "/financas/lancamentos", label: "Lançamentos" },
+  { path: "/financas/contas", label: "Contas e dívidas" },
   { path: "/financas/impostos", label: "Impostos" },
 ] as const;
 
