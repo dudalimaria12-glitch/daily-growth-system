@@ -191,8 +191,13 @@ summary::-webkit-details-marker {
 }
 
 /* Abas: no toque rolam de lado e esmaecem onde ainda há mais; com mouse, quebram de linha. */
-.tab-strip {
+.tab-strip,
+.side-menu nav {
   scrollbar-width: none;
+}
+.tab-strip::-webkit-scrollbar,
+.side-menu nav::-webkit-scrollbar {
+  display: none;
 }
 .tab-strip[data-more-left],
 .tab-strip[data-more-right] {
@@ -209,6 +214,19 @@ summary::-webkit-details-marker {
 @media (pointer: fine) {
   .tab-strip {
     flex-wrap: wrap;
+  }
+}
+
+/*
+ * Menu lateral: aperta com a altura da janela para caber inteiro, sem barra de rolagem.
+ * --slack vai de 0 (janela de 648px) a 1rem (904px). No toque fica sempre no máximo.
+ */
+.side-menu {
+  --slack: clamp(0rem, calc((100dvh - 40.5rem) / 16), 1rem);
+}
+@media (pointer: coarse) {
+  .side-menu {
+    --slack: 1rem;
   }
 }
 

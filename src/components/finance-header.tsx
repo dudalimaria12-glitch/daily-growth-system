@@ -67,7 +67,7 @@ export function FinanceHeader({
                 key={s.path}
                 href={url(s.path)}
                 aria-current={on ? "page" : undefined}
-                className={`-mb-px whitespace-nowrap border-b-2 px-3 py-3 text-sm transition-colors -outline-offset-2 ${on ? "border-brand font-bold text-brand" : "border-transparent text-muted hover:text-fg"}`}
+                className={`whitespace-nowrap border-b-2 px-3 py-3 text-sm transition-colors -outline-offset-2 ${on ? "border-brand font-bold text-brand" : "border-transparent text-muted hover:text-fg"}`}
               >
                 {s.label}
               </Link>

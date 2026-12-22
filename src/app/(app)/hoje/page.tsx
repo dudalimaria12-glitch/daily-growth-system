@@ -68,7 +68,7 @@ export default async function HojePage() {
     .filter((t) => t.starts_at && t.due_date === today)
     .map((t) => {
       const start = hourOf(t.starts_at!);
-      const end = t.ends_at ? hourOf(t.ends_at) : start + 1;
+      const end = t.ends_at ? hourOf(t.ends_at) : Math.min(start + 1, 24);
       // Plantão que vira a noite termina, no desenho, à meia-noite.
       return { id: t.id, title: t.title, start, end: end > start ? end : 24, done: t.status === "concluida" };
     });

@@ -71,7 +71,11 @@ export async function ContentCalendar({ context }: { context: ContentContext }) 
 export async function ContentPipeline({ context, title = "Pipeline de conteúdo" }: { context: ContentContext; title?: string }) {
   const items = await loadContent(context);
   const active = keys(CONTENT_STATUS).filter((s) => s !== "publicado");
-  const published = items.filter((i) => i.status === "publicado").slice(0, 12);
+  // Os 12 mais recentes: a consulta vem em ordem de data para o que ainda será publicado.
+  const published = items
+    .filter((i) => i.status === "publicado")
+    .sort((a, b) => (b.publish_on ?? "").localeCompare(a.publish_on ?? ""))
+    .slice(0, 12);
   const inProgress = items.filter((i) => i.status !== "publicado");
 
   return (

@@ -103,7 +103,15 @@ export default async function IdeiasPage({ searchParams }: PageProps<"/ideias">)
 
             {ideas.length === 0 ? (
               <EmptyState title={search ? "Nenhuma ideia com essa busca" : filter === "todas" ? "Nenhuma ideia ainda" : "Nenhuma ideia aqui"}>
-                {search ? "Tente outra palavra." : filter === "todas" && "Toque no microfone e comece a falar. O título e a área ficam por minha conta."}
+                {search
+                  ? "Tente outra palavra."
+                  : filter === "todas"
+                    ? "Toque no microfone e comece a falar. O título e a área ficam por minha conta."
+                    : filter === "favoritas"
+                      ? "Toque na estrela de uma ideia para ela aparecer aqui."
+                      : filter === "arquivadas"
+                        ? "As ideias que você arquivar aparecem aqui."
+                        : "Quando uma ideia for desta área, ela aparece aqui."}
               </EmptyState>
             ) : (
               <div className="@container">

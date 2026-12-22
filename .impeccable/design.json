@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T22:09:14Z",
+  "generatedAt": "2026-12-22T22:54:29Z",
   "title": "Design System: Duda OS",
   "extensions": {
     "colorMeta": {
@@ -1137,7 +1137,8 @@
       "Do manter contraste de pelo menos 4.5:1 em todo texto, nos dois temas, e conferir a cor nova nos dois.",
       "Do pôr a data, o total ou a explicação embaixo do título, como nota.",
       "Do usar `tabular-nums` e alinhamento à direita em dinheiro.",
-      "Do mostrar o atraso com o texto \"atrasada\" e a data, além da cor."
+      "Do mostrar o atraso com o texto \"atrasada\" e a data, além da cor.",
+      "Do conferir no Windows, onde toda área que rola mostra uma barra: só a página rola, menu e abas nunca mostram barra própria."
     ],
     "donts": [
       "Don't usar rosa como enfeite, nem em título, gráfico ou botão comum.",
@@ -1152,6 +1153,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "2c221ef7895f19a081cfcf43dd6c558e5e3dc40582f1dce4c4d89f3502fb0c8c"
+    "digest": "5bd398ff729df0d69a45b5900f037cb6428fad384eda6081e5b5a9c783710566"
   }
 }
