@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "src/app/(app)/hoje/page.tsx": {
-    "mtime": 1797976671.4147272,
-    "seen": 1797977180.0131168,
-    "ast_hash": "2a17c3bd396bebaa8a63e7e4b0198a67",
+    "mtime": 1797980164.0823584,
+    "seen": 1797980191.0987432,
+    "ast_hash": "c01c26d2d517312c53406cdc12548cb1",
     "semantic_hash": ""
   },
   "src/app/(app)/inbox/page.tsx": {
@@ -246,9 +246,9 @@
     "semantic_hash": ""
   },
   "src/components/area-tools/content.tsx": {
-    "mtime": 1797976057.9683423,
-    "seen": 1797977180.0131524,
-    "ast_hash": "c3d8e1a0a8e7ed02291f52638b4ec624",
+    "mtime": 1797980164.0825083,
+    "seen": 1797980191.0988092,
+    "ast_hash": "3f9920d8ebf11b6aa99fb92333a90143",
     "semantic_hash": ""
   },
   "src/components/area-tools/finance-summary.tsx": {
@@ -1554,9 +1554,9 @@
     "semantic_hash": ""
   },
   "src/app/(app)/ideias/page.tsx": {
-    "mtime": 1797976353.0184002,
-    "seen": 1797977180.013119,
-    "ast_hash": "85c8eb9ce0f792fc6d3b21aec9457777",
+    "mtime": 1797980164.0820591,
+    "seen": 1797980191.0987484,
+    "ast_hash": "c93d5da58dee717af7c2a0022090f702",
     "semantic_hash": ""
   },
   "src/components/area-icon.tsx": {
