@@ -31,5 +31,5 @@ export function TabStrip({ current, className = "", ...props }: ComponentProps<"
     };
   }, [current]);
 
-  return <nav ref={ref} className={`tab-strip flex overflow-x-auto ${className}`} {...props} />;
+  return <nav ref={ref} className={`tab-strip flex overflow-x-auto overflow-y-hidden ${className}`} {...props} />;
 }

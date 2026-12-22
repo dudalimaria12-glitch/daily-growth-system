@@ -24,18 +24,18 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
       >
         Pular para o conteúdo
       </a>
-      <aside className="on-sea sticky top-0 hidden h-dvh flex-col gap-5 bg-sea px-3 pt-6 pb-4 text-on-sea md:flex">
+      <aside className="side-menu on-sea sticky top-0 hidden h-dvh flex-col gap-[calc(0.625rem+var(--slack)*0.625)] bg-sea px-3 pt-[calc(0.75rem+var(--slack)*0.75)] pb-[calc(0.5rem+var(--slack)*0.5)] text-on-sea md:flex">
         <Link href="/hoje" className="mx-1 w-fit rounded-lg px-2">
           <Logo />
         </Link>
         <Link
           href="/inbox"
-          className="mx-1 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-kite-air px-3 text-sm font-bold text-on-kite-air transition-colors hover:bg-kite-air-strong"
+          className="mx-1 flex min-h-[calc(2.375rem+var(--slack)*0.375)] shrink-0 items-center justify-center gap-2 rounded-xl bg-kite-air px-3 text-sm font-bold text-on-kite-air transition-colors hover:bg-kite-air-strong"
         >
           <Plus size={18} aria-hidden /> Capturar
         </Link>
         <SidebarNav inboxCount={inboxCount} />
-        <div className="border-t border-sea-2 px-2 pt-4">
+        <div className="border-t border-sea-2 px-2 pt-[calc(0.5rem+var(--slack)*0.5)]">
           <UserMenu user={user} onSea />
         </div>
       </aside>

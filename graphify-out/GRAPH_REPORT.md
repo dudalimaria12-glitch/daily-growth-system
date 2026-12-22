@@ -1,7 +1,7 @@
 # Graph Report - daily-growth-system  (2026-12-22)
 
 ## Corpus Check
-- 270 files · ~260,082 words
+- 270 files · ~260,229 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 45 file(s) not represented in the graph (top: .csv 36, (none) 6, .example 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ce1e0df1`
+- Built from commit: `893cdd00`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -225,16 +225,16 @@
 10. `Field()` - 37 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Etapa 3 (dezembro de 2026): nova cara e assistente financeiro` --references--> `Callout()`  [INFERRED]
-  docs/arquitetura.md → src/components/ui.tsx
 - `Etapa 3 (dezembro de 2026): nova cara e assistente financeiro` --references--> `Card()`  [INFERRED]
+  docs/arquitetura.md → src/components/ui.tsx
+- `Etapa 3 (dezembro de 2026): nova cara e assistente financeiro` --references--> `Callout()`  [INFERRED]
   docs/arquitetura.md → src/components/ui.tsx
 - `Etapa 3 (dezembro de 2026): nova cara e assistente financeiro` --references--> `Tabs()`  [INFERRED]
   docs/arquitetura.md → src/components/ui.tsx
 - `Etapa 3 (dezembro de 2026): nova cara e assistente financeiro` --references--> `Stat()`  [INFERRED]
   docs/arquitetura.md → src/components/ui.tsx
-- `LancamentosPage()` --calls--> `RankBars()`  [EXTRACTED]
-  src/app/(app)/financas/lancamentos/page.tsx → src/components/charts.tsx
+- `AppLayout()` --calls--> `createClient()`  [EXTRACTED]
+  src/app/(app)/layout.tsx → src/lib/supabase/server.ts
 
 ## Import Cycles
 - None detected.
@@ -616,15 +616,15 @@ Nodes (7): DEFAULT_PROFILE, FinanceProfile, getFinanceProfile(), num(), WORK_CAT
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `next` connect `next` to `getDb`, `ui.tsx`, `impostos/page.tsx`, `createClient`, `package.json`, `dependencies`, `app/layout.tsx`, `@opennextjs/cloudflare`, `kite.tsx`, `server.ts`, `afazeres/ai.ts`, `SubmitButton`, `todayISO`, `contas/page.tsx`, `ideias/page.tsx`, `(app)/layout.tsx`, `minha-vida/[id]/page.tsx`, `tasks.tsx`, `Card`, `financas/page.tsx`, `login/page.tsx`, `idea-recorder.tsx`, `finance-header.tsx`?**
-  _High betweenness centrality (0.022) - this node is a cross-community bridge._
+  _High betweenness centrality (0.015) - this node is a cross-community bridge._
 - **Should `getDb` be split into smaller, more focused modules?**
   _Cohesion score 0.1425717852684145 - nodes in this community are weakly interconnected._
-- **Why does `Arquitetura do Duda OS` connect `Arquitetura do Duda OS` to `minha-vida/[id]/page.tsx`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+- **Why does `getDb()` connect `getDb` to `ui.tsx`, `createClient`, `SubmitButton`, `todayISO`, `contas/page.tsx`, `ideias/page.tsx`, `(app)/layout.tsx`, `minha-vida/[id]/page.tsx`, `tasks.tsx`, `Card`, `financas/page.tsx`?**
+  _High betweenness centrality (0.011) - this node is a cross-community bridge._
 - **Should `validate_data.py` be split into smaller, more focused modules?**
   _Cohesion score 0.07957393483709273 - nodes in this community are weakly interconnected._
 - **Why does `Etapa 3 (dezembro de 2026): nova cara e assistente financeiro` connect `minha-vida/[id]/page.tsx` to `impostos/page.tsx`, `Arquitetura do Duda OS`, `SubmitButton`, `Card`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
 - **Should `ui.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.11951219512195121 - nodes in this community are weakly interconnected._
 - **Should `.generate` be split into smaller, more focused modules?**

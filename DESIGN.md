@@ -305,7 +305,7 @@ Etiquetas de 12px com canto de 6px e fundo no tom claro do estado (`Badge`): neu
 Fundo de painel, borda de 1px no contorno, cantos de 10px, 44px de altura e nome sempre visível acima. No foco, borda verde e um anel de 2px a 25%.
 
 ### Navigation
-Menu sobre o mar em três grupos (Dia a dia, Planejar, Vida). O item atual é um bloco claro de espuma com texto do mar. No celular, a aba atual tem o ícone sobre verde-água. As abas dentro de uma tela (`TabStrip`) rolam de lado no toque, mostram que há mais com um esmaecido e trazem a aba atual para o centro.
+Menu sobre o mar em três grupos (Dia a dia, Planejar, Vida). O item atual é um bloco claro de espuma com texto do mar. As linhas apertam junto com a altura da janela (`--slack`, em `.side-menu`), para o menu caber inteiro a partir de 585px de altura; ao pôr um item novo, confira de novo. No celular, a aba atual tem o ícone sobre verde-água. As abas dentro de uma tela (`TabStrip`) rolam de lado no toque, mostram que há mais com um esmaecido e trazem a aba atual para o centro.
 
 ### Tarefa
 Uma linha: círculo para concluir, nome, etiquetas, estrela do Top 3, seta para amanhã e lixeira. Tocar no nome abre a edição no mesmo lugar. No celular, ao abrir, as ações viram texto dentro do formulário e ele ocupa a linha inteira.
@@ -325,6 +325,7 @@ A vela em contorno, uma frase do que fazer e a ação. Quando o vazio é uma vit
 - **Do** pôr a data, o total ou a explicação embaixo do título, como nota.
 - **Do** usar `tabular-nums` e alinhamento à direita em dinheiro.
 - **Do** mostrar o atraso com o texto "atrasada" e a data, além da cor.
+- **Do** conferir no Windows, onde toda área que rola mostra uma barra: só a página rola, menu e abas nunca mostram barra própria.
 
 ### Don't:
 - **Don't** usar rosa como enfeite, nem em título, gráfico ou botão comum.

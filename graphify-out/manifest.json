@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "src/app/(app)/layout.tsx": {
-    "mtime": 1797976461.4818418,
-    "seen": 1797977180.0131214,
-    "ast_hash": "d86c5d3f7d720aec46264784aff1fab5",
+    "mtime": 1797980010.098297,
+    "seen": 1797980128.525811,
+    "ast_hash": "839963964b063d473354bb735efdfdc7",
     "semantic_hash": ""
   },
   "src/app/(app)/loading.tsx": {
@@ -192,9 +192,9 @@
     "semantic_hash": ""
   },
   "src/app/globals.css": {
-    "mtime": 1797976837.0112538,
-    "seen": 1797977180.0131385,
-    "ast_hash": "be7e2785f72eac75d71c72c0e9706f23",
+    "mtime": 1797980029.7069206,
+    "seen": 1797980128.5258534,
+    "ast_hash": "5287366e47a0e42ff6aae9fc2841ef0c",
     "semantic_hash": ""
   },
   "src/app/layout.tsx": {
@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "src/components/nav-links.tsx": {
-    "mtime": 1797976166.8483093,
-    "seen": 1797977180.0131736,
-    "ast_hash": "6582f34e2410efc3627f90f6e5498f5c",
+    "mtime": 1797980029.709384,
+    "seen": 1797980128.5258934,
+    "ast_hash": "9580b4e10daccf9d5d609b76f29439f5",
     "semantic_hash": ""
   },
   "src/components/page-header.tsx": {
@@ -660,9 +660,9 @@
     "semantic_hash": ""
   },
   "src/components/finance-header.tsx": {
-    "mtime": 1797977449.4561858,
-    "seen": 1797979655.9668941,
-    "ast_hash": "a8a3a4e5abf62b4e278bf8e9deaa060d",
+    "mtime": 1797980010.0987895,
+    "seen": 1797980128.5258772,
+    "ast_hash": "2ce8db04cca87e463b74a6c70b80d9cd",
     "semantic_hash": ""
   },
   "src/lib/finance/categories.ts": {
@@ -1524,9 +1524,9 @@
     "semantic_hash": ""
   },
   ".impeccable/design.json": {
-    "mtime": 1797977354.6956766,
-    "seen": 1797979655.9668176,
-    "ast_hash": "786a4770bb004f46df0dfcff74d89126",
+    "mtime": 1797980069.8202164,
+    "seen": 1797980128.5257835,
+    "ast_hash": "aa5a7b913ac494a617d78a07cc9a62cb",
     "semantic_hash": ""
   },
   "src/app/(app)/afazeres/gravar/route.ts": {
@@ -1584,9 +1584,9 @@
     "semantic_hash": ""
   },
   "src/components/tab-strip.tsx": {
-    "mtime": 1797975066.3875403,
-    "seen": 1797977180.0131822,
-    "ast_hash": "e39061d1fa1aedb6fd10f25a9c864b4f",
+    "mtime": 1797980010.0986576,
+    "seen": 1797980128.5259056,
+    "ast_hash": "098aa6ff541df79477ae9b1c0b8b095c",
     "semantic_hash": ""
   },
   "src/lib/actions/bills.ts": {
@@ -1650,9 +1650,9 @@
     "semantic_hash": ""
   },
   "DESIGN.md": {
-    "mtime": 1797977354.336591,
-    "seen": 1797979655.9671593,
-    "ast_hash": "5499426037bc15a7500e5c24baba4c13",
+    "mtime": 1797980069.5000563,
+    "seen": 1797980128.5261471,
+    "ast_hash": "1dd58b777735f610e94d2ff99e4dca17",
     "semantic_hash": ""
   },
   "PRODUCT.md": {

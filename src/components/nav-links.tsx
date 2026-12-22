@@ -18,7 +18,7 @@ export function SidebarNav({ inboxCount = 0 }: { inboxCount?: number }) {
         href={href}
         aria-current={active ? "page" : undefined}
         className={[
-          "flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm transition-colors -outline-offset-2",
+          "flex min-h-[calc(1.875rem+var(--slack)*0.625)] items-center gap-3 rounded-lg px-3 text-sm transition-colors -outline-offset-2",
           active ? "bg-on-sea font-semibold text-[#05403e]" : "text-on-sea hover:bg-sea-2",
         ].join(" ")}
       >
@@ -31,10 +31,10 @@ export function SidebarNav({ inboxCount = 0 }: { inboxCount?: number }) {
     );
   };
   return (
-    <nav aria-label="Principal" className="-mx-1 flex flex-1 flex-col gap-4 overflow-y-auto px-1">
+    <nav aria-label="Principal" className="-mx-1 flex min-h-0 flex-1 flex-col gap-[calc(0.5rem+var(--slack)*0.5)] overflow-y-auto px-1">
       {NAV_GROUPS.map((g) => (
-        <div key={g.label} role="group" aria-label={g.label} className="grid gap-0.5">
-          <p aria-hidden className="px-3 pb-1 text-sm text-on-sea-muted">
+        <div key={g.label} role="group" aria-label={g.label} className="grid gap-[calc(var(--slack)*0.125)]">
+          <p aria-hidden className="px-3 pb-[calc(var(--slack)*0.25)] text-sm text-on-sea-muted [@media(max-height:40.4rem)_and_(pointer:fine)]:hidden">
             {g.label}
           </p>
           {g.items.map(link)}
