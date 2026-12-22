@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AlarmClock, ChevronRight, Inbox, Landmark, Star } from "lucide-react";
 import { HabitWeek } from "@/components/area-tools/habits";
 import { DayArc, type ArcEvent } from "@/components/day-arc";
+import { GoogleEventList, GoogleNotice } from "@/components/google-events";
 import type { KitePanel } from "@/components/kite";
 import { QuickTaskForm, TaskList } from "@/components/tasks";
 import { Card, linkCls } from "@/components/ui";
@@ -12,6 +13,8 @@ import { requireUser } from "@/lib/auth";
 import { listPickers, TASK_COLS, type Task } from "@/lib/data/common";
 import { formatToday, greeting, monthInfo, timeOf, todayISO } from "@/lib/dates";
 import { getDb } from "@/lib/db";
+import { listEvents, mergeWithTasks } from "@/lib/google/calendar";
+import { ensureRoutineTasks } from "@/lib/routines";
 
 export const metadata: Metadata = { title: "Hoje" };
 
@@ -22,7 +25,8 @@ export default async function HojePage() {
   const formatted = formatToday();
 
   const month = monthInfo(today.slice(0, 7));
-  const [open, doneToday, inbox, pickers, money] = await Promise.all([
+  await ensureRoutineTasks();
+  const [open, doneToday, inbox, pickers, money, google] = await Promise.all([
     supabase
       .from("tasks")
       .select(TASK_COLS)
@@ -42,10 +46,11 @@ export default async function HojePage() {
     supabase.from("inbox_items").select("id", { count: "exact", head: true }).is("processed_at", null).is("deleted_at", null),
     listPickers(),
     monthTransactions(month.first, month.last, ["pessoal"]),
+    listEvents(today, today),
   ]);
   const fin = summarize(money);
 
-  const tasks = (open.data ?? []) as Task[];
+  const { tasks, googleOnly } = await mergeWithTasks((open.data ?? []) as Task[], google.events);
   const top3 = tasks.filter((t) => t.top3_on === today);
   const appointments = tasks.filter((t) => t.starts_at && t.due_date === today && t.top3_on !== today);
   const late = tasks.filter((t) => t.due_date && t.due_date < today && t.top3_on !== today);
@@ -64,14 +69,24 @@ export default async function HojePage() {
     const [h, m] = timeOf(ts).split(":").map(Number);
     return h + m / 60;
   };
-  const events: ArcEvent[] = [...tasks, ...done]
-    .filter((t) => t.starts_at && t.due_date === today)
-    .map((t) => {
-      const start = hourOf(t.starts_at!);
-      const end = t.ends_at ? hourOf(t.ends_at) : Math.min(start + 1, 24);
-      // Plantão que vira a noite termina, no desenho, à meia-noite.
-      return { id: t.id, title: t.title, start, end: end > start ? end : 24, done: t.status === "concluida" };
-    });
+  const events: ArcEvent[] = [
+    ...[...tasks, ...done]
+      .filter((t) => t.starts_at && t.due_date === today)
+      .map((t) => {
+        const start = hourOf(t.starts_at!);
+        const end = t.ends_at ? hourOf(t.ends_at) : Math.min(start + 1, 24);
+        // Plantão que vira a noite termina, no desenho, à meia-noite.
+        return { id: t.id, title: t.title, start, end: end > start ? end : 24, done: t.status === "concluida" };
+      }),
+    // Eventos do Google com hora que começam hoje.
+    ...googleOnly
+      .filter((e) => e.start && e.date === today)
+      .map((e) => {
+        const start = hourOf(e.start!);
+        const end = e.end && e.endDate === today ? hourOf(e.end) : 24;
+        return { id: `g:${e.calendarId}:${e.id}`, title: e.title, start, end: end > start ? end : 24, done: false };
+      }),
+  ];
 
   const status =
     dayTotal === 0
@@ -119,9 +134,11 @@ export default async function HojePage() {
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-start lg:gap-5">
         <div className="grid min-w-0 gap-4 lg:gap-5">
-          {appointments.length > 0 && (
+          {(appointments.length > 0 || googleOnly.length > 0 || google.error) && (
             <Card title="Compromissos de hoje" action={<Link href="/calendario" className={`text-sm ${linkCls}`}>Calendário</Link>}>
-              <TaskList tasks={appointments} pickers={pickers} showDate={false} />
+              <GoogleNotice error={google.error} />
+              <GoogleEventList events={googleOnly} />
+              {appointments.length > 0 && <TaskList tasks={appointments} pickers={pickers} showDate={false} />}
             </Card>
           )}
 

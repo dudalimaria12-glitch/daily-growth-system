@@ -17,10 +17,11 @@ export type Task = {
   goal_id: string | null;
   waiting_for: string | null;
   completed_at: string | null;
+  calendar_event_id: string | null;
 };
 
 export const TASK_COLS =
-  "id, title, description, status, priority, due_date, starts_at, ends_at, top3_on, area_id, project_id, goal_id, waiting_for, completed_at";
+  "id, title, description, status, priority, due_date, starts_at, ends_at, top3_on, area_id, project_id, goal_id, waiting_for, completed_at, calendar_event_id";
 
 export type Option = { id: string; title: string };
 export type AreaOption = Option & { name: string; icon: string | null; template: string | null };

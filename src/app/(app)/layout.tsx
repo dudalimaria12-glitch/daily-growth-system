@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ListChecks, Mic, Plus } from "lucide-react";
+import { ListChecks, Mic, Plus, Search } from "lucide-react";
 import { Logo } from "@/components/kite";
 import { BottomTabs, SidebarNav } from "@/components/nav-links";
 import { UserMenu } from "@/components/user-menu";
@@ -25,9 +25,14 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
         Pular para o conteúdo
       </a>
       <aside className="side-menu on-sea sticky top-0 hidden h-dvh flex-col gap-[calc(0.625rem+var(--slack)*0.625)] bg-sea px-3 pt-[calc(0.75rem+var(--slack)*0.75)] pb-[calc(0.5rem+var(--slack)*0.5)] text-on-sea md:flex">
-        <Link href="/hoje" className="mx-1 w-fit rounded-lg px-2">
-          <Logo />
-        </Link>
+        <div className="mx-1 flex items-center justify-between gap-2">
+          <Link href="/hoje" className="w-fit rounded-lg px-2">
+            <Logo />
+          </Link>
+          <Link href="/buscar" className="grid size-10 place-items-center rounded-lg text-on-sea-muted transition-colors hover:bg-sea-2 hover:text-on-sea" aria-label="Buscar em tudo" title="Buscar em tudo">
+            <Search size={19} aria-hidden />
+          </Link>
+        </div>
         <Link
           href="/inbox"
           className="mx-1 flex min-h-[calc(2.375rem+var(--slack)*0.375)] shrink-0 items-center justify-center gap-2 rounded-xl bg-kite-air px-3 text-sm font-bold text-on-kite-air transition-colors hover:bg-kite-air-strong"
