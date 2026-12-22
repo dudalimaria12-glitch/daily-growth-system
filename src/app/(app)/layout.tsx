@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mic, Plus } from "lucide-react";
+import { ListChecks, Mic, Plus } from "lucide-react";
 import { BottomTabs, SidebarNav } from "@/components/nav-links";
 import { UserMenu } from "@/components/user-menu";
 import { requireUser } from "@/lib/auth";
@@ -49,6 +49,9 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
             <span className="font-display text-lg font-medium">Duda OS</span>
           </Link>
           <div className="flex items-center gap-2">
+          <Link href="/afazeres?gravar=1" className="grid size-10 place-items-center rounded-full border border-line bg-surface text-brand shadow-sm" aria-label="Falar afazeres">
+            <ListChecks size={18} aria-hidden />
+          </Link>
           <Link href="/ideias?gravar=1" className="grid size-10 place-items-center rounded-full bg-brand text-on-brand shadow-sm" aria-label="Gravar uma ideia">
             <Mic size={18} aria-hidden />
           </Link>
