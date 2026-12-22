@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Clapperboard } from "lucide-react";
+import { Kite, type KitePanel } from "@/components/kite";
 import { PageHeader } from "@/components/page-header";
 import { QuickTaskForm, TaskList } from "@/components/tasks";
-import { Badge, Card, Empty } from "@/components/ui";
+import { Card, Empty, PeriodNav } from "@/components/ui";
 import { listPickers, TASK_COLS, type Task } from "@/lib/data/common";
 import { addDays, mondayOf, shortDate, todayISO } from "@/lib/dates";
 import { getDb } from "@/lib/db";
@@ -42,7 +44,7 @@ export default async function SemanaPage({ searchParams }: PageProps<"/semana">)
       .is("deleted_at", null)
       .gte("publish_on", days[0])
       .lte("publish_on", days[6]),
-  listPickers(),
+    listPickers(),
   ]);
   const all = (tasks.data ?? []) as Task[];
   const open = all.filter((t) => t.status !== "concluida");
@@ -55,70 +57,113 @@ export default async function SemanaPage({ searchParams }: PageProps<"/semana">)
   return (
     <>
       <PageHeader
-        eyebrow="Dia a dia"
-        title="Esta semana"
-        subtitle={`${shortDate(days[0])} a ${shortDate(days[6])} · ${open.length} abertas · ${doneCount} feitas${minutes ? ` · ${Math.round(minutes / 60)}h com horário` : ""}`}
+        title={days.includes(today) ? "Esta semana" : `Semana de ${shortDate(days[0])}`}
+        subtitle={`${shortDate(days[0])} a ${shortDate(days[6])} · ${open.length} ${open.length === 1 ? "aberta" : "abertas"} · ${doneCount} ${doneCount === 1 ? "feita" : "feitas"}${minutes ? ` · ${Math.round(minutes / 60)}h com horário` : ""}`}
         action={
-          <div className="flex gap-1 text-sm">
-            <Link href={`/semana?de=${addDays(base, -7)}`} className="rounded-lg px-2 py-1 hover:bg-surface-2" aria-label="Semana anterior">←</Link>
-            <Link href="/semana" className="rounded-lg px-2 py-1 hover:bg-surface-2">Hoje</Link>
-            <Link href={`/semana?de=${addDays(base, 7)}`} className="rounded-lg px-2 py-1 hover:bg-surface-2" aria-label="Próxima semana">→</Link>
-          </div>
+          <PeriodNav
+            prev={`/semana?de=${addDays(base, -7)}`}
+            current="/semana"
+            next={`/semana?de=${addDays(base, 7)}`}
+            unit={["Semana anterior", "Próxima semana"]}
+          />
         }
       />
-      <div className="grid gap-4">
-        <Card>
+      <nav aria-label="Dias da semana" className="on-sea mb-4 grid grid-cols-7 gap-1 rounded-3xl bg-sea p-2 text-on-sea sm:p-3 xl:mb-5">
+        {days.map((d) => {
+          const list = all.filter((t) => t.due_date === d);
+          const left = list.filter((t) => t.status !== "concluida").length;
+          const picks = all.filter((t) => t.top3_on === d);
+          const panels: KitePanel[] = [
+            ...picks.filter((t) => t.status === "concluida").map(() => "feito" as const),
+            ...picks.filter((t) => t.status !== "concluida").map(() => "escolhido" as const),
+          ];
+          const [weekday, date] = shortDate(d, true).split(", ");
+          return (
+            <a
+              key={d}
+              href={`#dia-${d}`}
+              aria-label={`${shortDate(d, true)}${d === today ? ", hoje" : ""}: ${left} ${left === 1 ? "tarefa aberta" : "tarefas abertas"}, ${picks.length} no Top 3`}
+              className={`flex min-w-0 flex-col items-center gap-1 rounded-xl px-0.5 py-2.5 transition-colors ${d === today ? "bg-on-sea text-[#05403e]" : "hover:bg-sea-2"}`}
+            >
+              <span className={`text-xs ${d === today ? "font-semibold" : "text-on-sea-muted"}`}>{weekday}</span>
+              <span className="text-lg leading-none font-bold sm:text-xl">{date.split(" ")[0]}</span>
+              <Kite flat panels={panels} className={`mt-1 w-9 sm:w-11 ${d === today ? "text-[#d81e63]" : "text-kite-air"}`} />
+              <span className={`text-xs ${d === today ? "font-medium" : "text-on-sea-muted"}`}>{left || (list.length ? "feito" : "livre")}</span>
+            </a>
+          );
+        })}
+      </nav>
+
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] xl:grid-rows-[auto_auto_1fr] xl:items-start xl:gap-5">
+        <Card className="xl:col-start-2">
           <QuickTaskForm placeholder="Planejar tarefa para a semana…" defaults={{ due_date: days.includes(today) ? today : days[0] }} pickers={pickers} withTime />
         </Card>
 
-        <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
-        {days.map((d) => {
-          const list = all.filter((t) => t.due_date === d);
-          const posts = (content.data ?? []).filter((c) => c.publish_on === d);
-          return (
-            <Card
-              key={d}
-              className={d === today ? "border-brand/40 lg:col-span-2" : ""}
-              title={
-                <span className={d === today ? "text-brand" : ""}>
-                  {shortDate(d, true)}
-                  {d === today ? " · hoje" : ""}
-                </span>
-              }
-              action={<span className="text-xs text-muted">{list.filter((t) => t.status !== "concluida").length} abertas</span>}
-            >
-              {posts.length > 0 && (
-                <div className="mb-2 flex flex-wrap gap-1">
-                  {posts.map((p) => (
-                    <Badge key={p.id} tone="brand">📱 {p.title}</Badge>
-                  ))}
+        <ol className="min-w-0 divide-y divide-line overflow-hidden rounded-3xl bg-surface xl:col-start-1 xl:row-span-3 xl:row-start-1">
+          {days.map((d) => {
+            const list = all.filter((t) => t.due_date === d);
+            const posts = (content.data ?? []).filter((c) => c.publish_on === d);
+            const isToday = d === today;
+            const [weekday, date] = shortDate(d, true).split(", ");
+            return (
+              <li
+                key={d}
+                id={`dia-${d}`}
+                aria-current={isToday ? "date" : undefined}
+                className={`grid scroll-mt-20 grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 px-4 py-3 sm:grid-cols-[3.75rem_minmax(0,1fr)] sm:px-5 sm:py-4 ${isToday ? "bg-brand-soft/55" : ""}`}
+              >
+                <h2 className={`pt-1.5 leading-none ${d < today ? "text-muted" : isToday ? "text-brand" : ""}`}>
+                  <span className={`block text-xs ${isToday ? "font-bold" : "font-medium text-muted"}`} style={{ fontStretch: "100%" }}>
+                    {isToday ? "hoje" : weekday}
+                  </span>
+                  <span className="mt-1 block text-2xl font-extrabold tracking-tight">{date.split(" ")[0]}</span>
+                  <span className="sr-only">{date.slice(date.indexOf(" "))}</span>
+                </h2>
+                <div className="min-w-0">
+                  {posts.length > 0 && (
+                    <ul className="grid gap-1 pt-2 pb-1 text-sm">
+                      {posts.map((p) => (
+                        <li key={p.id} className="flex items-center gap-3 text-muted">
+                          <span className="grid w-6 shrink-0 place-items-center">
+                            <Clapperboard size={16} aria-hidden />
+                          </span>
+                          <span className="min-w-0">
+                            Publicar: <span className="font-medium text-fg">{p.title}</span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {list.length > 0 ? (
+                    <TaskList tasks={list} pickers={pickers} showDate={false} />
+                  ) : (
+                    posts.length === 0 && <p className="flex min-h-12 items-center text-sm text-muted">Livre</p>
+                  )}
                 </div>
-              )}
-              <TaskList tasks={list} pickers={pickers} showDate={false} empty="Livre." />
-            </Card>
-          );
-        })}
-        </div>
+              </li>
+            );
+          })}
+        </ol>
 
-        <Card title="Projetos ativos">
+        <Card title="Sem data" className="xl:col-start-2">
+          <TaskList tasks={(noDate.data ?? []) as Task[]} pickers={pickers} empty="Nenhuma tarefa sem data." />
+        </Card>
+
+        <Card title="Projetos ativos" className="xl:col-start-2">
           {(projects.data ?? []).length === 0 ? (
             <Empty>Nenhum projeto ativo.</Empty>
           ) : (
-            <ul className="grid gap-1 text-sm">
+            <ul className="-my-1 divide-y divide-line text-sm">
               {(projects.data ?? []).map((p) => (
                 <li key={p.id}>
-                  <Link href={`/projetos/${p.id}`} className="flex justify-between gap-2 hover:text-brand">
+                  <Link href={`/projetos/${p.id}`} className="flex min-h-11 items-center justify-between gap-2 font-medium hover:text-brand">
                     <span>{p.title}</span>
-                    {p.due_date && <span className="text-xs text-muted">{shortDate(p.due_date)}</span>}
+                    {p.due_date && <span className="shrink-0 text-xs text-muted">{shortDate(p.due_date)}</span>}
                   </Link>
                 </li>
               ))}
             </ul>
           )}
-        </Card>
-
-        <Card title="Sem data (próximas)">
-          <TaskList tasks={(noDate.data ?? []) as Task[]} pickers={pickers} empty="Nenhuma tarefa sem data." />
         </Card>
       </div>
     </>

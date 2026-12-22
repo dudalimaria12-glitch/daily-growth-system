@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { PickerSelect } from "@/components/pickers";
 import { SubmitButton } from "@/components/submit-button";
-import { Badge, btnCls, Card, Disclosure, Empty, Field, inputCls, Options, Progress } from "@/components/ui";
+import { btnCls, Card, Disclosure, Empty, Field, inputCls, Options, Progress } from "@/components/ui";
 import { createGoal } from "@/lib/actions/projects";
 import { listPickers } from "@/lib/data/common";
-import { shortDate } from "@/lib/dates";
+import { deadline } from "@/lib/dates";
 import { getDb } from "@/lib/db";
 import { GOAL_HORIZON, GOAL_STATUS } from "@/lib/options";
 
@@ -38,12 +39,12 @@ export default async function MetasPage() {
   const all = (goals.data ?? []) as Goal[];
   const open = all.filter((g) => g.status === "ativa" || g.status === "ideia" || g.status === "pausada");
   const closed = all.filter((g) => !open.includes(g));
-  const areaName = new Map(pickers.areas.map((a) => [a.id, a.title]));
+  const areaName = new Map(pickers.areas.map((a) => [a.id, a.name]));
 
   return (
     <>
-      <PageHeader eyebrow="Planejar" title="Metas" subtitle="Objetivos anuais, trimestrais e mensais, com progresso e próxima ação." />
-      <div className="grid gap-4">
+      <PageHeader title="Metas" subtitle="Objetivos anuais, trimestrais e mensais, com progresso e próxima ação." />
+      <div className="grid gap-4 xl:gap-5">
         <Disclosure summary="Nova meta" open={all.length === 0}>
           <form action={createGoal} className="grid gap-2 sm:grid-cols-2">
             <Field label="Meta" className="sm:col-span-2">
@@ -78,43 +79,55 @@ export default async function MetasPage() {
           </form>
         </Disclosure>
 
-        {(Object.keys(GOAL_HORIZON) as (keyof typeof GOAL_HORIZON)[]).map((h) => {
-          const list = open.filter((g) => g.horizon === h);
-          return (
-            <Card key={h} title={`Metas ${GOAL_HORIZON[h].toLowerCase()}s (${list.length})`}>
-              {list.length === 0 ? (
-                <Empty>Nenhuma meta {GOAL_HORIZON[h].toLowerCase()}.</Empty>
-              ) : (
-                <ul className="grid gap-3">
-                  {list.map((g) => (
-                    <li key={g.id}>
-                      <Link href={`/metas/${g.id}`} className="block rounded-xl p-2 transition hover:bg-surface-2">
-                        <div className="mb-1 flex flex-wrap items-center gap-2">
-                          <p className="min-w-0 flex-1 text-sm font-medium">{g.title}</p>
-                          {g.status !== "ativa" && <Badge>{GOAL_STATUS[g.status]}</Badge>}
-                          {g.due_date && <Badge>{shortDate(g.due_date)}</Badge>}
-                        </div>
-                        <Progress value={g.progress} />
-                        <p className="mt-1 text-xs text-muted">
-                          {g.area_id && areaName.get(g.area_id)}
-                          {g.next_step ? ` · Próxima ação: ${g.next_step}` : ""}
-                        </p>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </Card>
-          );
-        })}
+        <div className="grid gap-4 xl:grid-cols-3 xl:items-start xl:gap-5">
+          {(Object.keys(GOAL_HORIZON) as (keyof typeof GOAL_HORIZON)[]).map((h) => {
+            const list = open.filter((g) => g.horizon === h);
+            const one = GOAL_HORIZON[h].toLowerCase();
+            return (
+              <Card
+                key={h}
+                title={`Metas ${one.replace(/al$/, "ais")}`}
+                action={list.length > 0 ? <span className="text-sm leading-7 text-muted">{list.length}</span> : undefined}
+              >
+                {list.length === 0 ? (
+                  <Empty>Nenhuma meta {one}.</Empty>
+                ) : (
+                  <ul className="-my-1 divide-y divide-line">
+                    {list.map((g) => (
+                      <li key={g.id}>
+                        <Link href={`/metas/${g.id}`} className="group block rounded-lg py-3">
+                          <p className="font-semibold text-pretty group-hover:text-brand">{g.title}</p>
+                          <p className="mt-0.5 mb-2 text-sm text-muted">
+                            {[g.area_id && areaName.get(g.area_id), g.due_date && `até ${deadline(g.due_date)}`, g.status !== "ativa" && GOAL_STATUS[g.status].toLowerCase()].filter(Boolean).join(" · ")}
+                          </p>
+                          <Progress value={g.progress} />
+                          {g.next_step && (
+                            <p className="mt-2 flex items-start gap-1.5 text-sm">
+                              <ArrowRight size={15} aria-hidden className="mt-0.5 shrink-0 text-brand" />
+                              <span className="min-w-0">
+                                <span className="sr-only">Próxima ação: </span>
+                                {g.next_step}
+                              </span>
+                            </p>
+                          )}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </Card>
+            );
+          })}
+        </div>
 
         {closed.length > 0 && (
-          <Disclosure summary={`Concluídas e encerradas (${closed.length})`}>
-            <ul className="grid gap-1 text-sm">
+          <Disclosure reveal summary={`Concluídas e encerradas (${closed.length})`}>
+            <ul className="-my-1 divide-y divide-line text-sm">
               {closed.map((g) => (
                 <li key={g.id}>
-                  <Link href={`/metas/${g.id}`} className="hover:text-brand">
-                    {g.title} · <span className="text-muted">{GOAL_STATUS[g.status]}</span>
+                  <Link href={`/metas/${g.id}`} className="flex min-h-11 items-center justify-between gap-3 hover:text-brand">
+                    <span className="min-w-0 font-medium">{g.title}</span>
+                    <span className="shrink-0 text-muted">{GOAL_STATUS[g.status].toLowerCase()}</span>
                   </Link>
                 </li>
               ))}

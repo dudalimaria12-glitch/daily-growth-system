@@ -109,8 +109,17 @@ Migração `20261212000000_etapa2_ferramentas.sql` (idempotente, já aplicada no
 
 ## Etapa 3 (dezembro de 2026): nova cara e assistente financeiro
 
-- **Visual:** papel quente, tinta escura e bordô (tokens em `src/app/globals.css`), títulos em Fraunces e texto em Manrope (`next/font`). As peças comuns (`Card`, `Stat`, `Tabs`, `Callout`, botões e campos) ficam em `src/components/ui.tsx`. Menu lateral em grupos (Dia a dia, Planejar, Vida) e barra inferior flutuante no celular, com a Inbox no botão de captura do topo.
-- **Gráficos:** `src/components/charts.tsx`, em HTML/SVG renderizado no servidor, sem biblioteca. Receitas em azul e despesas em rosa (par validado para daltonismo), com legenda e tabela para leitor de tela.
+- **Visual:** trocado em dezembro de 2026 pela "janela de vento" (ver a próxima seção). As peças comuns (`Card`, `Stat`, `Tabs`, `Callout`, botões e campos) continuam em `src/components/ui.tsx`.
+- **Gráficos:** `src/components/charts.tsx`, em HTML/SVG renderizado no servidor, sem biblioteca. Receitas em azul e despesas em coral (par validado para daltonismo nos dois temas), com legenda e tabela para leitor de tela.
 - **Finanças** virou três telas: `/financas` (visão geral com gráficos e o assistente), `/financas/lancamentos` (lançar, orçamentos, fixos, CSV) e `/financas/impostos` (simulador PF x PJ, agenda de obrigações, checklist e perfil).
 - **Motor de impostos:** `src/lib/finance/tax.ts`, com as tabelas de 2026 (IRPF com a redução da Lei 15.270/2025, INSS, Simples Anexos III e V com fator R, Lucro Presumido). Atualize `PARAMS` todo mês de janeiro.
 - **Perfil financeiro** (regime, dependentes, livro-caixa, ISS, reserva, categorias de trabalho) fica nos metadados da conta (`user_metadata.finance_profile`), sem tabela nova nem migração.
+
+## Identidade visual "A janela de vento" (dezembro de 2026)
+
+- **Ideia:** o dia é a janela de vento e o Top 3 é a vela. O arco do dia vai das 6h à meia-noite, a vela voa na hora de agora e cada prioridade é um gomo que enche quando é concluída. Amarelo é compromisso com hora que ainda vem.
+- **Guia:** `DESIGN.md` (cores, letra, peças, regras e o que não fazer) e `PRODUCT.md` (para quem é e como o app fala). Leia os dois antes de mexer em qualquer tela.
+- **Onde fica:** tokens em `src/app/globals.css`, peças em `src/components/ui.tsx`, vela em `src/components/kite.tsx`, arco do dia em `src/components/day-arc.tsx`.
+- **Letra:** só a Anek Latin (`next/font`), com largura variável: títulos mais largos, texto quase normal.
+- **Temas:** claro e escuro seguem o aparelho. Todo texto passa em contraste AA nos dois.
+- **Letra grande:** os tamanhos usam `rem`, então o app acompanha o tamanho de letra escolhido no celular.
