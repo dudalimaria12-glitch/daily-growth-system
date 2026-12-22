@@ -27,7 +27,7 @@ export async function GoogleSettings({ status, detail, sent }: { status?: string
         {banner}
         <p className="max-w-[58ch] text-sm text-pretty text-muted">
           A sincronização com o Google Agenda está pronta no app, mas falta ativar a chave do Google no servidor
-          (segredos GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET na Cloudflare). Enquanto isso, cada compromisso tem um botão
+          (segredo GOOGLE_CLIENT_SECRET no Worker da Cloudflare). Enquanto isso, cada compromisso tem um botão
           para abrir o Google Agenda já preenchido.
         </p>
       </>

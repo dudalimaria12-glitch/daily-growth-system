@@ -26,6 +26,9 @@
 	// wrangler apaga variáveis criadas só no painel da Cloudflare.
 	"vars": {
 		"NEXT_PUBLIC_SUPABASE_URL": "https://kmmfnigiulmrealcsqsc.supabase.co",
-		"NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_-IvvNFI5DWrtNh3u2kCbDg__KxO16sE"
+		"NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_-IvvNFI5DWrtNh3u2kCbDg__KxO16sE",
+		// ID do cliente OAuth do Google (público; projeto duda-os). A chave secreta
+		// fica como segredo GOOGLE_CLIENT_SECRET no painel da Cloudflare.
+		"GOOGLE_CLIENT_ID": "526306401034-erdbaq1ohrtsdj2lclq4fiea9pgvrsv0.apps.googleusercontent.com"
 	}
 }
