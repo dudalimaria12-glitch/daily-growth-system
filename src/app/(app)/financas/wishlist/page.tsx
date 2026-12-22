@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { ArrowLeftRight, CalendarClock, ExternalLink, Gift, PiggyBank, ShoppingBag, Sparkles, Trash2 } from "lucide-react";
+import { ArrowLeftRight, CalendarClock, ExternalLink, Gift, PiggyBank, Tag, Trash2 } from "lucide-react";
 import { FinanceHeader } from "@/components/finance-header";
 import { SubmitButton } from "@/components/submit-button";
-import { Badge, btnCls, btnGhostCls, Callout, Card, Disclosure, Empty, Field, iconBtnCls, inputCls, Progress, Stat, type Tone } from "@/components/ui";
+import { Badge, btnCls, btnSoftCls, Callout, Card, Disclosure, Empty, Extras, Field, iconBtnCls, inputCls, Progress, Stat, Stats, textDangerCls, type Tone } from "@/components/ui";
 import { addWishSavings, createWish, deleteWish, moveWish, purchaseWish, unpurchaseWish, updateWish } from "@/lib/actions/wishlist";
 import { shortDate } from "@/lib/dates";
 import { getDb } from "@/lib/db";
@@ -30,9 +30,9 @@ const HORIZON: Record<Horizon, { label: string; hint: string }> = {
   longo: { label: "Longo prazo", hint: "Mais de 1 ano" },
 };
 const PRIORITY: Record<number, { label: string; tone: Tone }> = {
-  1: { label: "Prioridade alta", tone: "brand" },
+  1: { label: "prioridade alta", tone: "brand" },
   2: { label: "Média", tone: "muted" },
-  3: { label: "Quando der", tone: "muted" },
+  3: { label: "quando der", tone: "muted" },
 };
 
 const MONTH_YEAR = new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", month: "short", year: "numeric" });
@@ -99,22 +99,22 @@ export default async function WishlistPage({ searchParams }: PageProps<"/financa
         showMonth={false}
       />
 
-      <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Curto prazo" value={formatMoney(curto.left)} icon={ShoppingBag} hint={`falta juntar · ${curto.items.length} ${curto.items.length === 1 ? "item" : "itens"}`} />
-        <Stat label="Longo prazo" value={formatMoney(longo.left)} icon={Sparkles} hint={`falta juntar · ${longo.items.length} ${longo.items.length === 1 ? "item" : "itens"}`} />
-        <Stat label="Já guardado" value={formatMoney(savedAll)} icon={PiggyBank} tone={savedAll > 0 ? "ok" : undefined} hint="somando todos os desejos" />
-        <Stat label={`Realizados em ${year}`} value={boughtYear.length} icon={Gift} hint={boughtYear.length ? formatMoney(boughtYear.reduce((a, w) => a + (w.price ?? 0), 0)) : "nenhum ainda"} />
-      </div>
+      <Stats className="mb-5">
+        <Stat label="Curto prazo" value={formatMoney(curto.left)} hint={`falta juntar em ${curto.items.length} ${curto.items.length === 1 ? "item" : "itens"}`} />
+        <Stat label="Longo prazo" value={formatMoney(longo.left)} hint={`falta juntar em ${longo.items.length} ${longo.items.length === 1 ? "item" : "itens"}`} />
+        <Stat label="Já guardado" value={formatMoney(savedAll)} tone={savedAll > 0 ? "ok" : undefined} hint="somando todos os desejos" />
+        <Stat label={`Realizados em ${year}`} value={boughtYear.length} hint={boughtYear.length ? formatMoney(boughtYear.reduce((a, w) => a + (w.price ?? 0), 0)) : "nenhum ainda"} />
+      </Stats>
 
       {(monthlyPlan > 0 || noPrice > 0) && (
-        <div className="mb-5 grid gap-3 lg:grid-cols-2">
+        <div className="mb-5 grid grid-cols-1 gap-3 lg:grid-cols-2">
           {monthlyPlan > 0 && (
             <Callout icon={CalendarClock} title={`Guarde ${formatMoney(monthlyPlan)} por mês para cumprir as datas`}>
               É a soma do que falta em cada desejo com data-alvo, dividido pelos meses até lá. Se apertar, mova algum para o longo prazo ou estique a data.
             </Callout>
           )}
           {noPrice > 0 && (
-            <Callout tone="muted" icon={Sparkles} title={`${noPrice} ${noPrice === 1 ? "desejo está" : "desejos estão"} sem preço`}>
+            <Callout tone="muted" icon={Tag} title={`${noPrice} ${noPrice === 1 ? "desejo está" : "desejos estão"} sem preço`}>
               Coloque um valor aproximado para ver quanto falta e quanto guardar por mês.
             </Callout>
           )}
@@ -127,7 +127,7 @@ export default async function WishlistPage({ searchParams }: PageProps<"/financa
         </Disclosure>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2 lg:items-start">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start xl:gap-5">
         {(["curto", "longo"] as const).map((h) => {
           const t = h === "curto" ? curto : longo;
           return (
@@ -135,12 +135,12 @@ export default async function WishlistPage({ searchParams }: PageProps<"/financa
               key={h}
               eyebrow={HORIZON[h].hint}
               title={HORIZON[h].label}
-              action={t.price > 0 ? <span className="text-sm font-semibold tabular-nums text-muted">{formatMoney(t.price)}</span> : undefined}
+              action={t.price > 0 ? <span className="text-sm font-semibold tabular-nums text-muted">{formatMoney(t.price)} no total</span> : undefined}
             >
               {t.items.length === 0 ? (
                 <Empty>{h === "curto" ? "Nada para os próximos meses ainda." : "Sonhos maiores entram aqui: viagem, carro, apartamento…"}</Empty>
               ) : (
-                <ul className="grid gap-3">
+                <ul className="-mb-2 divide-y divide-line">
                   {t.items.map((w) => (
                     <WishItem key={w.id} w={w} today={today} back={back} />
                   ))}
@@ -153,31 +153,31 @@ export default async function WishlistPage({ searchParams }: PageProps<"/financa
 
       {bought.length > 0 && (
         <div className="mt-5">
-          <Disclosure summary={`Realizados (${bought.length})`}>
-            <ul className="-mx-2 divide-y divide-line">
+          <Disclosure reveal summary={`Realizados (${bought.length})`}>
+            <ul className="divide-y divide-line">
               {bought.map((w) => (
-                <li key={w.id} className="flex items-center gap-3 px-2 py-2.5 text-sm">
-                  <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-xl bg-ok-soft text-ok">
+                <li key={w.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5 text-sm">
+                  <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-lg bg-ok-soft text-ok">
                     <Gift size={16} />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium">{w.title}</p>
-                    <p className="text-xs text-muted">
+                    <p className="text-item break-words">{w.title}</p>
+                    <p className="text-note text-muted">
                       {HORIZON[w.horizon].label} · comprado em {shortDate(w.purchased_at!)}
                     </p>
                   </div>
-                  {w.price && <span className="font-semibold tabular-nums">{formatMoney(w.price)}</span>}
+                  {w.price && <span className="ml-auto font-semibold tabular-nums">{formatMoney(w.price)}</span>}
                   <form action={unpurchaseWish}>
                     <input type="hidden" name="id" value={w.id} />
                     <input type="hidden" name="back" value={back} />
-                    <SubmitButton pendingText="" className="cursor-pointer text-xs font-semibold text-muted hover:text-fg">
+                    <SubmitButton pendingText="" className="inline-flex min-h-10 cursor-pointer items-center rounded-lg px-2 text-sm font-semibold text-brand hover:bg-brand-soft">
                       Desfazer
                     </SubmitButton>
                   </form>
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-xs text-muted">Desfazer só volta o item para a lista. Se você lançou a despesa, apague-a em Lançamentos.</p>
+            <p className="mt-3 text-note text-muted">Desfazer só volta o item para a lista. Se você lançou a despesa, apague-a em Lançamentos.</p>
           </Disclosure>
         </div>
       )}
@@ -197,67 +197,70 @@ function WishItem({ w, today, back }: { w: Wish; today: string; back: string }) 
   );
 
   return (
-    <li className="rounded-2xl border border-line bg-bg/40 p-3.5">
-      <div className="flex items-start gap-3">
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <p className="font-semibold">{w.title}</p>
+    <li className="py-3.5 first:pt-0">
+      <div className="flex flex-wrap items-start gap-x-3 gap-y-1">
+        <div className="min-w-0 grow basis-48">
+          <p className="text-item font-semibold break-words">
+            {w.title}
             {w.url && (
-              <a href={w.url} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-brand" title="Abrir link">
-                <ExternalLink size={14} aria-label="Abrir link" />
+              <a href={w.url} target="_blank" rel="noopener noreferrer" className="ml-1.5 inline-flex align-[-2px] text-brand" title="Abrir link">
+                <ExternalLink size={15} aria-label="Abrir link" />
               </a>
             )}
-          </div>
-          <div className="mt-1 flex flex-wrap items-center gap-1.5">
-            {w.priority !== 2 && <Badge tone={PRIORITY[w.priority].tone}>{PRIORITY[w.priority].label}</Badge>}
-            {w.target_date && <Badge tone={late ? "warn" : "muted"}>{late ? "passou da data · " : "até "}{monthYear(w.target_date)}</Badge>}
-            {done && <Badge tone="ok">dinheiro pronto</Badge>}
-          </div>
+          </p>
+          {(w.priority !== 2 || w.target_date || done) && (
+            <div className="mt-1 flex flex-wrap items-center gap-1.5">
+              {w.priority !== 2 && <Badge tone={PRIORITY[w.priority].tone}>{PRIORITY[w.priority].label}</Badge>}
+              {w.target_date && (
+                <Badge tone={late ? "warn" : "muted"}>
+                  {late ? "atrasado · era até " : "até "}
+                  {monthYear(w.target_date)}
+                </Badge>
+              )}
+              {done && <Badge tone="ok">dinheiro pronto</Badge>}
+            </div>
+          )}
         </div>
-        <p className="shrink-0 text-right">
-          <span className="block font-semibold tabular-nums">{w.price ? formatMoney(w.price) : "sem preço"}</span>
-          {w.saved > 0 && <span className="block text-xs text-muted tabular-nums">{formatMoney(w.saved)} guardado</span>}
+        <p className="ml-auto text-right tabular-nums">
+          <span className="block font-semibold">{w.price ? formatMoney(w.price) : "sem preço"}</span>
+          {w.saved > 0 && <span className="block text-note text-muted">{formatMoney(w.saved)} guardado</span>}
         </p>
       </div>
 
       {w.price !== null && (
-        <div className="mt-3">
+        <div className="mt-2.5">
           <Progress value={pct} tone={done ? "ok" : "brand"} />
-          <p className="mt-1 text-xs text-muted">
+          <p className="mt-1 text-note text-muted">
             {done ? "Já dá para comprar." : `Faltam ${formatMoney(left ?? 0)}`}
-            {perMonth ? ` · guarde ${formatMoney(perMonth)}/mês` : ""}
+            {perMonth ? ` · guarde ${formatMoney(perMonth)} por mês` : ""}
           </p>
         </div>
       )}
-      {w.notes && <p className="mt-2 text-xs leading-relaxed text-muted">{w.notes}</p>}
+      {w.notes && <p className="mt-1.5 text-note text-muted">{w.notes}</p>}
 
-      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
-        <form action={addWishSavings} className="flex min-w-0 flex-1 items-center gap-1.5">
+      <div className="mt-2.5 flex flex-wrap items-center gap-2">
+        <form action={addWishSavings} className="flex min-w-0 items-center gap-1.5">
           {hidden}
-          <input name="amount" required inputMode="decimal" placeholder="R$" aria-label={`Valor guardado para ${w.title}`} className={`${inputCls} min-h-9! w-24! py-1.5`} />
-          <SubmitButton pendingText="…" className={`${btnGhostCls} min-h-9! px-3! text-xs`} name="op" value="guardar">
-            <PiggyBank size={14} aria-hidden /> Guardar
+          <input name="amount" required inputMode="decimal" placeholder="R$" aria-label={`Valor guardado para ${w.title}`} className={`${inputCls} w-28!`} />
+          <SubmitButton pendingText="…" className={btnSoftCls} name="op" value="guardar">
+            <PiggyBank size={16} aria-hidden /> Guardar
           </SubmitButton>
         </form>
-        <form action={moveWish}>
+        <form action={moveWish} className="ml-auto">
           {hidden}
           <input type="hidden" name="horizon" value={other} />
           <SubmitButton pendingText="" title={`Mover para ${HORIZON[other].label.toLowerCase()}`} className={iconBtnCls}>
-            <ArrowLeftRight size={15} aria-hidden />
-          </SubmitButton>
-        </form>
-        <form action={deleteWish}>
-          {hidden}
-          <SubmitButton pendingText="" title={`Apagar ${w.title}`} className={iconBtnCls}>
-            <Trash2 size={15} aria-hidden />
+            <ArrowLeftRight size={16} aria-hidden />
           </SubmitButton>
         </form>
       </div>
 
-      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-xs">
+      <div className="mt-1 flex flex-wrap items-start gap-x-4">
         <details className="group open:w-full">
-          <summary className="cursor-pointer list-none font-semibold text-brand marker:hidden">Comprei!</summary>
-          <form action={purchaseWish} className="mt-3 grid gap-2.5 rounded-xl border border-line bg-surface p-3 sm:grid-cols-2">
+          <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-brand marker:hidden">
+            <Gift size={16} aria-hidden /> Comprei
+          </summary>
+          <form action={purchaseWish} className="mt-1 mb-2 grid grid-cols-1 gap-3 rounded-xl bg-bg p-3 sm:grid-cols-2 sm:p-4">
             {hidden}
             <Field label="Quanto custou">
               <input name="amount" inputMode="decimal" defaultValue={w.price ? String(w.price).replace(".", ",") : ""} placeholder="0,00" className={inputCls} />
@@ -265,22 +268,32 @@ function WishItem({ w, today, back }: { w: Wish; today: string; back: string }) 
             <Field label="Quando">
               <input type="date" name="purchased_at" defaultValue={today} className={inputCls} />
             </Field>
-            <label className="flex items-center gap-2 text-sm sm:col-span-2">
-              <input type="checkbox" name="launch" defaultChecked className="size-4 accent-[var(--brand)]" /> Lançar como despesa paga em Lançamentos
+            <label className="flex min-h-10 items-center gap-2 text-sm sm:col-span-2">
+              <input type="checkbox" name="launch" defaultChecked className="size-5 accent-[var(--brand)]" /> Lançar como despesa paga em Lançamentos
             </label>
-            <SubmitButton className={`${btnCls} sm:col-span-2`}>Marcar como realizado</SubmitButton>
+            <div className="sm:col-span-2">
+              <SubmitButton className={btnCls}>Marcar como realizado</SubmitButton>
+            </div>
           </form>
         </details>
         <details className="group open:w-full">
-          <summary className="cursor-pointer list-none font-semibold text-muted hover:text-fg marker:hidden">Editar</summary>
-          <div className="mt-3 rounded-xl border border-line bg-surface p-3">
+          <summary className="inline-flex min-h-10 cursor-pointer list-none items-center text-sm font-semibold text-muted hover:text-fg marker:hidden">Editar</summary>
+          <div className="mt-1 mb-2 grid gap-4 rounded-xl bg-bg p-3 sm:p-4">
             <WishForm action={updateWish} back={back} w={w} submit="Salvar" />
-            <form action={addWishSavings} className="mt-3 flex items-center gap-2 border-t border-line pt-3">
-              {hidden}
-              <input type="hidden" name="op" value="retirar" />
-              <input name="amount" required inputMode="decimal" placeholder="R$" aria-label="Valor a retirar" className={`${inputCls} w-24!`} />
-              <SubmitButton className={btnGhostCls}>Retirar do guardado</SubmitButton>
-            </form>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
+              <form action={addWishSavings} className="flex items-center gap-2">
+                {hidden}
+                <input type="hidden" name="op" value="retirar" />
+                <input name="amount" required inputMode="decimal" placeholder="R$" aria-label="Valor a retirar" className={`${inputCls} w-28!`} />
+                <SubmitButton className={btnSoftCls}>Retirar do guardado</SubmitButton>
+              </form>
+              <form action={deleteWish}>
+                {hidden}
+                <SubmitButton pendingText="Apagando…" className={textDangerCls}>
+                  <Trash2 size={16} aria-hidden /> Apagar desejo
+                </SubmitButton>
+              </form>
+            </div>
           </div>
         </details>
       </div>
@@ -303,7 +316,7 @@ function WishForm({
 }) {
   const brl = (n: number | null | undefined) => (n ? String(n).replace(".", ",") : "");
   return (
-    <form action={action} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <form action={action} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {w && <input type="hidden" name="id" value={w.id} />}
       {ledger && <input type="hidden" name="ledger" value={ledger} />}
       <input type="hidden" name="back" value={back} />
@@ -312,11 +325,11 @@ function WishForm({
         {(["curto", "longo"] as const).map((h) => (
           <label
             key={h}
-            className="flex min-h-11 cursor-pointer flex-col items-center justify-center rounded-xl border border-line px-2 py-1.5 text-sm font-medium transition has-checked:border-brand has-checked:bg-brand-soft"
+            className="flex min-h-11 cursor-pointer flex-col items-center justify-center rounded-xl border border-field bg-surface px-2 py-1.5 text-sm font-semibold transition-colors has-checked:border-brand has-checked:bg-brand-soft has-checked:text-brand has-focus-visible:ring-2 has-focus-visible:ring-brand/25"
           >
             <input type="radio" name="horizon" value={h} defaultChecked={(w?.horizon ?? "curto") === h} className="sr-only" />
             {HORIZON[h].label}
-            <span className="text-[11px] font-normal text-muted">{HORIZON[h].hint}</span>
+            <span className="text-xs font-normal text-muted">{HORIZON[h].hint}</span>
           </label>
         ))}
       </fieldset>
@@ -339,12 +352,18 @@ function WishForm({
       <Field label="Quero até" hint="Opcional: calcula quanto guardar por mês">
         <input type="date" name="target_date" defaultValue={w?.target_date ?? ""} className={inputCls} />
       </Field>
-      <Field label="Link" className="sm:col-span-2">
-        <input name="url" type="text" inputMode="url" defaultValue={w?.url ?? ""} placeholder="loja, produto, inspiração…" className={inputCls} />
-      </Field>
-      <Field label="Notas" className="sm:col-span-2 lg:col-span-4">
-        <input name="notes" maxLength={2000} defaultValue={w?.notes ?? ""} placeholder="Cor, tamanho, por que você quer…" className={inputCls} />
-      </Field>
+      <div className="sm:col-span-2 lg:col-span-4">
+        <Extras label="Link e notas" open={!!(w?.url || w?.notes)}>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <Field label="Link">
+              <input name="url" type="text" inputMode="url" defaultValue={w?.url ?? ""} placeholder="loja, produto, inspiração…" className={inputCls} />
+            </Field>
+            <Field label="Notas">
+              <input name="notes" maxLength={2000} defaultValue={w?.notes ?? ""} placeholder="Cor, tamanho, por que você quer…" className={inputCls} />
+            </Field>
+          </div>
+        </Extras>
+      </div>
       <div className="sm:col-span-2 lg:col-span-4">
         <SubmitButton className={`${btnCls} w-full sm:w-auto`}>{submit}</SubmitButton>
       </div>
