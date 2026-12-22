@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Keyboard, Loader2, Mic, Square, X } from "lucide-react";
-import { btnCls, btnGhostCls, inputCls } from "@/components/ui";
+import { btnKiteCls, btnSeaCls, inputCls } from "@/components/ui";
 
 type Phase = "idle" | "recording" | "sending";
 
@@ -21,8 +21,31 @@ function clock(s: number) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
-/** Botão grande de gravar: fala, para, e a IA transcreve e organiza as ideias. */
-export function IdeaRecorder({ autoStart = false }: { autoStart?: boolean }) {
+export type RecorderCopy = {
+  /** Rota da página (ex.: "/ideias"); o áudio vai para `${base}/gravar`. */
+  base: string;
+  one: string;
+  many: string;
+  idleTitle: string;
+  idleHint: string;
+  record: string;
+  placeholder: string;
+  fileName: string;
+};
+
+const IDEAS_COPY: RecorderCopy = {
+  base: "/ideias",
+  one: "1 ideia organizada",
+  many: "ideias organizadas",
+  idleTitle: "Toque e fale suas ideias",
+  idleHint: "Pode misturar tudo: eu separo, dou título e organizo por área.",
+  record: "Gravar ideia",
+  placeholder: "Escreva solto, do jeito que vier. Eu separo e organizo.",
+  fileName: "ideia",
+};
+
+/** Botão grande de gravar: fala, para, e a IA transcreve e organiza (ideias, afazeres…). */
+export function IdeaRecorder({ autoStart = false, copy = IDEAS_COPY }: { autoStart?: boolean; copy?: RecorderCopy }) {
   const router = useRouter();
   const [phase, setPhase] = useState<Phase>("idle");
   const [seconds, setSeconds] = useState(0);
@@ -55,7 +78,7 @@ export function IdeaRecorder({ autoStart = false }: { autoStart?: boolean }) {
     setPhase("sending");
     setResult(null);
     try {
-      const res = await fetch("/ideias/gravar", { method: "POST", body });
+      const res = await fetch(`${copy.base}/gravar`, { method: "POST", body });
       const data = (await res.json().catch(() => ({}))) as { error?: string; count?: number; organized?: boolean; transcript?: string };
       if (!res.ok) throw new Error(data.error ?? "Algo deu errado. Tente de novo.");
       const n = data.count ?? 0;
@@ -63,8 +86,8 @@ export function IdeaRecorder({ autoStart = false }: { autoStart?: boolean }) {
         ok: true,
         msg: data.organized
           ? n === 1
-            ? "Pronto! 1 ideia organizada."
-            : `Pronto! ${n} ideias organizadas.`
+            ? `Pronto! ${copy.one}.`
+            : `Pronto! ${n} ${copy.many}.`
           : "Guardei o que você disse. A organização automática falhou desta vez, mas dá para editar abaixo.",
         transcript: data.transcript,
       });
@@ -105,7 +128,7 @@ export function IdeaRecorder({ autoStart = false }: { autoStart?: boolean }) {
       const type = r.mimeType || mime || "audio/webm";
       const blob = new Blob(chunks.current, { type });
       const fd = new FormData();
-      fd.append("audio", blob, `ideia.${type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm"}`);
+      fd.append("audio", blob, `${copy.fileName}.${type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm"}`);
       void send(fd);
     };
     r.start(1000);
@@ -149,11 +172,11 @@ export function IdeaRecorder({ autoStart = false }: { autoStart?: boolean }) {
     stop();
   }
 
-  // Atalho do celular (/ideias?gravar=1): já abre gravando.
+  // Atalho do celular (?gravar=1): já abre gravando.
   useEffect(() => {
     if (!autoStart) return;
     const t = setTimeout(() => {
-      router.replace("/ideias", { scroll: false });
+      router.replace(copy.base, { scroll: false });
       void start();
     }, 0);
     return () => clearTimeout(t);
@@ -164,65 +187,10 @@ export function IdeaRecorder({ autoStart = false }: { autoStart?: boolean }) {
   const sending = phase === "sending";
 
   return (
-    <div className="grid min-w-0 gap-4 py-2 text-center">
-      {!typing && (
-        <>
-          <div className="relative mx-auto grid size-36 place-items-center">
-            {recording && (
-              <span
-                aria-hidden
-                className="absolute inset-0 rounded-full bg-brand/15 transition-transform duration-100"
-                style={{ transform: `scale(${1 + level * 0.35})` }}
-              />
-            )}
-            <button
-              type="button"
-              onClick={recording ? stop : start}
-              disabled={sending}
-              aria-label={recording ? "Parar e organizar" : "Gravar ideia"}
-              className={[
-                "relative grid size-28 cursor-pointer place-items-center rounded-full shadow-lg transition active:scale-95 disabled:cursor-wait",
-                recording ? "bg-danger text-white" : "bg-brand text-on-brand hover:bg-brand-strong",
-              ].join(" ")}
-            >
-              {sending ? <Loader2 size={40} className="animate-spin" aria-hidden /> : recording ? <Square size={34} fill="currentColor" aria-hidden /> : <Mic size={44} aria-hidden />}
-            </button>
-          </div>
-          <div className="min-h-12" aria-live="polite">
-            {recording ? (
-              <>
-                <p className="text-2xl font-semibold tabular-nums">{clock(seconds)}</p>
-                <p className="text-sm text-muted">Pode falar à vontade. Toque no quadrado quando terminar.</p>
-              </>
-            ) : sending ? (
-              <>
-                <p className="font-semibold">Ouvindo e organizando…</p>
-                <p className="text-sm text-muted">Leva alguns segundos.</p>
-              </>
-            ) : (
-              <>
-                <p className="font-semibold">Toque e fale suas ideias</p>
-                <p className="text-sm text-muted">Pode misturar tudo: eu separo, dou título e organizo por área.</p>
-              </>
-            )}
-          </div>
-          <div className="flex flex-wrap justify-center gap-2">
-            {recording ? (
-              <button type="button" onClick={cancel} className={btnGhostCls}>
-                <X size={16} aria-hidden /> Descartar
-              </button>
-            ) : (
-              <button type="button" onClick={() => setTyping(true)} disabled={sending} className={btnGhostCls}>
-                <Keyboard size={16} aria-hidden /> Prefiro digitar
-              </button>
-            )}
-          </div>
-        </>
-      )}
-
-      {typing && (
+    <section className="on-sea @container grid min-w-0 gap-4 rounded-3xl bg-sea p-5 text-on-sea sm:p-6">
+      {typing ? (
         <form
-          className="grid w-full gap-2 text-left"
+          className="grid w-full gap-3"
           onSubmit={(e) => {
             e.preventDefault();
             const fd = new FormData();
@@ -235,35 +203,85 @@ export function IdeaRecorder({ autoStart = false }: { autoStart?: boolean }) {
             onChange={(e) => setText(e.target.value)}
             rows={5}
             required
-            placeholder="Escreva solto, do jeito que vier. Eu separo e organizo."
+            autoFocus
+            placeholder={copy.placeholder}
             className={inputCls}
-            aria-label="Suas ideias"
+            aria-label={copy.idleTitle}
           />
           <div className="flex flex-wrap gap-2">
-            <button type="submit" disabled={sending || !text.trim()} className={btnCls}>
+            <button type="submit" disabled={sending || !text.trim()} className={btnKiteCls}>
               {sending ? "Organizando…" : "Organizar"}
             </button>
-            <button type="button" onClick={() => setTyping(false)} disabled={sending} className={btnGhostCls}>
+            <button type="button" onClick={() => setTyping(false)} disabled={sending} className={btnSeaCls}>
               <Mic size={16} aria-hidden /> Voltar a gravar
             </button>
           </div>
         </form>
+      ) : (
+        <div className="flex flex-col items-center gap-4 text-center @xl:flex-row @xl:gap-6 @xl:text-left">
+          <div className="relative grid size-24 shrink-0 place-items-center">
+            {recording && (
+              <span
+                aria-hidden
+                className="absolute inset-0 rounded-full bg-kite-air/25 transition-transform duration-100"
+                style={{ transform: `scale(${1 + level * 0.3})` }}
+              />
+            )}
+            <button
+              type="button"
+              onClick={recording ? stop : start}
+              disabled={sending}
+              aria-label={recording ? "Parar e organizar" : copy.record}
+              className={[
+                "relative grid size-20 cursor-pointer place-items-center rounded-full transition-[background-color,scale] active:scale-95 disabled:cursor-wait",
+                recording ? "bg-on-sea text-[#05403e]" : "bg-kite-air text-on-kite-air hover:bg-kite-air-strong",
+              ].join(" ")}
+            >
+              {sending ? (
+                <Loader2 size={34} className="animate-spin" aria-hidden />
+              ) : recording ? (
+                <Square size={28} fill="currentColor" aria-hidden />
+              ) : (
+                <Mic size={36} aria-hidden />
+              )}
+            </button>
+          </div>
+          <div className="min-w-0 @xl:flex-1" aria-live="polite">
+            {recording ? (
+              <>
+                <p className="text-3xl font-extrabold tracking-tight tabular-nums">{clock(seconds)}</p>
+                <p className="mt-1 text-sm text-on-sea-muted">Pode falar à vontade. Toque no quadrado quando terminar.</p>
+              </>
+            ) : (
+              <>
+                <h2 className="text-xl leading-snug font-bold tracking-tight text-balance">{sending ? "Ouvindo e organizando…" : copy.idleTitle}</h2>
+                <p className="mt-1 max-w-[52ch] text-sm text-pretty text-on-sea-muted @xl:text-item">{sending ? "Leva alguns segundos." : copy.idleHint}</p>
+              </>
+            )}
+          </div>
+          {recording ? (
+            <button type="button" onClick={cancel} className={btnSeaCls}>
+              <X size={16} aria-hidden /> Descartar
+            </button>
+          ) : (
+            <button type="button" onClick={() => setTyping(true)} disabled={sending} className={btnSeaCls}>
+              <Keyboard size={16} aria-hidden /> Prefiro digitar
+            </button>
+          )}
+        </div>
       )}
 
       {result && (
-        <div
-          role="status"
-          className={`w-full rounded-2xl px-4 py-3 text-left text-sm ${result.ok ? "bg-ok-soft text-ok" : "bg-danger-soft text-danger"}`}
-        >
+        <div role="status" className={`off-sea w-full rounded-2xl px-4 py-3 text-sm ${result.ok ? "bg-ok-soft text-ok" : "bg-danger-soft text-danger"}`}>
           <p className="font-semibold">{result.msg}</p>
           {result.transcript && (
-            <details className="mt-1 text-fg/80">
-              <summary className="cursor-pointer text-xs font-semibold">Ver o que eu ouvi</summary>
+            <details className="mt-1 text-fg">
+              <summary className="flex min-h-10 cursor-pointer items-center text-sm font-semibold">Ver o que eu ouvi</summary>
               <p className="mt-1 whitespace-pre-wrap">{result.transcript}</p>
             </details>
           )}
         </div>
       )}
-    </div>
+    </section>
   );
 }

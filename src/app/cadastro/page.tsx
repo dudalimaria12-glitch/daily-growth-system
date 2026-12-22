@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AuthAlert, AuthShell, authButton, authInput } from "@/components/auth/auth-shell";
 import { SubmitButton } from "@/components/submit-button";
+import { labelCls } from "@/components/ui";
 import { signUp } from "../login/actions";
 
 export const metadata: Metadata = { title: "Criar conta" };
@@ -16,19 +17,19 @@ export default async function CadastroPage({ searchParams }: PageProps<"/cadastr
     <AuthShell subtitle="Criar sua conta">
       {erro && <AuthAlert>{erro}</AuthAlert>}
       <form action={signUp} className="grid gap-3">
-        <label className="grid gap-1 text-xs font-medium text-muted">
+        <label className={labelCls}>
           Nome
           <input name="name" autoComplete="given-name" defaultValue={nome} className={authInput} />
         </label>
-        <label className="grid gap-1 text-xs font-medium text-muted">
+        <label className={labelCls}>
           E-mail
           <input type="email" name="email" required autoComplete="email" defaultValue={email} className={authInput} />
         </label>
-        <label className="grid gap-1 text-xs font-medium text-muted">
+        <label className={labelCls}>
           Senha (mínimo 8 caracteres)
           <input type="password" name="password" required minLength={8} autoComplete="new-password" className={authInput} />
         </label>
-        <label className="grid gap-1 text-xs font-medium text-muted">
+        <label className={labelCls}>
           Repita a senha
           <input type="password" name="confirm" required minLength={8} autoComplete="new-password" className={authInput} />
         </label>
@@ -38,7 +39,7 @@ export default async function CadastroPage({ searchParams }: PageProps<"/cadastr
       </form>
       <p className="mt-5 text-center text-sm text-muted">
         Já tem conta?{" "}
-        <Link href="/login" className="font-medium text-brand">
+        <Link href="/login" className="inline-flex min-h-11 items-center font-semibold text-brand underline-offset-4 hover:underline">
           Entrar
         </Link>
       </p>

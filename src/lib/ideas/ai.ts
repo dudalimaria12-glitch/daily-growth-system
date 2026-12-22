@@ -13,7 +13,7 @@ const ORGANIZE_MODEL = "@cf/openai/gpt-oss-120b";
 
 type Ai = { run: (model: string, input: Record<string, unknown>) => Promise<unknown> };
 
-async function getAi(): Promise<Ai> {
+export async function getAi(): Promise<Ai> {
   const { env } = await getCloudflareContext({ async: true });
   const ai = (env as unknown as { AI?: Ai }).AI;
   if (!ai) throw new Error("A IA da Cloudflare não está ligada a este site (binding AI).");
@@ -92,7 +92,7 @@ const SCHEMA = {
 
 type Raw = { titulo?: unknown; resumo?: unknown; tipo?: unknown; categoria?: unknown; tags?: unknown; proximo_passo?: unknown };
 
-function pickText(out: unknown): unknown {
+export function pickText(out: unknown): unknown {
   const o = out as { response?: unknown; choices?: { message?: { content?: unknown } }[] };
   return o?.response ?? o?.choices?.[0]?.message?.content ?? out;
 }

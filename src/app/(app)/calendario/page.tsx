@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CalendarPlus } from "lucide-react";
+import { CalendarPlus, Clapperboard } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
-import { QuickTaskForm, TaskList } from "@/components/tasks";
-import { Card, iconBtnCls } from "@/components/ui";
+import { QuickTaskForm } from "@/components/tasks";
+import { Card, Empty, iconBtnCls, PeriodNav } from "@/components/ui";
 import { listPickers, TASK_COLS, type Task } from "@/lib/data/common";
 import { addDays, isValidMonth, monthInfo, shortDate, timeOf, todayISO } from "@/lib/dates";
 import { getDb } from "@/lib/db";
@@ -56,29 +56,20 @@ export default async function CalendarioPage({ searchParams }: PageProps<"/calen
   return (
     <>
       <PageHeader
-        eyebrow="Dia a dia"
         title="Calendário"
         subtitle={label.charAt(0).toUpperCase() + label.slice(1)}
         action={
-          <div className="flex gap-1 text-sm">
-            <Link href={`/calendario?mes=${prev}`} className="rounded-lg px-2 py-1 hover:bg-surface-2" aria-label="Mês anterior">←</Link>
-            <Link href="/calendario" className="rounded-lg px-2 py-1 hover:bg-surface-2">Hoje</Link>
-            <Link href={`/calendario?mes=${next}`} className="rounded-lg px-2 py-1 hover:bg-surface-2" aria-label="Próximo mês">→</Link>
-          </div>
+          <PeriodNav prev={`/calendario?mes=${prev}`} current="/calendario" next={`/calendario?mes=${next}`} unit={["Mês anterior", "Próximo mês"]} />
         }
       />
-      <div className="grid gap-4">
-        <Card title="Novo compromisso">
-          <QuickTaskForm placeholder="Ex.: Consulta, plantão, reunião…" defaults={{ due_date: today }} pickers={pickers} withTime />
-        </Card>
-
-        <div className="overflow-hidden rounded-3xl border border-line bg-surface shadow-card">
-          <div className="grid grid-cols-7 border-b border-line text-center text-[11px] font-medium text-muted">
+      <div className="grid gap-4 lg:grid-cols-2 lg:items-start lg:gap-5">
+        <div className="overflow-hidden rounded-3xl bg-surface lg:col-span-2">
+          <div className="grid grid-cols-7 bg-sea text-center text-xs font-medium text-on-sea">
             {["seg", "ter", "qua", "qui", "sex", "sáb", "dom"].map((d) => (
-              <div key={d} className="py-1.5">{d}</div>
+              <div key={d} className="py-2.5">{d}</div>
             ))}
           </div>
-          <div className="grid grid-cols-7">
+          <div className="grid grid-cols-7 gap-px bg-line">
             {cells.map((d) => {
               const items = all.filter((t) => t.due_date === d);
               const posts = (content.data ?? []).filter((c) => c.publish_on === d);
@@ -87,47 +78,75 @@ export default async function CalendarioPage({ searchParams }: PageProps<"/calen
                 <Link
                   key={d}
                   href={`/semana?de=${d}`}
-                  className={`min-h-20 border-b border-r border-line p-1 text-[11px] transition hover:bg-surface-2 ${inMonth ? "" : "opacity-40"}`}
+                  aria-label={`${shortDate(d, true)}: ${items.length} ${items.length === 1 ? "tarefa" : "tarefas"}`}
+                  className={`min-h-16 min-w-0 p-1 text-xs transition-colors -outline-offset-2 hover:bg-brand-soft md:min-h-24 md:p-1.5 ${inMonth ? "bg-surface" : "bg-bg text-muted"}`}
                 >
-                  <span className={`mb-0.5 inline-grid size-5 place-items-center rounded-full ${d === today ? "bg-brand text-on-brand" : ""}`}>
+                  <span className={`mb-1 grid size-6 place-items-center rounded-full ${d === today ? "bg-kite font-bold text-on-kite" : "font-medium"}`}>
                     {Number(d.slice(8))}
                   </span>
-                  {items.slice(0, 3).map((t) => (
-                    <p key={t.id} className={`truncate ${t.status === "concluida" ? "text-muted line-through" : t.starts_at ? "text-brand" : ""}`}>
-                      {t.starts_at ? `${timeOf(t.starts_at)} ` : "• "}
-                      {t.title}
-                    </p>
-                  ))}
-                  {posts.slice(0, 1).map((p) => (
-                    <p key={p.id} className="truncate text-muted">📱 {p.title}</p>
-                  ))}
-                  {items.length > 3 && <p className="text-muted">+{items.length - 3}</p>}
+                  {items.length + posts.length > 0 && (
+                    <span className="flex flex-wrap gap-1 px-1 md:hidden" aria-hidden>
+                      {items.slice(0, 4).map((t) => (
+                        <span key={t.id} className={`size-2 rounded-full ${t.status === "concluida" ? "bg-line" : t.starts_at && d >= today ? "bg-sun" : "bg-brand"}`} />
+                      ))}
+                      {posts.slice(0, 1).map((p) => (
+                        <span key={p.id} className="size-2 rounded-[2px] bg-muted" />
+                      ))}
+                    </span>
+                  )}
+                  <span className="hidden grid-cols-[minmax(0,1fr)] gap-0.5 md:grid">
+                    {items.slice(0, 3).map((t) => (
+                      <span
+                        key={t.id}
+                        className={`truncate rounded leading-5 ${t.status === "concluida" ? "text-muted line-through" : t.starts_at ? (d < today ? "bg-surface-2 px-1.5 text-muted" : "bg-sun px-1.5 font-medium text-on-sun") : ""}`}
+                      >
+                        {t.starts_at ? `${timeOf(t.starts_at)} ` : ""}
+                        {t.title}
+                      </span>
+                    ))}
+                    {items.length > 3 && <span className="font-medium text-muted">mais {items.length - 3}</span>}
+                    {posts.slice(0, 1).map((p) => (
+                      <span key={p.id} className="flex items-center gap-1 text-muted">
+                        <Clapperboard size={12} aria-hidden className="shrink-0" /> <span className="truncate">{p.title}</span>
+                      </span>
+                    ))}
+                  </span>
                 </Link>
               );
             })}
           </div>
+          <ul className="flex flex-wrap gap-x-4 gap-y-1 px-3 py-2.5 text-xs text-muted md:hidden">
+            <li className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-sun" /> com horário</li>
+            <li className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-brand" /> tarefa</li>
+            <li className="flex items-center gap-1.5"><span className="size-2 rounded-[2px] bg-muted" /> conteúdo</li>
+          </ul>
         </div>
 
-        <Card title="Próximos compromissos com horário">
+        <Card title="Novo compromisso">
+          <QuickTaskForm placeholder="Ex.: Consulta, plantão, reunião…" defaults={{ due_date: today }} pickers={pickers} withTime expanded />
+        </Card>
+
+        <Card title="Próximos compromissos">
           {upcoming.length === 0 ? (
-            <TaskList tasks={[]} empty="Nenhum compromisso com horário neste mês." />
+            <Empty>Nenhum compromisso com horário neste mês.</Empty>
           ) : (
-            <ul className="divide-y divide-line">
+            <ul className="-my-1 divide-y divide-line">
               {upcoming.map((t) => (
-                <li key={t.id} className="flex items-center gap-2 py-2 text-sm">
-                  <span className="w-24 shrink-0 text-xs text-muted">
-                    {shortDate(t.due_date, true)} {timeOf(t.starts_at)}
+                <li key={t.id} className="flex items-center gap-3 py-2">
+                  <span className="w-13 shrink-0 rounded-md bg-sun py-0.5 text-center text-sm font-semibold text-on-sun">{timeOf(t.starts_at)}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-medium text-pretty">{t.title}</span>
+                    <span className="text-sm text-muted">{t.due_date === today ? "hoje" : shortDate(t.due_date, true)}</span>
                   </span>
-                  <span className="min-w-0 flex-1 truncate">{t.title}</span>
-                  <a href={googleLink(t)} target="_blank" rel="noreferrer" className={iconBtnCls} title="Adicionar ao Google Agenda">
-                    <CalendarPlus size={16} aria-hidden />
+                  <a href={googleLink(t)} target="_blank" rel="noreferrer" className={`${iconBtnCls} -mr-2.5`} title="Adicionar ao Google Agenda" aria-label={`Adicionar ao Google Agenda: ${t.title}`}>
+                    <CalendarPlus size={18} aria-hidden />
                   </a>
                 </li>
               ))}
             </ul>
           )}
-          <p className="mt-3 text-xs text-muted">
-            O botão <CalendarPlus size={12} className="inline" aria-hidden /> abre o Google Agenda já preenchido. A sincronização automática nos dois sentidos fica para a próxima etapa.
+          <p className="mt-3 text-sm text-pretty text-muted">
+            O botão <CalendarPlus size={14} className="inline" aria-hidden /> abre o Google Agenda já preenchido. A sincronização automática nos dois sentidos fica para a próxima etapa.
           </p>
         </Card>
       </div>

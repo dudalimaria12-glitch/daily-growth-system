@@ -26,6 +26,10 @@ Rules:
 - **graphify** (`.claude/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
 When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
 
+## Identidade visual
+
+Antes de criar ou mudar uma tela, leia `DESIGN.md` (cores, letra, peças e regras) e `PRODUCT.md` (para quem é o app). Use as peças de `src/components/ui.tsx` e os tokens de `src/app/globals.css`; não crie cor, fonte ou sombra nova dentro de uma tela.
+
 ## Skills do projeto (.claude/skills)
 
 - Visual e UX: `ui-ux-pro-max`, `frontend-design`, `web-design-guidelines`, `react-view-transitions`.

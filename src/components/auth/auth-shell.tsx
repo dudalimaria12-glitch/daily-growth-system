@@ -1,23 +1,23 @@
 import type { ReactNode } from "react";
+import { Kite } from "../kite";
+import { btnCls, inputCls } from "../ui";
 
-export const authInput =
-  "w-full min-h-11 rounded-xl border border-line bg-bg/60 px-3 py-2.5 text-sm outline-none placeholder:text-muted focus:border-brand";
-export const authButton =
-  "flex w-full items-center justify-center gap-3 rounded-xl bg-brand px-4 py-3 font-medium text-on-brand transition hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-60";
+export const authInput = inputCls;
+export const authButton = `${btnCls} w-full gap-3`;
 
 export function AuthShell({ children, subtitle = "Sua central da vida" }: { children: ReactNode; subtitle?: string }) {
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-[radial-gradient(ellipse_at_top,var(--brand-soft),transparent_60%)] px-4 py-8">
-      <div className="w-full max-w-sm rounded-[2rem] border border-line bg-surface p-8 shadow-card">
-        <div className="mb-7 flex items-center gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icons/icon-192.png" alt="" width={44} height={44} className="rounded-xl" />
-          <div>
-            <h1 className="font-display text-2xl font-medium tracking-tight">Duda OS</h1>
-            <p className="text-sm text-muted">{subtitle}</p>
-          </div>
+    <main className="flex min-h-dvh flex-col bg-sea md:grid md:grid-cols-[minmax(0,1.1fr)_minmax(24rem,1fr)]">
+      <div className="on-sea relative flex flex-col justify-between overflow-hidden px-6 pt-[max(2.5rem,calc(env(safe-area-inset-top)+0.75rem))] pb-8 text-on-sea md:p-12">
+        <Kite lines className="absolute right-6 bottom-3 w-[4.75rem] rotate-12 text-kite-air md:static md:order-2 md:mx-auto md:w-72" />
+        <div className="md:order-1">
+          <h1 className="font-display text-3xl font-extrabold tracking-[-0.02em] md:text-5xl">Duda OS</h1>
+          <p className="mt-1 text-on-sea-muted md:text-lg">{subtitle}</p>
         </div>
-        {children}
+        <p className="hidden max-w-sm text-on-sea-muted md:order-3 md:block">Três prioridades por dia. O resto fica guardado para a hora certa.</p>
+      </div>
+      <div className="flex grow justify-center rounded-t-3xl bg-surface px-6 pt-8 pb-10 md:min-h-dvh md:items-center md:rounded-none">
+        <div className="w-full max-w-sm">{children}</div>
       </div>
     </main>
   );

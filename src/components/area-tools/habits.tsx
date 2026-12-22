@@ -1,9 +1,9 @@
 import { Check, Trash2 } from "lucide-react";
 import { createHabit, deleteHabit, toggleHabit } from "@/lib/actions/areas";
-import { addDays, mondayOf, todayISO } from "@/lib/dates";
+import { addDays, mondayOf, shortDate, todayISO } from "@/lib/dates";
 import { getDb } from "@/lib/db";
 import { SubmitButton } from "../submit-button";
-import { btnCls, Card, Empty, iconBtnCls, inputCls } from "../ui";
+import { btnCls, Card, Empty, Extras, iconBtnCls, inputCls } from "../ui";
 
 type Habit = { id: string; title: string; target_per_week: number; area_id: string | null };
 
@@ -48,36 +48,40 @@ export async function HabitWeek({
       {habits.length === 0 ? (
         <Empty>Nenhum hábito ainda. Comece com um ou dois, bem simples.</Empty>
       ) : (
-        <ul className="grid gap-3">
+        <ul className="@container -my-1 divide-y divide-line">
           {habits.map((h) => {
             const count = days.filter((d) => done.has(`${h.id}:${d}`)).length;
             return (
-              <li key={h.id} className="flex flex-wrap items-center gap-2">
-                <div className="min-w-32 flex-1">
-                  <p className="text-sm font-medium">{h.title}</p>
-                  <p className="text-xs text-muted">
-                    {count}/{h.target_per_week} na semana{count >= h.target_per_week ? " ✓" : ""}
+              <li key={h.id} className="flex flex-wrap items-center gap-x-2 gap-y-1.5 py-2.5">
+                <div className="min-w-0 flex-1">
+                  <p className="text-item leading-snug font-medium">{h.title}</p>
+                  <p className="mt-0.5 text-note text-muted">
+                    {count}/{h.target_per_week} na semana{count >= h.target_per_week ? ", meta batida" : ""}
                   </p>
                 </div>
-                <div className="flex gap-1">
+                {/* No celular os sete dias ocupam a linha inteira, embaixo do nome. */}
+                <div className={compact ? "flex" : "grid w-full grid-cols-7 gap-1 @max-lg:order-1 @lg:w-[19rem]"}>
                   {(compact ? [today] : days).map((d, i) => {
                     const on = done.has(`${h.id}:${d}`);
-                    const future = d > today;
                     return (
                       <form key={d} action={toggleHabit}>
                         <input type="hidden" name="habit_id" value={h.id} />
                         <input type="hidden" name="day" value={d} />
                         <SubmitButton
                           pendingText=""
-                          title={`${on ? "Desmarcar" : "Marcar"} ${d}`}
+                          title={`${on ? "Desmarcar" : "Marcar"} ${h.title}, ${d === today ? "hoje" : shortDate(d, true)}`}
                           className={[
-                            "grid size-8 place-items-center rounded-lg border text-xs transition",
-                            on ? "border-brand bg-brand text-on-brand" : "border-line text-muted hover:border-brand",
-                            future ? "opacity-40" : "",
-                            d === today && !on ? "border-brand" : "",
+                            "grid min-h-[40px] cursor-pointer place-items-center rounded-lg border text-sm transition-colors",
+                            compact ? "min-w-14 px-3" : "w-full",
+                            on
+                              ? "border-brand bg-brand text-on-brand"
+                              : d === today
+                                ? "border-kite font-semibold text-kite-ink hover:bg-kite-soft"
+                                : "border-field text-muted hover:border-brand hover:text-brand",
+                            d > today && !on ? "border-dashed" : "",
                           ].join(" ")}
                         >
-                          {on ? <Check size={14} aria-hidden /> : compact ? "Hoje" : WEEK[i]}
+                          {on ? <Check size={16} strokeWidth={2.6} aria-hidden /> : compact ? "Hoje" : WEEK[i]}
                         </SubmitButton>
                       </form>
                     );
@@ -86,8 +90,8 @@ export async function HabitWeek({
                 {!compact && (
                   <form action={deleteHabit}>
                     <input type="hidden" name="id" value={h.id} />
-                    <SubmitButton pendingText="" title="Remover hábito" className={iconBtnCls}>
-                      <Trash2 size={14} aria-hidden />
+                    <SubmitButton pendingText="" title={`Remover o hábito ${h.title}`} className={iconBtnCls}>
+                      <Trash2 size={15} aria-hidden />
                     </SubmitButton>
                   </form>
                 )}
@@ -97,23 +101,29 @@ export async function HabitWeek({
         </ul>
       )}
       {!compact && (
-        <form action={createHabit} className="mt-4 flex flex-wrap gap-2">
-          {areaId && <input type="hidden" name="area_id" value={areaId} />}
-          <input name="title" required placeholder="Novo hábito (ex.: treino, leitura)" list={`sug-${areaId ?? "all"}`} className={`${inputCls} min-w-40 flex-1`} aria-label="Hábito" />
-          <datalist id={`sug-${areaId ?? "all"}`}>
-            {suggestions.map((s) => (
-              <option key={s} value={s} />
-            ))}
-          </datalist>
-          <select name="target_per_week" defaultValue="3" className={`${inputCls} w-auto!`} aria-label="Vezes por semana">
-            {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-              <option key={n} value={n}>
-                {n}x/semana
-              </option>
-            ))}
-          </select>
-          <SubmitButton className={btnCls}>Adicionar</SubmitButton>
-        </form>
+        <div className="mt-2">
+          <Extras label="Novo hábito" open={habits.length === 0}>
+            <form action={createHabit} className="flex flex-wrap gap-2">
+              {areaId && <input type="hidden" name="area_id" value={areaId} />}
+              <input name="title" required placeholder="Ex.: treino, leitura" list={`sug-${areaId ?? "all"}`} className={`${inputCls} flex-1 basis-40`} aria-label="Hábito" />
+              <datalist id={`sug-${areaId ?? "all"}`}>
+                {suggestions.map((s) => (
+                  <option key={s} value={s} />
+                ))}
+              </datalist>
+              <select name="target_per_week" defaultValue="3" className={`${inputCls} w-auto!`} aria-label="Vezes por semana">
+                {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+                  <option key={n} value={n}>
+                    {n}x por semana
+                  </option>
+                ))}
+              </select>
+              <SubmitButton className={btnCls} pendingText="…">
+                Adicionar
+              </SubmitButton>
+            </form>
+          </Extras>
+        </div>
       )}
     </Card>
   );

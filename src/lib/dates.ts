@@ -74,6 +74,12 @@ export function shortDate(iso: string | null | undefined, withWeekday = false) {
     .replace(/\./g, "");
 }
 
+/** Prazo: igual a shortDate, com o ano quando está a mais de seis meses ("17 de nov de 2027"). */
+export function deadline(iso: string, today = todayISO()) {
+  const days = Math.abs(Date.parse(iso.slice(0, 10)) - Date.parse(today)) / 86_400_000;
+  return days > 183 ? `${shortDate(iso)} de ${iso.slice(0, 4)}` : shortDate(iso);
+}
+
 /** Hora local (HH:MM) de um timestamp. */
 export function timeOf(ts: string | null | undefined) {
   if (!ts) return "";

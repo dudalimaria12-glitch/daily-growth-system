@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { ArrowDownLeft, ArrowUpRight, Download, Repeat, Trash2 } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, Download, Repeat, Trash2, X } from "lucide-react";
 import { RankBars } from "@/components/charts";
 import { FinanceHeader } from "@/components/finance-header";
 import { SubmitButton } from "@/components/submit-button";
-import { Badge, btnCls, btnGhostCls, Card, Disclosure, Empty, Field, iconBtnCls, inputCls, Stat } from "@/components/ui";
+import { Badge, btnCls, btnGhostCls, Card, Disclosure, Empty, Field, iconBtnCls, inputCls, linkCls, Stat, Stats } from "@/components/ui";
 import { copyRecurring, createTransaction, deleteBudget, deleteTransaction, saveBudget, toggleTransactionStatus } from "@/lib/actions/finance";
 import { monthTransactions, summarize } from "@/lib/data/finance";
 import { monthInfo, shortDate } from "@/lib/dates";
@@ -38,28 +38,28 @@ export default async function LancamentosPage({ searchParams }: PageProps<"/fina
 
   return (
     <>
-      <FinanceHeader section="/financas/lancamentos" ledger={ledger} ym={ym} label={label} prev={prev} next={next} />
+      <FinanceHeader section="/financas/lancamentos" title="Lançamentos" ledger={ledger} ym={ym} label={label} prev={prev} next={next} />
 
-      <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Receitas" value={formatMoney(s.income)} icon={ArrowDownLeft} hint={s.pendingIn ? `+ ${formatMoney(s.pendingIn)} a receber` : "recebidas"} />
-        <Stat label="Despesas" value={formatMoney(s.expense)} icon={ArrowUpRight} hint={s.pendingOut ? `+ ${formatMoney(s.pendingOut)} a pagar` : "pagas"} />
+      <Stats className="mb-5">
+        <Stat label="Receitas" value={formatMoney(s.income)} hint={s.pendingIn ? `+ ${formatMoney(s.pendingIn)} a receber` : "recebidas"} />
+        <Stat label="Despesas" value={formatMoney(s.expense)} hint={s.pendingOut ? `+ ${formatMoney(s.pendingOut)} a pagar` : "pagas"} />
         <Stat label="Resultado" value={formatMoney(s.result)} tone={s.result >= 0 ? "ok" : "danger"} hint="receitas − despesas" />
         <Stat label="Saldo previsto" value={formatMoney(s.result + s.pendingIn - s.pendingOut)} hint="contando pendentes" />
-      </div>
+      </Stats>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-start">
-        <div className="grid gap-5">
-          <Card eyebrow={LEDGERS[ledger]} title="Novo lançamento">
+      <div className="grid gap-4 xl:gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] xl:items-start">
+        <div className="grid min-w-0 gap-4 xl:gap-5">
+          <Card eyebrow={`Livro ${LEDGERS[ledger]}`} title="Novo lançamento">
             <form action={createTransaction} className="grid gap-3 sm:grid-cols-2">
               <input type="hidden" name="ledger" value={ledger} />
               <input type="hidden" name="back" value={back} />
               <fieldset className="grid grid-cols-2 gap-2 sm:col-span-2">
                 <legend className="sr-only">Tipo</legend>
-                <label className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line text-sm font-medium transition has-checked:border-expense has-checked:bg-expense/15">
+                <label className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-field text-sm font-semibold transition-colors has-checked:border-fg has-checked:bg-surface-2 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand">
                   <input type="radio" name="kind" value="despesa" defaultChecked className="sr-only" />
                   <ArrowUpRight size={16} aria-hidden /> Despesa
                 </label>
-                <label className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line text-sm font-medium transition has-checked:border-income has-checked:bg-income/10">
+                <label className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-field text-sm font-semibold transition-colors has-checked:border-income has-checked:bg-income/15 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand">
                   <input type="radio" name="kind" value="receita" className="sr-only" />
                   <ArrowDownLeft size={16} aria-hidden /> Receita
                 </label>
@@ -117,10 +117,10 @@ export default async function LancamentosPage({ searchParams }: PageProps<"/fina
                   extra: b ? (
                     <>
                       {spent > b.amount && <Badge tone="danger">estourou</Badge>}
-                      <form action={deleteBudget}>
+                      <form action={deleteBudget} className="-my-2 -mr-2">
                         <input type="hidden" name="id" value={b.id} />
-                        <SubmitButton pendingText="" title={`Remover orçamento de ${c}`} className="px-1 text-muted hover:text-danger">
-                          ×
+                        <SubmitButton pendingText="" title={`Remover orçamento de ${c}`} className="grid size-8 cursor-pointer place-items-center rounded-lg text-muted hover:text-danger">
+                          <X size={14} aria-hidden />
                         </SubmitButton>
                       </form>
                     </>
@@ -130,57 +130,60 @@ export default async function LancamentosPage({ searchParams }: PageProps<"/fina
             />
             <form action={saveBudget} className="mt-5 flex flex-wrap gap-2 border-t border-line pt-4">
               <input type="hidden" name="ledger" value={ledger} />
-              <input name="category" required list={`cats-${ledger}`} placeholder="Categoria" className={`${inputCls} min-w-32 flex-1`} aria-label="Categoria do orçamento" />
+              <input name="category" required list={`cats-${ledger}`} placeholder="Categoria" className={`${inputCls} flex-1 basis-32`} aria-label="Categoria do orçamento" />
               <input name="amount" required inputMode="decimal" placeholder="Limite R$" className={`${inputCls} w-28!`} aria-label="Limite mensal" />
               <SubmitButton className={btnGhostCls}>Definir limite</SubmitButton>
             </form>
           </Card>
         </div>
 
-        <div className="grid gap-5">
+        <div className="grid min-w-0 gap-4 xl:gap-5">
           <Card
             title={`Lançamentos de ${label}`}
             eyebrow={`${rows.length} ${rows.length === 1 ? "registro" : "registros"}`}
             action={
-              <a href={`/financas/exportar?livro=${ledger}&mes=${ym}`} className="inline-flex items-center gap-1 text-xs font-semibold text-brand">
-                <Download size={14} aria-hidden /> CSV
+              <a href={`/financas/exportar?livro=${ledger}&mes=${ym}`} className={`-my-2 inline-flex min-h-10 items-center gap-1.5 text-sm ${linkCls}`}>
+                <Download size={16} aria-hidden /> Baixar CSV
               </a>
             }
           >
             {rows.length === 0 ? (
               <Empty>Nenhum lançamento neste mês.</Empty>
             ) : (
-              <ul className="-mx-2 divide-y divide-line">
+              <ul className="@container -my-1 divide-y divide-line">
                 {rows.map((r) => (
-                  <li key={r.id} className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm">
+                  <li key={r.id} className="flex items-center gap-3 py-2 text-sm">
                     <span
                       aria-hidden
-                      className={`grid size-9 shrink-0 place-items-center rounded-xl ${r.kind === "receita" ? "bg-income/10 text-income" : "bg-expense/15 text-fg"}`}
+                      className={`hidden size-9 shrink-0 place-items-center rounded-lg @sm:grid ${r.kind === "receita" ? "bg-income/15 text-income" : "bg-surface-2 text-muted"}`}
                     >
                       {r.kind === "receita" ? <ArrowDownLeft size={16} /> : <ArrowUpRight size={16} />}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-medium">
+                      <p className="line-clamp-2 leading-snug font-medium">
                         {r.description ?? r.category ?? (r.kind === "receita" ? "Receita" : "Despesa")}
                         {r.is_recurring && <Repeat size={12} className="ml-1 inline text-muted" aria-label="recorrente" />}
                       </p>
-                      <p className="truncate text-xs text-muted">{[shortDate(r.occurred_on), r.category, r.method].filter(Boolean).join(" · ")}</p>
+                      <p className="mt-0.5 truncate text-xs text-muted">{[shortDate(r.occurred_on), r.category, r.method].filter(Boolean).join(" · ")}</p>
                     </div>
-                    <form action={toggleTransactionStatus}>
-                      <input type="hidden" name="id" value={r.id} />
-                      <input type="hidden" name="status" value={r.status} />
-                      <SubmitButton pendingText="" title="Alternar pago/pendente" className="cursor-pointer">
-                        <Badge tone={r.status === "pago" ? "muted" : "warn"}>{r.status === "pago" ? (r.kind === "receita" ? "recebido" : "pago") : "pendente"}</Badge>
-                      </SubmitButton>
-                    </form>
-                    <span className={`w-24 text-right font-semibold tabular-nums ${r.kind === "receita" ? "text-income" : ""}`}>
-                      {r.kind === "receita" ? "+" : "−"}
-                      {formatMoney(r.amount)}
-                    </span>
+                    {/* Em telas estreitas a situação fica sob o valor. */}
+                    <div className="flex shrink-0 flex-col items-end @lg:flex-row-reverse @lg:items-center @lg:gap-2">
+                      <span className={`text-right font-semibold tabular-nums @lg:w-24 ${r.kind === "receita" ? "text-income" : ""}`}>
+                        {r.kind === "receita" ? "+" : "−"}
+                        {formatMoney(r.amount)}
+                      </span>
+                      <form action={toggleTransactionStatus}>
+                        <input type="hidden" name="id" value={r.id} />
+                        <input type="hidden" name="status" value={r.status} />
+                        <SubmitButton pendingText="" title="Alternar pago/pendente" className="-mr-1 grid min-h-8 cursor-pointer place-items-center rounded-lg px-1 @lg:mr-0 @lg:min-h-10">
+                          <Badge tone={r.status === "pago" ? "muted" : "warn"}>{r.status === "pago" ? (r.kind === "receita" ? "recebido" : "pago") : "pendente"}</Badge>
+                        </SubmitButton>
+                      </form>
+                    </div>
                     <form action={deleteTransaction}>
                       <input type="hidden" name="id" value={r.id} />
-                      <SubmitButton pendingText="" title="Apagar lançamento" className={iconBtnCls}>
-                        <Trash2 size={14} aria-hidden />
+                      <SubmitButton pendingText="" title="Apagar lançamento" className={`${iconBtnCls} -mr-2.5`}>
+                        <Trash2 size={15} aria-hidden />
                       </SubmitButton>
                     </form>
                   </li>
@@ -189,9 +192,14 @@ export default async function LancamentosPage({ searchParams }: PageProps<"/fina
             )}
           </Card>
 
-          <Disclosure summary="Fixos e recorrentes">
+          <Disclosure reveal summary="Fixos e recorrentes">
             <p className="mb-3 text-sm text-muted">
-              Copia para {label} os lançamentos marcados como fixos em {prevInfo.label}, como pendentes, para você confirmar quando pagar.
+              Copia para {label} os lançamentos marcados como fixos em {prevInfo.label}, como pendentes, para você confirmar quando pagar. Para
+              organizar contas fixas com dia de vencimento, pendências e dívidas, use{" "}
+              <a href={`/financas/contas?livro=${ledger}&mes=${ym}`} className={linkCls}>
+                Contas e dívidas
+              </a>
+              .
             </p>
             <form action={copyRecurring}>
               <input type="hidden" name="ledger" value={ledger} />
