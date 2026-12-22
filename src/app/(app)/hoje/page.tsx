@@ -82,11 +82,12 @@ export default async function HojePage() {
       {/* O painel do dia: a linha do tempo e a vela do Top 3. */}
       <div className="on-sea mb-4 -mx-4 -mt-6 grid gap-x-10 gap-y-5 bg-sea px-4 pt-5 pb-5 text-on-sea md:mx-0 md:mt-0 md:mb-5 md:rounded-3xl md:p-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
         <header className="min-w-0">
-          <p className="text-sm text-on-sea-muted md:text-base">{formatted.charAt(0).toUpperCase() + formatted.slice(1)}</p>
-          <h1 className="font-display mt-0.5 text-[1.75rem] leading-[1.08] font-extrabold tracking-[-0.02em] text-balance break-words md:text-[2.5rem]">
+          <h1 className="font-display text-[1.75rem] leading-[1.08] font-extrabold tracking-[-0.02em] text-balance break-words md:text-[2.5rem]">
             {greeting()}, {user.name}.
           </h1>
-          <p className="mt-1.5 max-w-[42ch] text-base text-pretty">{status}</p>
+          <p className="mt-1.5 max-w-[42ch] text-base text-pretty">
+            <span className="text-on-sea-muted">{formatted.charAt(0).toUpperCase() + formatted.slice(1)}.</span> {status}
+          </p>
         </header>
         <div className="min-w-0 self-center lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <DayArc now={hourOf(new Date().toISOString())} events={events} panels={panels} />
@@ -167,22 +168,22 @@ export default async function HojePage() {
             }
           >
             <dl className="grid gap-2 text-sm">
-              <div className="flex justify-between gap-2">
+              <div className="flex flex-wrap justify-between gap-x-2">
                 <dt className="text-muted">Entrou</dt>
-                <dd className="font-semibold text-income tabular-nums">{formatMoney(fin.income)}</dd>
+                <dd className="ml-auto font-semibold text-income tabular-nums">{formatMoney(fin.income)}</dd>
               </div>
-              <div className="flex justify-between gap-2">
+              <div className="flex flex-wrap justify-between gap-x-2">
                 <dt className="text-muted">Saiu</dt>
-                <dd className="font-semibold tabular-nums">{formatMoney(fin.expense)}</dd>
+                <dd className="ml-auto font-semibold tabular-nums">{formatMoney(fin.expense)}</dd>
               </div>
-              <div className="flex items-baseline justify-between gap-2 border-t border-line pt-2">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 border-t border-line pt-2">
                 <dt className="font-semibold">Saldo do mês</dt>
-                <dd className={`text-lg font-bold tracking-tight tabular-nums ${fin.result >= 0 ? "text-ok" : "text-danger"}`}>{formatMoney(fin.result)}</dd>
+                <dd className={`ml-auto text-lg font-bold tracking-tight tabular-nums ${fin.result >= 0 ? "text-ok" : "text-danger"}`}>{formatMoney(fin.result)}</dd>
               </div>
               {(fin.pendingIn > 0 || fin.pendingOut > 0) && (
-                <div className="flex justify-between gap-2 text-note">
+                <div className="flex flex-wrap justify-between gap-x-2 text-note">
                   <dt className="text-muted">Pendente</dt>
-                  <dd className="text-right tabular-nums">
+                  <dd className="ml-auto text-right tabular-nums">
                     +{formatMoney(fin.pendingIn)} · −{formatMoney(fin.pendingOut)}
                   </dd>
                 </div>

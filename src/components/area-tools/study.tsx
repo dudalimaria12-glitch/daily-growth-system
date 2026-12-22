@@ -205,7 +205,7 @@ export async function StudyTool() {
                   .sort((a, b) => b[1].q - a[1].q)
                   .map(([s, v]) => (
                     <li key={s}>
-                      <p className="mb-1 flex items-baseline justify-between gap-3 text-sm">
+                      <p className="mb-1 flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
                         <span className="font-medium">{s}</span>
                         <span className="shrink-0 text-note text-muted">{v.q > 0 ? `${v.q} questões` : `${v.min} min de aula`}</span>
                       </p>
@@ -246,7 +246,7 @@ export async function StudyTool() {
                       .filter(Boolean)
                       .join(" · ")}
                   </p>
-                  {l.notes && <p className="mt-1 max-w-[70ch] text-note whitespace-pre-wrap">{l.notes}</p>}
+                  {l.notes && <p className="mt-1 max-w-[58ch] text-note whitespace-pre-wrap">{l.notes}</p>}
                 </div>
                 <form action={deleteStudyLog}>
                   <input type="hidden" name="id" value={l.id} />

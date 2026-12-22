@@ -25,7 +25,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       {erro && (
         <AuthAlert>
           {erro === "senha" ? detail ?? "Não foi possível entrar." : "Não foi possível entrar com o Google. Tente de novo."}
-          {erro !== "senha" && detail && <span className="mt-1 block break-words text-xs opacity-80">Motivo: {detail}</span>}
+          {erro !== "senha" && detail && <span className="mt-1 block break-words text-xs">Motivo: {detail}</span>}
         </AuthAlert>
       )}
 

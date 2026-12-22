@@ -46,7 +46,8 @@ function nowInFortaleza() {
 
 /**
  * O dia como janela de vento: das 6h à meia-noite. Compromissos são trechos
- * amarelos, a vela é o Top 3 e voa na hora de agora.
+ * amarelos, o ponto branco é a hora de agora e a vela, que é o Top 3, voa
+ * logo acima dele.
  */
 export function DayArc({ now: initialNow, events, panels }: { now: number; events: ArcEvent[]; panels: readonly KitePanel[] }) {
   const [now, setNow] = useState(initialNow);
@@ -60,9 +61,21 @@ export function DayArc({ now: initialNow, events, panels }: { now: number; event
     };
   }, []);
 
-  // A vela não encosta no horizonte: de madrugada ela descansa na ponta.
+  // Concluir uma prioridade é a rajada: a vela puxa uma vez, presa à barra, e volta.
+  const done = panels.filter((s) => s === "feito").length;
+  const [seen, setSeen] = useState(done);
+  const [gust, setGust] = useState(false);
+  if (done !== seen) {
+    setSeen(done);
+    if (done > seen) setGust(true);
+  }
+
+  // A vela voa logo acima da linha do dia, para não cobrir o agora nem o que vem
+  // a seguir. Ela não encosta no horizonte: de madrugada descansa na ponta.
   const here = Math.min(END - 0.7, Math.max(START + 0.7, now));
-  const p = point(here, C.r - 4);
+  const p = point(here, C.r + 33);
+  const at = Math.min(END, Math.max(START, now));
+  const mark = point(at);
   const turn = 90 - p.deg;
   const scale = 1.75;
   const tip = ([x, y]: readonly [number, number]) => {
@@ -81,19 +94,18 @@ export function DayArc({ now: initialNow, events, panels }: { now: number; event
     : events.length
       ? "Sem mais compromissos hoje"
       : "Sem compromissos com hora marcada";
-  const done = panels.filter((s) => s === "feito").length;
   const picked = panels.filter((s) => s !== "vazio").length;
   const label = `Linha do dia, das 6h à meia-noite. Agora são ${clock(now)}. ${events.length} compromisso${events.length === 1 ? "" : "s"}. Top 3: ${picked} escolhida${picked === 1 ? "" : "s"}, ${done} feita${done === 1 ? "" : "s"}.`;
 
   return (
     <figure className="min-w-0">
-      <svg viewBox="0 0 440 250" role="img" aria-label={label} className="mx-auto block w-full max-w-lg">
+      <svg viewBox="0 -18 440 268" role="img" aria-label={label} className="mx-auto block w-full max-w-lg overflow-visible">
         {/* O céu da janela de vento. */}
         <path d={`${arc(START, END)}Z`} fill="var(--sea-2)" />
         <path d="M4 204H436" stroke="var(--on-sea-muted)" strokeWidth={1.5} strokeLinecap="round" opacity={0.5} />
 
         <path d={arc(START, END)} fill="none" stroke="var(--on-sea-muted)" strokeWidth={2} strokeDasharray="0.1 7" strokeLinecap="round" />
-        {here > START + 0.7 && <path d={arc(START, here)} fill="none" stroke="var(--on-sea)" strokeWidth={3} strokeLinecap="round" />}
+        {at > START && <path d={arc(START, at)} fill="none" stroke="var(--on-sea)" strokeWidth={3} strokeLinecap="round" />}
 
         {events.map((e) => {
           const past = e.done || e.end <= now;
@@ -110,8 +122,24 @@ export function DayArc({ now: initialNow, events, panels }: { now: number; event
           );
         })}
 
+        <circle cx={f(mark.x)} cy={f(mark.y)} r={7} fill="var(--on-sea)" stroke="var(--sea-2)" strokeWidth={3} />
+
+        <g className={gust ? "kite-gust" : undefined} onAnimationEnd={() => setGust(false)}>
+          <path
+            d={`M${tip(KITE_BOX.tipL)}L214 236M${tip(KITE_BOX.tipR)}L226 236`}
+            stroke="var(--on-sea-muted)"
+            strokeWidth={1.25}
+            opacity={0.85}
+          />
+          <g
+            transform={`translate(${f(p.x)} ${f(p.y)}) rotate(${f(turn)}) scale(${scale}) translate(${-KITE_BOX.apex[0]} ${-KITE_BOX.apex[1]})`}
+            className="text-kite-air"
+          >
+            <KiteSail panels={panels} backing="var(--sea)" />
+          </g>
+        </g>
+        {/* As horas vêm depois das linhas da vela, com um recorte da cor do céu. */}
         {HOURS.map((h) => {
-          if (Math.abs(h - here) < 2.8) return null;
           const t = point(h, C.r - 26);
           return (
             <text
@@ -119,6 +147,10 @@ export function DayArc({ now: initialNow, events, panels }: { now: number; event
               x={f(t.x)}
               y={f(h === START || h === END ? C.y - 10 : t.y + 6)}
               textAnchor="middle"
+              stroke="var(--sea-2)"
+              strokeWidth={7}
+              strokeLinejoin="round"
+              paintOrder="stroke"
               className="fill-on-sea-muted text-[16px] font-medium"
             >
               {h === 24 ? "0h" : `${h}h`}
@@ -126,19 +158,7 @@ export function DayArc({ now: initialNow, events, panels }: { now: number; event
           );
         })}
 
-        <path
-          d={`M${tip(KITE_BOX.tipL)}L214 236M${tip(KITE_BOX.tipR)}L226 236`}
-          stroke="var(--on-sea-muted)"
-          strokeWidth={1.25}
-          opacity={0.85}
-        />
         <path d="M205 236H235" stroke="var(--on-sea)" strokeWidth={6} strokeLinecap="round" />
-        <g
-          transform={`translate(${f(p.x)} ${f(p.y)}) rotate(${f(turn)}) scale(${scale}) translate(${-KITE_BOX.apex[0]} ${-KITE_BOX.apex[1]})`}
-          className="text-kite-air"
-        >
-          <KiteSail panels={panels} backing="var(--sea)" />
-        </g>
       </svg>
       <figcaption className="mt-2 flex flex-wrap items-baseline justify-center gap-x-2 text-center text-sm text-on-sea-muted">
         <strong className="text-base font-bold text-on-sea tabular-nums">{clock(now)}</strong>

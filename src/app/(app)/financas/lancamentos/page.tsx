@@ -38,7 +38,7 @@ export default async function LancamentosPage({ searchParams }: PageProps<"/fina
 
   return (
     <>
-      <FinanceHeader section="/financas/lancamentos" ledger={ledger} ym={ym} label={label} prev={prev} next={next} />
+      <FinanceHeader section="/financas/lancamentos" title="Lançamentos" ledger={ledger} ym={ym} label={label} prev={prev} next={next} />
 
       <Stats className="mb-5">
         <Stat label="Receitas" value={formatMoney(s.income)} hint={s.pendingIn ? `+ ${formatMoney(s.pendingIn)} a receber` : "recebidas"} />
@@ -130,7 +130,7 @@ export default async function LancamentosPage({ searchParams }: PageProps<"/fina
             />
             <form action={saveBudget} className="mt-5 flex flex-wrap gap-2 border-t border-line pt-4">
               <input type="hidden" name="ledger" value={ledger} />
-              <input name="category" required list={`cats-${ledger}`} placeholder="Categoria" className={`${inputCls} min-w-32 flex-1`} aria-label="Categoria do orçamento" />
+              <input name="category" required list={`cats-${ledger}`} placeholder="Categoria" className={`${inputCls} flex-1 basis-32`} aria-label="Categoria do orçamento" />
               <input name="amount" required inputMode="decimal" placeholder="Limite R$" className={`${inputCls} w-28!`} aria-label="Limite mensal" />
               <SubmitButton className={btnGhostCls}>Definir limite</SubmitButton>
             </form>

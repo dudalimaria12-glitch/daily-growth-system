@@ -50,11 +50,11 @@ export async function ContactPipeline({
   return (
     <Card title={title}>
       <dl className="mb-3 flex flex-wrap gap-x-8 gap-y-1 text-sm">
-        <div className="flex gap-1.5">
+        <div className="flex flex-wrap gap-x-1.5">
           <dt className="text-muted">Fechado ou ativo</dt>
           <dd className="font-semibold text-ok">{formatMoney(won)}</dd>
         </div>
-        <div className="flex gap-1.5">
+        <div className="flex flex-wrap gap-x-1.5">
           <dt className="text-muted">Em negociação</dt>
           <dd className="font-semibold">{formatMoney(open)}</dd>
         </div>

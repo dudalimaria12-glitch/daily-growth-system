@@ -107,7 +107,7 @@ export default async function IdeiasPage({ searchParams }: PageProps<"/ideias">)
               </EmptyState>
             ) : (
               <div className="@container">
-                <ul className="grid gap-4 @2xl:grid-cols-2 xl:gap-5">
+                <ul className="grid grid-cols-1 gap-4 @2xl:grid-cols-2 xl:gap-5">
                   {ideas.map((i) => (
                     <IdeaCard key={i.id} idea={i} back={back} />
                   ))}

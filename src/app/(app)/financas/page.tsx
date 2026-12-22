@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AlertTriangle, CalendarClock, ChevronRight, Landmark, PiggyBank, Plus, Sparkles, TrendingUp, type LucideIcon } from "lucide-react";
-import { MonthlyBars, RankBars, Ring, SplitBar } from "@/components/charts";
+import { MonthlyBars, RankBars, SplitBar } from "@/components/charts";
 import { FinanceHeader } from "@/components/finance-header";
-import { btnCls, Card, Empty, linkCls, Stat, Stats } from "@/components/ui";
+import { btnCls, Card, Empty, linkCls, Progress, Stat, Stats } from "@/components/ui";
 import { shortDate } from "@/lib/dates";
 import { getDb } from "@/lib/db";
 import { getFinanceProfile } from "@/lib/finance/profile";
@@ -73,6 +73,7 @@ export default async function FinancasPage({ searchParams }: PageProps<"/financa
   const monthlyCost = Math.max(avgExpense, current.expense);
   const reserveGoal = monthlyCost * profile.reservaMeses;
   const reserveMonths = monthlyCost > 0 ? profile.reservaAtual / monthlyCost : 0;
+  const reserveShare = reserveGoal > 0 ? profile.reservaAtual / reserveGoal : 0;
 
   const pending = rows.filter((r) => r.status === "pendente").sort((a, b) => a.occurred_on.localeCompare(b.occurred_on));
   const income = current.income;
@@ -222,25 +223,24 @@ export default async function FinancasPage({ searchParams }: PageProps<"/financa
 
           {isPersonal && (
             <Card className="order-4 xl:order-none" title="Reserva de emergência" eyebrow={`Meta: ${profile.reservaMeses} meses de custo de vida`}>
-              <div className="flex flex-wrap items-center gap-4">
-                <Ring value={reserveGoal > 0 ? profile.reservaAtual / reserveGoal : 0}>
-                  <span className="text-lg font-semibold">{reserveGoal > 0 ? pct(Math.min(1, profile.reservaAtual / reserveGoal), 0) : "—"}</span>
-                </Ring>
-                <dl className="grid flex-1 basis-44 gap-1.5 text-sm">
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-muted">Guardado</dt>
-                    <dd className="font-semibold tabular-nums">{formatMoney(profile.reservaAtual)}</dd>
-                  </div>
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-muted">Meta</dt>
-                    <dd className="font-semibold tabular-nums">{reserveGoal ? formatMoney(reserveGoal) : "—"}</dd>
-                  </div>
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-muted">Custo mensal</dt>
-                    <dd className="tabular-nums">{monthlyCost ? formatMoney(monthlyCost) : "—"}</dd>
-                  </div>
-                </dl>
+              <p className="font-display text-4xl leading-none font-extrabold tracking-tight">{reserveGoal > 0 ? pct(Math.min(1, reserveShare), 0) : "—"}</p>
+              <div className="mt-3">
+                <Progress value={reserveShare * 100} tone={reserveShare >= 1 ? "ok" : "brand"} label={false} />
               </div>
+              <dl className="mt-4 grid grid-cols-1 gap-1.5 text-sm">
+                <div className="flex flex-wrap justify-between gap-x-2">
+                  <dt className="text-muted">Guardado</dt>
+                  <dd className="ml-auto font-semibold tabular-nums">{formatMoney(profile.reservaAtual)}</dd>
+                </div>
+                <div className="flex flex-wrap justify-between gap-x-2">
+                  <dt className="text-muted">Meta</dt>
+                  <dd className="ml-auto font-semibold tabular-nums">{reserveGoal ? formatMoney(reserveGoal) : "—"}</dd>
+                </div>
+                <div className="flex flex-wrap justify-between gap-x-2">
+                  <dt className="text-muted">Custo mensal</dt>
+                  <dd className="ml-auto tabular-nums">{monthlyCost ? formatMoney(monthlyCost) : "—"}</dd>
+                </div>
+              </dl>
               <Link href={`${q("/financas/impostos")}#perfil`} className={`mt-2 inline-flex min-h-10 items-center text-sm ${linkCls}`}>
                 Atualizar valor guardado
               </Link>

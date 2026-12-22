@@ -41,7 +41,7 @@ export default async function ConfiguracoesPage({ searchParams }: PageProps<"/co
           {msg && (
             <p role="status" className={`mb-3 rounded-xl px-3 py-2 text-sm ${msg[1] ? "bg-brand-soft text-brand" : "bg-danger-soft text-danger"}`}>
               {msg[0]}
-              {detail && <span className="block text-xs opacity-80">{detail}</span>}
+              {detail && <span className="block text-xs">{detail}</span>}
             </p>
           )}
           <form action={changePassword} className="grid gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end">

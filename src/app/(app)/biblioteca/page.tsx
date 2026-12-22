@@ -121,7 +121,7 @@ export default async function BibliotecaPage({ searchParams }: PageProps<"/bibli
                         </Badge>
                       )}
                     </summary>
-                    {i.body && <p className="max-w-[70ch] pb-2 text-sm whitespace-pre-wrap text-muted">{i.body}</p>}
+                    {i.body && <p className="max-w-[58ch] pb-2 text-sm whitespace-pre-wrap text-muted">{i.body}</p>}
                     <form action={updateLibraryItem} className="mb-2 grid gap-3 rounded-xl bg-bg p-3 @lg:grid-cols-2">
                       <input type="hidden" name="id" value={i.id} />
                       <Field label="Título" className="@lg:col-span-2">

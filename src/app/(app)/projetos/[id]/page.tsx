@@ -45,7 +45,7 @@ export default async function ProjetoPage({ params }: PageProps<"/projetos/[id]"
       <PageHeader title={p.title} subtitle={p.outcome ?? undefined} />
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] xl:grid-rows-[auto_1fr] xl:items-start xl:gap-5">
         <Card title="Andamento" className="xl:col-start-2">
-          <div className="flex items-baseline justify-between gap-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <p className="font-display text-4xl leading-none font-extrabold tracking-tight">{Math.round(pct)}%</p>
             <p className="text-sm text-muted">
               {all.length === 0 ? "Sem tarefas ainda" : `${done.length} de ${all.length} ${all.length === 1 ? "tarefa feita" : "tarefas feitas"}`}

@@ -78,7 +78,7 @@ export async function HabitWeek({
                               : d === today
                                 ? "border-kite font-semibold text-kite-ink hover:bg-kite-soft"
                                 : "border-field text-muted hover:border-brand hover:text-brand",
-                            d > today ? "opacity-60" : "",
+                            d > today && !on ? "border-dashed" : "",
                           ].join(" ")}
                         >
                           {on ? <Check size={16} strokeWidth={2.6} aria-hidden /> : compact ? "Hoje" : WEEK[i]}
@@ -105,7 +105,7 @@ export async function HabitWeek({
           <Extras label="Novo hábito" open={habits.length === 0}>
             <form action={createHabit} className="flex flex-wrap gap-2">
               {areaId && <input type="hidden" name="area_id" value={areaId} />}
-              <input name="title" required placeholder="Ex.: treino, leitura" list={`sug-${areaId ?? "all"}`} className={`${inputCls} min-w-40 flex-1`} aria-label="Hábito" />
+              <input name="title" required placeholder="Ex.: treino, leitura" list={`sug-${areaId ?? "all"}`} className={`${inputCls} flex-1 basis-40`} aria-label="Hábito" />
               <datalist id={`sug-${areaId ?? "all"}`}>
                 {suggestions.map((s) => (
                   <option key={s} value={s} />

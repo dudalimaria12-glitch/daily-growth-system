@@ -46,7 +46,7 @@ export default async function ImpostosPage({ searchParams }: PageProps<"/financa
       <FinanceHeader section="/financas/impostos" ledger={ledger} ym={ym} label={info.label} prev={info.prev} next={info.next} showLedgers={false} showMonth={false} title="Impostos e assistente" />
 
       {/* A resposta primeiro: quanto guardar de cada plantão. */}
-      <section aria-labelledby="separar" className="on-sea mb-4 grid gap-x-12 gap-y-6 rounded-3xl bg-sea p-5 text-on-sea md:p-7 xl:mb-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:items-center">
+      <section aria-labelledby="separar" className="on-sea mb-4 grid grid-cols-1 gap-x-12 gap-y-6 rounded-3xl bg-sea p-5 text-on-sea md:p-7 xl:mb-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:items-center">
         <div className="min-w-0">
           <h2 id="separar" className="text-lg font-bold tracking-tight">
             Separe de cada recebimento
@@ -118,7 +118,7 @@ export default async function ImpostosPage({ searchParams }: PageProps<"/financa
                 );
               })}
             </ul>
-            <p className="mt-4 text-xs leading-relaxed text-muted">
+            <p className="mt-4 max-w-[58ch] text-xs leading-relaxed text-muted">
               Estimativa mensal com as tabelas de {TAX_YEAR}: IR com a isenção até {formatMoney(PARAMS.reducao.isencaoAte)} da Lei 15.270/2025, INSS com teto de{" "}
               {formatMoney(PARAMS.tetoInss)} e Simples pelo faturamento dos últimos 12 meses ({formatMoney(bruto * 12)}). Não inclui a tributação de lucros acima de R$ 50 mil por
               mês nem a transição da reforma tributária (CBS/IBS a partir de 2027). Confirme a decisão com a sua contadora.
@@ -211,8 +211,8 @@ export default async function ImpostosPage({ searchParams }: PageProps<"/financa
 
 function Fact({ label, hint, children }: { label: string; hint?: string; children: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 py-3 first:pt-0 last:pb-0">
-      <dt className="text-on-sea-muted">
+    <div className="flex flex-wrap items-baseline justify-between gap-x-4 py-3 first:pt-0 last:pb-0">
+      <dt className="min-w-0 grow basis-[min-content] text-on-sea-muted">
         {label}
         {hint && <span className="block text-xs">{hint}</span>}
       </dt>

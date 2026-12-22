@@ -47,7 +47,7 @@ export function Card({
       {(title || action || eyebrow) && (
         <div className="mb-3 flex flex-wrap items-start justify-between gap-x-3">
           <div className="min-w-0 grow basis-[min-content]">
-            {title && <h2 className="text-lg leading-snug font-bold tracking-tight text-balance">{title}</h2>}
+            {title && <h2 className="text-lg leading-snug font-bold tracking-tight text-balance break-words">{title}</h2>}
             {eyebrow && <p className="mt-0.5 text-note text-muted">{eyebrow}</p>}
           </div>
           {action && <div className="shrink-0">{action}</div>}

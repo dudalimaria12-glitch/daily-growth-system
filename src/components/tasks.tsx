@@ -244,11 +244,11 @@ export function QuickTaskForm({
             )}
             {pickers && (
               <>
-                <div className="min-w-40 flex-1">
+                <div className="min-w-0 flex-1 basis-40">
                   <PickerSelect name="area_id" options={pickers.areas} empty="Área (opcional)" defaultValue={defaults.area_id} label="Área" />
                 </div>
                 {!defaults.project_id && (
-                  <div className="min-w-40 flex-1">
+                  <div className="min-w-0 flex-1 basis-40">
                     <PickerSelect name="project_id" options={pickers.projects} empty="Projeto (opcional)" label="Projeto" />
                   </div>
                 )}

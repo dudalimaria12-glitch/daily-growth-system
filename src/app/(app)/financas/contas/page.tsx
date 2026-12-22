@@ -181,7 +181,7 @@ export default async function ContasPage({ searchParams }: PageProps<"/financas/
       </Stats>
 
       {(overdue.length > 0 || priority || (committed !== null && committed > 50)) && (
-        <div className="mb-5 grid gap-3 lg:grid-cols-2">
+        <div className="mb-5 grid grid-cols-1 gap-3 lg:grid-cols-2">
           {overdue.length > 0 && (
             <Callout tone="danger" icon={AlertTriangle} title={`${formatMoney(overdue.reduce((s, i) => s + i.amount, 0))} em atraso`}>
               {overdue
@@ -240,7 +240,7 @@ export default async function ContasPage({ searchParams }: PageProps<"/financas/
           )}
           {toReceive.length > 0 && (
             <div className="mt-7">
-              <h3 className="mb-1 flex items-baseline gap-2 font-bold">
+              <h3 className="mb-1 flex flex-wrap items-baseline gap-x-2 font-bold">
                 A receber <span className="text-sm font-medium text-muted tabular-nums">{formatMoney(toReceive.reduce((s, i) => s + i.amount, 0))}</span>
               </h3>
               <ul className="divide-y divide-line">

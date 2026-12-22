@@ -1,0 +1,1157 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T22:09:14Z",
+  "title": "Design System: Duda OS",
+  "extensions": {
+    "colorMeta": {
+      "mar-fundo": {
+        "role": "primary",
+        "displayName": "Mar fundo",
+        "canonical": "#05403e",
+        "tonalRamp": [
+          "#000e0e",
+          "#072b2a",
+          "#214a48",
+          "#3b6b68",
+          "#5c8d8a",
+          "#84afac",
+          "#add2cf",
+          "#d6f6f4"
+        ]
+      },
+      "mar-raso": {
+        "role": "primary",
+        "displayName": "Mar raso",
+        "canonical": "#0b5652",
+        "tonalRamp": [
+          "#000e0d",
+          "#002c2a",
+          "#154b48",
+          "#306d69",
+          "#528f8a",
+          "#7cb1ac",
+          "#a6d4cf",
+          "#d1f8f4"
+        ]
+      },
+      "espuma": {
+        "role": "primary",
+        "displayName": "Espuma",
+        "canonical": "#e6f5f1",
+        "tonalRamp": [
+          "#070d0b",
+          "#1f2725",
+          "#3a4542",
+          "#586461",
+          "#798682",
+          "#9ca8a5",
+          "#c1ccc9",
+          "#e8f1ee"
+        ]
+      },
+      "bruma": {
+        "role": "primary",
+        "displayName": "Bruma",
+        "canonical": "#a5d0c7",
+        "tonalRamp": [
+          "#000f0c",
+          "#102a26",
+          "#294943",
+          "#446a62",
+          "#658b84",
+          "#8bada6",
+          "#b2d1ca",
+          "#dbf5ef"
+        ]
+      },
+      "verde-acao": {
+        "role": "primary",
+        "displayName": "Verde acao",
+        "canonical": "#00665c",
+        "tonalRamp": [
+          "#000f0c",
+          "#022c27",
+          "#084d45",
+          "#1f6f65",
+          "#469187",
+          "#73b3a9",
+          "#9fd6cd",
+          "#cbfaf2"
+        ]
+      },
+      "verde-acao-forte": {
+        "role": "primary",
+        "displayName": "Verde acao forte",
+        "canonical": "#004f47",
+        "tonalRamp": [
+          "#000f0c",
+          "#012c27",
+          "#164c45",
+          "#316d65",
+          "#538f86",
+          "#7db1a8",
+          "#a7d4cc",
+          "#d1f8f1"
+        ]
+      },
+      "verde-agua": {
+        "role": "primary",
+        "displayName": "Verde agua",
+        "canonical": "#cfeae4",
+        "tonalRamp": [
+          "#040e0b",
+          "#1a2926",
+          "#344643",
+          "#506762",
+          "#718883",
+          "#95aaa6",
+          "#bbceca",
+          "#e2f3ef"
+        ]
+      },
+      "rosa-vela": {
+        "role": "secondary",
+        "displayName": "Rosa vela",
+        "canonical": "#ff6fa1",
+        "tonalRamp": [
+          "#1e000a",
+          "#490122",
+          "#7b043d",
+          "#a8255c",
+          "#cf4c7c",
+          "#ef79a0",
+          "#feafc5",
+          "#fee8ed"
+        ]
+      },
+      "rosa-vela-claro": {
+        "role": "secondary",
+        "displayName": "Rosa vela claro",
+        "canonical": "#ff92b8",
+        "tonalRamp": [
+          "#1d000b",
+          "#470624",
+          "#6e2141",
+          "#983c60",
+          "#be5e81",
+          "#de86a4",
+          "#feafc8",
+          "#ffe8ee"
+        ]
+      },
+      "tinta-na-vela": {
+        "role": "secondary",
+        "displayName": "Tinta na vela",
+        "canonical": "#33061a",
+        "tonalRamp": [
+          "#19030b",
+          "#391925",
+          "#5c3342",
+          "#825061",
+          "#a57182",
+          "#c695a5",
+          "#e7bbc9",
+          "#ffe7ee"
+        ]
+      },
+      "rosa-tinta": {
+        "role": "secondary",
+        "displayName": "Rosa tinta",
+        "canonical": "#d81e63",
+        "tonalRamp": [
+          "#1e0007",
+          "#4a021c",
+          "#7b0735",
+          "#b2084e",
+          "#df386d",
+          "#fe6d92",
+          "#feb0bf",
+          "#ffe8eb"
+        ]
+      },
+      "rosa-texto": {
+        "role": "secondary",
+        "displayName": "Rosa texto",
+        "canonical": "#b01450",
+        "tonalRamp": [
+          "#1e0007",
+          "#4a021d",
+          "#7c0635",
+          "#ac1f51",
+          "#d44971",
+          "#f47795",
+          "#feb0bf",
+          "#ffe8ec"
+        ]
+      },
+      "rosa-nevoa": {
+        "role": "secondary",
+        "displayName": "Rosa nevoa",
+        "canonical": "#fce1eb",
+        "tonalRamp": [
+          "#12080c",
+          "#2e2026",
+          "#4e3c43",
+          "#705a63",
+          "#927b84",
+          "#b39ea6",
+          "#d6c3ca",
+          "#fae9ef"
+        ]
+      },
+      "sol": {
+        "role": "tertiary",
+        "displayName": "Sol",
+        "canonical": "#ffc83d",
+        "tonalRamp": [
+          "#110a00",
+          "#302301",
+          "#543e05",
+          "#7a5c05",
+          "#a37c0c",
+          "#ca9e31",
+          "#eac46f",
+          "#ffedc6"
+        ]
+      },
+      "sol-nevoa": {
+        "role": "tertiary",
+        "displayName": "Sol nevoa",
+        "canonical": "#ffedbd",
+        "tonalRamp": [
+          "#100a00",
+          "#2e2406",
+          "#4d411e",
+          "#6f6037",
+          "#918157",
+          "#b2a47f",
+          "#d5c8a7",
+          "#f9eed2"
+        ]
+      },
+      "tinta-no-sol": {
+        "role": "tertiary",
+        "displayName": "Tinta no sol",
+        "canonical": "#3a2600",
+        "tonalRamp": [
+          "#120900",
+          "#30220b",
+          "#503f22",
+          "#735e3c",
+          "#957f5c",
+          "#b6a283",
+          "#d8c6ab",
+          "#fcecd4"
+        ]
+      },
+      "nevoa": {
+        "role": "neutral",
+        "displayName": "Nevoa",
+        "canonical": "#e6efed",
+        "tonalRamp": [
+          "#090c0b",
+          "#212625",
+          "#3d4342",
+          "#5c6361",
+          "#7d8483",
+          "#a0a7a5",
+          "#c4cbc9",
+          "#eaf0ef"
+        ]
+      },
+      "painel": {
+        "role": "neutral",
+        "displayName": "Painel",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "nevoa-funda": {
+        "role": "neutral",
+        "displayName": "Nevoa funda",
+        "canonical": "#d9e6e3",
+        "tonalRamp": [
+          "#070c0b",
+          "#202725",
+          "#3b4442",
+          "#596461",
+          "#7a8583",
+          "#9da8a5",
+          "#c2cbc9",
+          "#e9f0ef"
+        ]
+      },
+      "linha": {
+        "role": "neutral",
+        "displayName": "Linha",
+        "canonical": "#c9dad6",
+        "tonalRamp": [
+          "#060d0b",
+          "#1e2725",
+          "#394542",
+          "#576562",
+          "#778683",
+          "#9ba8a5",
+          "#c0ccc9",
+          "#e7f1ef"
+        ]
+      },
+      "contorno": {
+        "role": "neutral",
+        "displayName": "Contorno",
+        "canonical": "#6d8b86",
+        "tonalRamp": [
+          "#020e0c",
+          "#172926",
+          "#314744",
+          "#4c6863",
+          "#6d8984",
+          "#92aba7",
+          "#b8cfcb",
+          "#e0f3f0"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#06302e",
+        "tonalRamp": [
+          "#000f0e",
+          "#112a28",
+          "#2a4846",
+          "#456966",
+          "#658b88",
+          "#8badaa",
+          "#b3d0ce",
+          "#dbf5f2"
+        ]
+      },
+      "tinta-suave": {
+        "role": "neutral",
+        "displayName": "Tinta suave",
+        "canonical": "#46625f",
+        "tonalRamp": [
+          "#020e0d",
+          "#172927",
+          "#314745",
+          "#4d6764",
+          "#6d8986",
+          "#92aba8",
+          "#b9cecc",
+          "#e0f3f1"
+        ]
+      },
+      "certo": {
+        "role": "status",
+        "displayName": "Certo",
+        "canonical": "#28713b",
+        "tonalRamp": [
+          "#001003",
+          "#022e10",
+          "#144f25",
+          "#2e713f",
+          "#51945f",
+          "#7bb585",
+          "#a5d8ad",
+          "#d0fcd6"
+        ]
+      },
+      "certo-nevoa": {
+        "role": "status",
+        "displayName": "Certo nevoa",
+        "canonical": "#dff0df",
+        "tonalRamp": [
+          "#070d07",
+          "#1f281f",
+          "#3a463a",
+          "#586658",
+          "#798779",
+          "#9ca99c",
+          "#c1cdc1",
+          "#e8f2e8"
+        ]
+      },
+      "atencao": {
+        "role": "status",
+        "displayName": "Atencao",
+        "canonical": "#7d4b00",
+        "tonalRamp": [
+          "#140800",
+          "#371f02",
+          "#5e3805",
+          "#85551a",
+          "#a9773f",
+          "#c99b6b",
+          "#eac197",
+          "#ffebd6"
+        ]
+      },
+      "atencao-nevoa": {
+        "role": "status",
+        "displayName": "Atencao nevoa",
+        "canonical": "#fdeec5",
+        "tonalRamp": [
+          "#100a00",
+          "#2c240c",
+          "#4b4124",
+          "#6d603e",
+          "#8e815e",
+          "#b0a485",
+          "#d3c9ac",
+          "#f7eed6"
+        ]
+      },
+      "perigo": {
+        "role": "status",
+        "displayName": "Perigo",
+        "canonical": "#a92c0f",
+        "tonalRamp": [
+          "#1d0100",
+          "#490900",
+          "#7a1700",
+          "#a7331a",
+          "#cf583e",
+          "#ee826a",
+          "#ffb4a2",
+          "#ffe9e4"
+        ]
+      },
+      "perigo-nevoa": {
+        "role": "status",
+        "displayName": "Perigo nevoa",
+        "canonical": "#fde5dc",
+        "tonalRamp": [
+          "#120906",
+          "#2e221d",
+          "#4e3e38",
+          "#6f5c55",
+          "#917d76",
+          "#b3a099",
+          "#d6c5bf",
+          "#faebe6"
+        ]
+      },
+      "receita": {
+        "role": "tertiary",
+        "displayName": "Receita",
+        "canonical": "#006f94",
+        "tonalRamp": [
+          "#000d15",
+          "#022939",
+          "#084861",
+          "#0a6a8d",
+          "#3b8db1",
+          "#6bafd0",
+          "#98d3f0",
+          "#dbf3ff"
+        ]
+      },
+      "despesa": {
+        "role": "tertiary",
+        "displayName": "Despesa",
+        "canonical": "#df6a4e",
+        "tonalRamp": [
+          "#1d0200",
+          "#480b00",
+          "#771e07",
+          "#a23a21",
+          "#c95d43",
+          "#e9866e",
+          "#fdb5a2",
+          "#fee9e4"
+        ]
+      },
+      "area-estudos": {
+        "role": "tertiary",
+        "displayName": "Area estudos",
+        "canonical": "#2b5797",
+        "tonalRamp": [
+          "#000a22",
+          "#07244c",
+          "#1f4174",
+          "#38619e",
+          "#5883c3",
+          "#7fa7e1",
+          "#aacbfd",
+          "#e5efff"
+        ]
+      },
+      "area-conteudo": {
+        "role": "tertiary",
+        "displayName": "Area conteudo",
+        "canonical": "#a83260",
+        "tonalRamp": [
+          "#1d000a",
+          "#4a0022",
+          "#75173e",
+          "#a0325d",
+          "#c7567d",
+          "#e780a0",
+          "#feafc6",
+          "#ffe8ed"
+        ]
+      },
+      "area-comunidade": {
+        "role": "tertiary",
+        "displayName": "Area comunidade",
+        "canonical": "#96409a",
+        "tonalRamp": [
+          "#19001b",
+          "#3f0442",
+          "#642067",
+          "#8b3b8f",
+          "#b05eb3",
+          "#d086d2",
+          "#f0aff2",
+          "#fee5fe"
+        ]
+      },
+      "area-agencia": {
+        "role": "tertiary",
+        "displayName": "Area agencia",
+        "canonical": "#5b4b9e",
+        "tonalRamp": [
+          "#0d0229",
+          "#26194e",
+          "#423576",
+          "#6153a1",
+          "#8174c6",
+          "#a39ae4",
+          "#c7c1fd",
+          "#edecff"
+        ]
+      },
+      "area-negocios": {
+        "role": "tertiary",
+        "displayName": "Area negocios",
+        "canonical": "#066a78",
+        "tonalRamp": [
+          "#000e11",
+          "#012b31",
+          "#034b55",
+          "#1a6d7a",
+          "#438f9c",
+          "#71b1bd",
+          "#9dd4df",
+          "#cff7ff"
+        ]
+      },
+      "area-privada": {
+        "role": "tertiary",
+        "displayName": "Area privada",
+        "canonical": "#4a6572",
+        "tonalRamp": [
+          "#020d13",
+          "#172830",
+          "#304550",
+          "#4c6572",
+          "#6d8794",
+          "#91a9b5",
+          "#b8cdd8",
+          "#e0f2fb"
+        ]
+      },
+      "area-casa": {
+        "role": "tertiary",
+        "displayName": "Area casa",
+        "canonical": "#8a4b14",
+        "tonalRamp": [
+          "#160700",
+          "#3b1b02",
+          "#643305",
+          "#8c5020",
+          "#b07143",
+          "#d0976e",
+          "#f1bd99",
+          "#ffeadc"
+        ]
+      },
+      "area-lazer": {
+        "role": "tertiary",
+        "displayName": "Area lazer",
+        "canonical": "#7d5a00",
+        "tonalRamp": [
+          "#120a00",
+          "#322201",
+          "#563d04",
+          "#7c5b10",
+          "#9f7c39",
+          "#bfa067",
+          "#e1c593",
+          "#feeccc"
+        ]
+      },
+      "nevoa-escuro": {
+        "role": "neutral",
+        "displayName": "Nevoa escuro",
+        "canonical": "#041f1f",
+        "tonalRamp": [
+          "#020e0e",
+          "#172929",
+          "#314746",
+          "#4d6767",
+          "#6d8888",
+          "#92abaa",
+          "#b9cece",
+          "#e0f3f2"
+        ]
+      },
+      "painel-escuro": {
+        "role": "neutral",
+        "displayName": "Painel escuro",
+        "canonical": "#0b302f",
+        "tonalRamp": [
+          "#000e0e",
+          "#122a29",
+          "#2c4847",
+          "#476867",
+          "#688a88",
+          "#8dacab",
+          "#b4d0ce",
+          "#ddf4f3"
+        ]
+      },
+      "nevoa-funda-escuro": {
+        "role": "neutral",
+        "displayName": "Nevoa funda escuro",
+        "canonical": "#123d3b",
+        "tonalRamp": [
+          "#000e0e",
+          "#0f2a29",
+          "#284947",
+          "#436967",
+          "#638b88",
+          "#8aadab",
+          "#b1d1ce",
+          "#daf5f3"
+        ]
+      },
+      "linha-escuro": {
+        "role": "neutral",
+        "displayName": "Linha escuro",
+        "canonical": "#1e4e4b",
+        "tonalRamp": [
+          "#000f0e",
+          "#0b2b29",
+          "#244947",
+          "#3f6a67",
+          "#608c89",
+          "#87aeab",
+          "#afd1ce",
+          "#d8f6f3"
+        ]
+      },
+      "contorno-escuro": {
+        "role": "neutral",
+        "displayName": "Contorno escuro",
+        "canonical": "#5c8a84",
+        "tonalRamp": [
+          "#000f0d",
+          "#0c2b28",
+          "#264945",
+          "#406a65",
+          "#618c86",
+          "#88aea9",
+          "#b0d1cc",
+          "#d9f6f1"
+        ]
+      },
+      "tinta-escuro": {
+        "role": "neutral",
+        "displayName": "Tinta escuro",
+        "canonical": "#e4f4f0",
+        "tonalRamp": [
+          "#070d0b",
+          "#1f2725",
+          "#3a4542",
+          "#586461",
+          "#788682",
+          "#9ca8a5",
+          "#c1ccc9",
+          "#e7f1ee"
+        ]
+      },
+      "tinta-suave-escuro": {
+        "role": "neutral",
+        "displayName": "Tinta suave escuro",
+        "canonical": "#97bab3",
+        "tonalRamp": [
+          "#010e0c",
+          "#152a26",
+          "#2e4843",
+          "#4a6863",
+          "#6a8a84",
+          "#90aca6",
+          "#b6cfca",
+          "#def4ef"
+        ]
+      },
+      "verde-acao-escuro": {
+        "role": "primary",
+        "displayName": "Verde acao escuro",
+        "canonical": "#5ed6c0",
+        "tonalRamp": [
+          "#000f0b",
+          "#002d26",
+          "#014e43",
+          "#0d7162",
+          "#169784",
+          "#5bb8a6",
+          "#8ddbca",
+          "#bdfef0"
+        ]
+      },
+      "verde-acao-forte-escuro": {
+        "role": "primary",
+        "displayName": "Verde acao forte escuro",
+        "canonical": "#8be6d5",
+        "tonalRamp": [
+          "#000f0c",
+          "#002c26",
+          "#014e44",
+          "#0d7164",
+          "#3d9385",
+          "#6db5a7",
+          "#9ad8cb",
+          "#c7fbf0"
+        ]
+      },
+      "verde-agua-escuro": {
+        "role": "primary",
+        "displayName": "Verde agua escuro",
+        "canonical": "#12463f",
+        "tonalRamp": [
+          "#000f0c",
+          "#0a2b27",
+          "#234a44",
+          "#3d6b64",
+          "#5f8d85",
+          "#86afa7",
+          "#aed2cb",
+          "#d7f6f0"
+        ]
+      },
+      "tinta-no-verde-escuro": {
+        "role": "neutral",
+        "displayName": "Tinta no verde escuro",
+        "canonical": "#03211f",
+        "tonalRamp": [
+          "#020e0d",
+          "#162927",
+          "#2f4745",
+          "#4b6865",
+          "#6c8986",
+          "#91aba9",
+          "#b7cfcc",
+          "#dff3f1"
+        ]
+      },
+      "rosa-tinta-escuro": {
+        "role": "secondary",
+        "displayName": "Rosa tinta escuro",
+        "canonical": "#ff7aa8",
+        "tonalRamp": [
+          "#1d000a",
+          "#490323",
+          "#77113f",
+          "#a32e5d",
+          "#ca527e",
+          "#ea7da1",
+          "#ffafc6",
+          "#ffe8ee"
+        ]
+      },
+      "rosa-texto-escuro": {
+        "role": "secondary",
+        "displayName": "Rosa texto escuro",
+        "canonical": "#ff9bbe",
+        "tonalRamp": [
+          "#1d000b",
+          "#440b25",
+          "#6b2542",
+          "#944061",
+          "#ba6282",
+          "#da89a5",
+          "#fab1c9",
+          "#ffe7ee"
+        ]
+      },
+      "rosa-nevoa-escuro": {
+        "role": "secondary",
+        "displayName": "Rosa nevoa escuro",
+        "canonical": "#4a1730",
+        "tonalRamp": [
+          "#1a020d",
+          "#3a1728",
+          "#5e3245",
+          "#844e65",
+          "#a76f86",
+          "#c894a9",
+          "#e9bacc",
+          "#ffe7f0"
+        ]
+      },
+      "sol-nevoa-escuro": {
+        "role": "tertiary",
+        "displayName": "Sol nevoa escuro",
+        "canonical": "#4a3a10",
+        "tonalRamp": [
+          "#110a00",
+          "#2e2408",
+          "#4e4020",
+          "#6f5f39",
+          "#91815a",
+          "#b3a481",
+          "#d5c8a9",
+          "#f9eed3"
+        ]
+      },
+      "certo-escuro": {
+        "role": "status",
+        "displayName": "Certo escuro",
+        "canonical": "#8fd39b",
+        "tonalRamp": [
+          "#001003",
+          "#002e0f",
+          "#194e27",
+          "#337041",
+          "#559361",
+          "#7eb587",
+          "#a8d7af",
+          "#d2fbd8"
+        ]
+      },
+      "certo-nevoa-escuro": {
+        "role": "status",
+        "displayName": "Certo nevoa escuro",
+        "canonical": "#16402a",
+        "tonalRamp": [
+          "#000f06",
+          "#102b1d",
+          "#294a37",
+          "#446b54",
+          "#658d75",
+          "#8baf99",
+          "#b3d2be",
+          "#dbf6e5"
+        ]
+      },
+      "atencao-escuro": {
+        "role": "status",
+        "displayName": "Atencao escuro",
+        "canonical": "#f3c566",
+        "tonalRamp": [
+          "#110a00",
+          "#312201",
+          "#553e03",
+          "#7c5b01",
+          "#a47b18",
+          "#c49f54",
+          "#e5c585",
+          "#ffecc9"
+        ]
+      },
+      "atencao-nevoa-escuro": {
+        "role": "status",
+        "displayName": "Atencao nevoa escuro",
+        "canonical": "#43340f",
+        "tonalRamp": [
+          "#110a00",
+          "#2e240c",
+          "#4d4024",
+          "#6f5f3d",
+          "#90815d",
+          "#b2a484",
+          "#d5c8ac",
+          "#f9eed5"
+        ]
+      },
+      "perigo-escuro": {
+        "role": "status",
+        "displayName": "Perigo escuro",
+        "canonical": "#ff9b7d",
+        "tonalRamp": [
+          "#1c0300",
+          "#461000",
+          "#6f2812",
+          "#99442a",
+          "#be664c",
+          "#de8d75",
+          "#feb59f",
+          "#fee9e3"
+        ]
+      },
+      "perigo-nevoa-escuro": {
+        "role": "status",
+        "displayName": "Perigo nevoa escuro",
+        "canonical": "#4b2116",
+        "tonalRamp": [
+          "#190502",
+          "#391c14",
+          "#5c372d",
+          "#815448",
+          "#a47568",
+          "#c5998d",
+          "#e6bfb4",
+          "#ffe9e3"
+        ]
+      },
+      "receita-escuro": {
+        "role": "tertiary",
+        "displayName": "Receita escuro",
+        "canonical": "#30aebd",
+        "tonalRamp": [
+          "#000e11",
+          "#022b30",
+          "#084b53",
+          "#0a6e79",
+          "#1293a1",
+          "#59b5c1",
+          "#8cd8e2",
+          "#cbf8ff"
+        ]
+      },
+      "despesa-escuro": {
+        "role": "tertiary",
+        "displayName": "Despesa escuro",
+        "canonical": "#df7a60",
+        "tonalRamp": [
+          "#1c0200",
+          "#470e01",
+          "#702613",
+          "#9b422c",
+          "#c1644c",
+          "#e08c75",
+          "#fdb5a2",
+          "#fee9e4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Título da tela",
+        "purpose": "Nome da tela no computador."
+      },
+      "display-celular": {
+        "displayName": "Título no celular",
+        "purpose": "Nome da tela no celular."
+      },
+      "display-dia": {
+        "displayName": "Saudação",
+        "purpose": "Saudação do painel do dia no computador."
+      },
+      "numero": {
+        "displayName": "Número da resposta",
+        "purpose": "O número que responde a tela, como a alíquota em Impostos."
+      },
+      "headline": {
+        "displayName": "Título de painel",
+        "purpose": "Nome de cada painel."
+      },
+      "title": {
+        "displayName": "Item",
+        "purpose": "Nome de tarefa, pessoa, conteúdo ou item de lista."
+      },
+      "body": {
+        "displayName": "Texto",
+        "purpose": "Texto corrido e valores."
+      },
+      "label": {
+        "displayName": "Nota",
+        "purpose": "Nome de campo e nota embaixo de um item."
+      },
+      "hora-do-arco": {
+        "displayName": "Hora do arco",
+        "purpose": "Marcas de hora dentro do desenho do dia."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "toque",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Cor de botões, links e campos."
+      },
+      {
+        "name": "gomo",
+        "value": "240ms ease-out",
+        "purpose": "O gomo da vela que enche."
+      },
+      {
+        "name": "rajada",
+        "value": "760ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "A vela puxa uma vez quando uma prioridade é concluída."
+      },
+      {
+        "name": "troca-de-tela",
+        "value": "180ms",
+        "purpose": "Passagem suave entre telas."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "A ação que conclui um formulário. Um por formulário.",
+      "html": "<button class=\"ds-btn-principal\">Adicionar</button>",
+      "css": ".ds-btn-principal{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border:0;border-radius:10px;background:#00665c;color:#ffffff;font-family:\"Anek Latin\",ui-sans-serif,system-ui,sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:background-color .15s,color .15s}.ds-btn-principal:hover{background:#004f47}.ds-btn-principal:active{background:#004f47}.ds-btn-principal:focus-visible{outline:2px solid #00665c;outline-offset:2px}.ds-btn-principal:disabled{opacity:.55;cursor:not-allowed}"
+    },
+    {
+      "name": "Botão de vela",
+      "kind": "button",
+      "refersTo": "button-kite",
+      "description": "Capturar e gravar, sempre sobre o verde do mar.",
+      "html": "<div class=\"ds-mar\"><button class=\"ds-btn-vela\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M5 12h14M12 5v14\"/></svg> Capturar</button></div>",
+      "css": ".ds-mar{display:inline-block;padding:16px;border-radius:16px;background:#05403e}.ds-btn-vela{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border:0;border-radius:10px;background:#ff6fa1;color:#33061a;font-family:\"Anek Latin\",ui-sans-serif,system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background-color .15s,color .15s}.ds-btn-vela:hover{background:#ff92b8}.ds-btn-vela:active{background:#ff92b8}.ds-btn-vela:focus-visible{outline:2px solid #ffc83d;outline-offset:2px}.ds-btn-vela:disabled{opacity:.55;cursor:not-allowed}"
+    },
+    {
+      "name": "Botão sobre o mar",
+      "kind": "button",
+      "refersTo": "button-sea",
+      "description": "Opção secundária dentro do painel verde do mar.",
+      "html": "<div class=\"ds-mar2\"><button class=\"ds-btn-mar\">Prefiro digitar</button></div>",
+      "css": ".ds-mar2{display:inline-block;padding:16px;border-radius:16px;background:#05403e}.ds-btn-mar{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border:0;border-radius:10px;background:#0b5652;color:#e6f5f1;font-family:\"Anek Latin\",ui-sans-serif,system-ui,sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:background-color .15s,color .15s}.ds-btn-mar:hover{background:#e6f5f1;color:#05403e}.ds-btn-mar:active{background:#e6f5f1}.ds-btn-mar:focus-visible{outline:2px solid #ffc83d;outline-offset:2px}.ds-btn-mar:disabled{opacity:.55;cursor:not-allowed}"
+    },
+    {
+      "name": "Botão leve",
+      "kind": "button",
+      "refersTo": "button-soft",
+      "description": "Quando várias ações aparecem lado a lado.",
+      "html": "<button class=\"ds-btn-leve\">Tarefa</button>",
+      "css": ".ds-btn-leve{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border:0;border-radius:10px;background:#d9e6e3;color:#06302e;font-family:\"Anek Latin\",ui-sans-serif,system-ui,sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:background-color .15s,color .15s}.ds-btn-leve:hover{background:#cfeae4;color:#00665c}.ds-btn-leve:active{background:#cfeae4}.ds-btn-leve:focus-visible{outline:2px solid #00665c;outline-offset:2px}.ds-btn-leve:disabled{opacity:.55;cursor:not-allowed}"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Nome sempre visível acima do campo.",
+      "html": "<label class=\"ds-campo\">Descrição<input placeholder=\"Ex.: mercado\"></label>",
+      "css": ".ds-campo{display:grid;gap:6px;font-family:\"Anek Latin\",ui-sans-serif,system-ui,sans-serif;font-size:13px;font-weight:500;color:#46625f}.ds-campo input{min-height:44px;padding:8px 12px;border:1px solid #6d8b86;border-radius:10px;background:#fff;color:#06302e;font:inherit;font-size:16px;font-weight:400;outline:0;transition:border-color .15s}.ds-campo input::placeholder{color:#46625f}.ds-campo input:hover{border-color:#46625f}.ds-campo input:focus{border-color:#00665c;box-shadow:0 0 0 2px rgb(0 102 92/.25)}"
+    },
+    {
+      "name": "Item de menu",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Menu lateral sobre o mar; o item atual é um bloco de espuma.",
+      "html": "<nav class=\"ds-menu\"><a href=\"#\" aria-current=\"page\">Hoje</a><a href=\"#\">Semana</a></nav>",
+      "css": ".ds-menu{display:grid;gap:2px;width:216px;padding:12px;border-radius:16px;background:#05403e;font-family:\"Anek Latin\",ui-sans-serif,system-ui,sans-serif;font-size:14px}.ds-menu a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;color:#e6f5f1;text-decoration:none;transition:background-color .15s}.ds-menu a:hover{background:#0b5652}.ds-menu a[aria-current]{background:#e6f5f1;color:#05403e;font-weight:600}.ds-menu a:focus-visible{outline:2px solid #ffc83d;outline-offset:-2px}"
+    },
+    {
+      "name": "Etiqueta de hora",
+      "kind": "chip",
+      "refersTo": "badge-hora",
+      "description": "Compromisso com hora que ainda vem. Depois que passa, fica neutra.",
+      "html": "<span class=\"ds-hora\">19:30 às 20:30</span>",
+      "css": ".ds-hora{display:inline-flex;padding:2px 6px;border-radius:6px;background:#ffc83d;color:#3a2600;font-family:\"Anek Latin\",ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:500}"
+    },
+    {
+      "name": "Tarefa",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Linha de tarefa dentro de um painel: concluir, nome e estrela do Top 3.",
+      "html": "<section class=\"ds-painel\"><h2>Para hoje</h2><div class=\"ds-tarefa\"><button aria-label=\"Concluir\"></button><span>Pagar o boleto</span></div><div class=\"ds-tarefa\"><button aria-label=\"Concluir\"></button><span>Responder as mensagens</span></div></section>",
+      "css": ".ds-painel{padding:20px;border-radius:16px;background:#fff;color:#06302e;font-family:\"Anek Latin\",ui-sans-serif,system-ui,sans-serif}.ds-painel h2{margin:0 0 12px;font-size:18px;line-height:1.375;font-weight:700;letter-spacing:-.025em;font-stretch:122%}.ds-tarefa{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:15px;font-weight:500}.ds-tarefa+.ds-tarefa{border-top:1px solid #c9dad6}.ds-tarefa button{width:24px;height:24px;border:2px solid #6d8b86;border-radius:50%;background:transparent;cursor:pointer;transition:border-color .15s}.ds-tarefa button:hover{border-color:#00665c}.ds-tarefa button:focus-visible{outline:2px solid #00665c;outline-offset:2px}"
+    },
+    {
+      "name": "Vela do Top 3",
+      "kind": "custom",
+      "refersTo": "sea-panel",
+      "description": "Três gomos: contorno para vazio, meio cheio para escolhido, cheio para feito.",
+      "html": "<div class=\"ds-vela\"><svg viewBox=\"0 0 64 38\" role=\"img\" aria-label=\"Uma de três prioridades feita\"><g fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linejoin=\"round\"><path d=\"M3.00 35.00L3.07 32.71L3.30 30.43L3.67 28.17L4.18 25.95L4.84 23.77L5.64 21.66L6.57 19.61L7.64 17.64L8.83 15.76L10.14 13.98L11.56 12.30L13.08 10.74L14.71 9.31L16.42 8.01L19.38 16.47L17.87 17.06L16.39 17.73L14.95 18.50L13.54 19.38L12.19 20.36L10.90 21.46L9.66 22.69L8.50 24.04L7.40 25.52L6.39 27.13L5.46 28.88L4.62 30.77L3.84 32.81L3.00 35.00Z\"/><path d=\"M18.61 6.62L20.40 5.67L22.25 4.86L24.15 4.20L26.08 3.67L28.04 3.30L30.01 3.08L32.00 3.00L33.99 3.08L35.96 3.30L37.92 3.67L39.85 4.20L41.75 4.86L43.60 5.67L45.39 6.62L42.74 15.88L41.24 15.50L39.72 15.19L38.19 14.93L36.65 14.74L35.11 14.61L33.55 14.53L32.00 14.50L30.45 14.53L28.89 14.61L27.35 14.74L25.81 14.93L24.28 15.19L22.76 15.50L21.26 15.88Z\" fill-opacity=\".36\"/><path d=\"M47.58 8.01L49.29 9.31L50.92 10.74L52.44 12.30L53.86 13.98L55.17 15.76L56.36 17.64L57.43 19.61L58.36 21.66L59.16 23.77L59.82 25.95L60.33 28.17L60.70 30.43L60.93 32.71L61.00 35.00L61.00 35.00L60.16 32.81L59.38 30.77L58.54 28.88L57.61 27.13L56.60 25.52L55.50 24.04L54.34 22.69L53.10 21.46L51.81 20.36L50.46 19.38L49.05 18.50L47.61 17.73L46.13 17.06L44.62 16.47Z\" fill-opacity=\"0\" stroke-dasharray=\"2.4 2\"/></g></svg></div>",
+      "css": ".ds-vela{display:inline-block;padding:24px;border-radius:16px;background:#05403e;color:#ff6fa1}.ds-vela svg{display:block;width:160px}.ds-vela path{transition:fill-opacity .24s ease-out}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A janela de vento",
+    "overview": "O dia é um céu aberto na orla, das 6h à meia-noite, e o Top 3 é a vela do kite: três gomos, um por prioridade. O gomo é contorno enquanto a prioridade não foi escolhida, meio cheio quando foi e cheio quando está feita. Abrir o app é olhar o céu: que hora é, o que vem depois e quanto da vela já encheu.\n\nO verde do mar fundo é também a cor do pijama cirúrgico, e segura a estrutura inteira: menu, cabeçalho no celular e o painel principal de cada tela. O resto é claro e plano, para o trabalho aparecer. O resultado é feminino pela energia do rosa e pela letra larga, não por enfeite.\n\nO app é uma ferramenta usada em pé, entre um compromisso e outro. Quando o visual e a tarefa disputam espaço, a tarefa ganha.",
+    "keyCharacteristics": [
+      "Uma cor de base com muita presença (verde do mar) e dois avisos raros: rosa para o agora, amarelo para hora marcada.",
+      "Uma família de letra em duas larguras: larga nos títulos, como letra pintada em vela; quase normal no texto.",
+      "Painéis brancos e planos sobre a névoa, sem borda e sem sombra.",
+      "Um desenho próprio, a vela, que é marca, ícone, estado do Top 3 e tela vazia.",
+      "Números com algarismos da mesma largura, alinhados à direita."
+    ],
+    "rules": [
+      {
+        "name": "Regra da Vela",
+        "body": "Rosa é o agora: Top 3, hoje, gravar e capturar. Em qualquer outro lugar ele deixa de avisar.",
+        "section": "colors"
+      },
+      {
+        "name": "Regra do Sol",
+        "body": "Amarelo é hora marcada que ainda vem. Passou ou foi feita, perde a cor.",
+        "section": "colors"
+      },
+      {
+        "name": "Regra do Painel Único",
+        "body": "Uma tela tem no máximo um painel verde do mar, com o assunto principal dela. Se nada é principal, não há painel.",
+        "section": "colors"
+      },
+      {
+        "name": "Regra de uma Voz Só",
+        "body": "Uma família, duas larguras. Destaque é peso ou tamanho, nunca caixa alta nem outra fonte.",
+        "section": "typography"
+      },
+      {
+        "name": "Regra da Letra Grande",
+        "body": "Tamanho de texto é sempre em rem. Linhas quebram com `flex-wrap` quando a letra do aparelho cresce até 200%.",
+        "section": "typography"
+      },
+      {
+        "name": "Regra do Chão Liso",
+        "body": "Painel não tem borda nem sombra. Se um painel não se separa do fundo, a cor está errada.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do começar cada tela pelo que a pessoa veio fazer ou saber, no painel verde do mar quando houver um assunto principal.",
+      "Do usar os componentes de `src/components/ui.tsx`; mudar ali muda todas as telas.",
+      "Do manter contraste de pelo menos 4.5:1 em todo texto, nos dois temas, e conferir a cor nova nos dois.",
+      "Do pôr a data, o total ou a explicação embaixo do título, como nota.",
+      "Do usar `tabular-nums` e alinhamento à direita em dinheiro.",
+      "Do mostrar o atraso com o texto \"atrasada\" e a data, além da cor."
+    ],
+    "donts": [
+      "Don't usar rosa como enfeite, nem em título, gráfico ou botão comum.",
+      "Don't pôr etiqueta pequena acima do título, caixa alta espaçada ou numeração de seção.",
+      "Don't usar sombra, vidro, desfoque, degradê em texto ou barra colorida na lateral de um painel.",
+      "Don't colocar um painel dentro de outro.",
+      "Don't trazer uma segunda fonte, nem tamanho de texto em pixel.",
+      "Don't escolher emoji ou símbolo de texto no lugar de ícone. A exceção é o emoji que a própria pessoa escolher para uma área.",
+      "Don't transformar semana ruim em número vermelho: hábito mostra só o que foi feito e a meta."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "2c221ef7895f19a081cfcf43dd6c558e5e3dc40582f1dce4c4d89f3502fb0c8c"
+  }
+}

@@ -20,7 +20,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
     <div className="min-h-dvh md:grid md:grid-cols-[15.5rem_minmax(0,1fr)]">
       <a
         href="#conteudo"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:bg-sun focus:px-4 focus:py-3 focus:font-semibold focus:text-on-sun"
+        className="fixed top-2 left-2 z-50 -translate-y-24 rounded-xl bg-sun px-4 py-3 font-semibold text-on-sun transition-transform focus:translate-y-0"
       >
         Pular para o conteúdo
       </a>

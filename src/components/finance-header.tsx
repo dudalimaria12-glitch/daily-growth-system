@@ -22,7 +22,7 @@ export function FinanceHeader({
   next,
   showLedgers = true,
   showMonth = true,
-  title,
+  title = "Finanças",
 }: {
   title?: string;
   section: (typeof SECTIONS)[number]["path"];
@@ -40,8 +40,13 @@ export function FinanceHeader({
   return (
     <>
       <PageHeader
-        title={title ?? label.charAt(0).toUpperCase() + label.slice(1)}
-        subtitle="Seu dinheiro, seus impostos e seus negócios, cada um no seu livro."
+        title={title}
+        subtitle={
+          <>
+            {showMonth && <strong className="font-semibold text-fg">{label.charAt(0).toUpperCase() + label.slice(1)}. </strong>}
+            Seu dinheiro, seus impostos e seus negócios, cada um no seu livro.
+          </>
+        }
         action={
           showMonth ? (
             <PeriodNav

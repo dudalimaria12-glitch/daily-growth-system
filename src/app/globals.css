@@ -198,7 +198,7 @@ summary::-webkit-details-marker {
 .tab-strip[data-more-right] {
   --left: 0px;
   --right: 0px;
-  mask-image: linear-gradient(to right, transparent, #000 var(--left), #000 calc(100% - var(--right)), transparent);
+  mask-image: linear-gradient(to right, transparent, black var(--left), black calc(100% - var(--right)), transparent);
 }
 .tab-strip[data-more-left] {
   --left: 2.5rem;
@@ -218,6 +218,21 @@ summary::-webkit-details-marker {
     fill 240ms ease-out,
     fill-opacity 240ms ease-out,
     stroke 240ms ease-out;
+}
+
+/* E puxa uma vez, girando em torno da barra do desenho (220, 236). */
+.kite-gust {
+  transform-box: view-box;
+  transform-origin: 220px 236px;
+  animation: kite-gust 760ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes kite-gust {
+  26% {
+    transform: rotate(-6deg);
+  }
+  60% {
+    transform: rotate(2.4deg);
+  }
 }
 
 /* Transições suaves entre telas (View Transitions nativas do navegador). */

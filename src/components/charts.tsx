@@ -43,14 +43,14 @@ export function MonthlyBars({
   const h = (v: number) => `${Math.max(v > 0 ? 1.5 : 0, (v / max) * 100)}%`;
 
   return (
-    <figure className="grid gap-3">
+    <figure className="grid grid-cols-1 gap-3">
       <Legend
         items={[
           { label: "Receitas", color: "var(--income)" },
           { label: "Despesas", color: "var(--expense)" },
         ]}
       />
-      <div className="grid grid-cols-[auto_1fr] gap-2" aria-hidden>
+      <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-2" aria-hidden>
         <div className="flex h-48 flex-col justify-between text-right text-xs text-muted tabular-nums sm:h-56">
           {ticks.map((t) => (
             <span key={t} className="-translate-y-1/2 first:translate-y-0 last:translate-y-0">
@@ -214,30 +214,5 @@ export function BalanceLine({ points, label }: { points: { day: number; value: n
         <title>{`Dia ${last.day}: ${formatMoney(last.value)}`}</title>
       </circle>
     </svg>
-  );
-}
-
-/** Anel de progresso (ex.: reserva de emergência). */
-export function Ring({ value, size = 96, children }: { value: number; size?: number; children?: React.ReactNode }) {
-  const v = Math.max(0, Math.min(1, value));
-  const r = size / 2 - 7;
-  const c = 2 * Math.PI * r;
-  return (
-    <div className="relative shrink-0" style={{ width: size, height: size }}>
-      <svg viewBox={`0 0 ${size} ${size}`} className="-rotate-90" aria-hidden>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--surface-2)" strokeWidth="8" />
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          fill="none"
-          stroke={v >= 1 ? "var(--ok)" : "var(--brand)"}
-          strokeWidth="8"
-          strokeLinecap="round"
-          strokeDasharray={`${c * v} ${c}`}
-        />
-      </svg>
-      <div className="absolute inset-0 grid place-items-center text-center">{children}</div>
-    </div>
   );
 }

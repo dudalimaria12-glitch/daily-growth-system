@@ -153,7 +153,7 @@ function NoteRow({ item: i, checklist, showKind, today }: { item: Item; checklis
             {heading}
             <ChevronDown size={16} aria-hidden className="shrink-0 text-muted transition-transform group-open/note:rotate-180" />
           </summary>
-          <p className="max-w-[70ch] pb-2 text-sm whitespace-pre-wrap text-muted">{i.body}</p>
+          <p className="max-w-[58ch] pb-2 text-sm whitespace-pre-wrap text-muted">{i.body}</p>
         </details>
       ) : (
         <div className={`${headingCls} min-w-0 flex-1`}>{heading}</div>
