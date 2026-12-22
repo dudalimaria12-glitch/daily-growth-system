@@ -276,9 +276,9 @@
     "semantic_hash": ""
   },
   "src/components/auth/auth-shell.tsx": {
-    "mtime": 1797973036.287667,
-    "seen": 1797977180.013161,
-    "ast_hash": "3f4c9865e1b8aa367cac7aa5820f096c",
+    "mtime": 1797977480.2758327,
+    "seen": 1797979655.9668887,
+    "ast_hash": "74cf617cd468ce333c28727c0b1bb5e6",
     "semantic_hash": ""
   },
   "src/components/empty-state.tsx": {
@@ -480,9 +480,9 @@
     "semantic_hash": ""
   },
   "docs/arquitetura.md": {
-    "mtime": 1797976959.3523464,
-    "seen": 1797977180.0134919,
-    "ast_hash": "5704555e6b4c7889d5e2186eedaebe80",
+    "mtime": 1797977354.33586,
+    "seen": 1797979655.9671633,
+    "ast_hash": "0c6c33922d5519246b5c947e4927701a",
     "semantic_hash": ""
   },
   "docs/configuracao.md": {
@@ -648,9 +648,9 @@
     "semantic_hash": ""
   },
   "src/app/(app)/financas/lancamentos/page.tsx": {
-    "mtime": 1797976353.0160072,
-    "seen": 1797977180.0131145,
-    "ast_hash": "b75dfb943d451466e66c8f557f7137c5",
+    "mtime": 1797977449.4567373,
+    "seen": 1797979655.966841,
+    "ast_hash": "018ef28e7e353fd7d411ef3ce601c99b",
     "semantic_hash": ""
   },
   "src/components/charts.tsx": {
@@ -660,9 +660,9 @@
     "semantic_hash": ""
   },
   "src/components/finance-header.tsx": {
-    "mtime": 1797975066.4295084,
-    "seen": 1797977180.0131683,
-    "ast_hash": "5151e1c82cbe3c13a2650a979b85700d",
+    "mtime": 1797977449.4561858,
+    "seen": 1797979655.9668941,
+    "ast_hash": "a8a3a4e5abf62b4e278bf8e9deaa060d",
     "semantic_hash": ""
   },
   "src/lib/finance/categories.ts": {
@@ -1524,9 +1524,9 @@
     "semantic_hash": ""
   },
   ".impeccable/design.json": {
-    "mtime": 1797976877.1956482,
-    "seen": 1797977180.0130908,
-    "ast_hash": "5eddcb0b53aeec8f646e94a6a66424c9",
+    "mtime": 1797977354.6956766,
+    "seen": 1797979655.9668176,
+    "ast_hash": "786a4770bb004f46df0dfcff74d89126",
     "semantic_hash": ""
   },
   "src/app/(app)/afazeres/gravar/route.ts": {
@@ -1566,9 +1566,9 @@
     "semantic_hash": ""
   },
   "src/components/day-arc.tsx": {
-    "mtime": 1797976695.7762547,
-    "seen": 1797977180.0131645,
-    "ast_hash": "8ac48232136c33ef36e747ec8390abe5",
+    "mtime": 1797977354.336896,
+    "seen": 1797979655.9668913,
+    "ast_hash": "9592c41895ea9a4bdaef501994512ba1",
     "semantic_hash": ""
   },
   "src/components/idea-recorder.tsx": {
@@ -1650,9 +1650,9 @@
     "semantic_hash": ""
   },
   "DESIGN.md": {
-    "mtime": 1797976837.0108094,
-    "seen": 1797977180.013487,
-    "ast_hash": "fd6c08e7f8d650db26d64a49af6d60a2",
+    "mtime": 1797977354.336591,
+    "seen": 1797979655.9671593,
+    "ast_hash": "5499426037bc15a7500e5c24baba4c13",
     "semantic_hash": ""
   },
   "PRODUCT.md": {
