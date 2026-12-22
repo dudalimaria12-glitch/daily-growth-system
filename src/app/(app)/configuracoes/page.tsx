@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { GoogleSettings } from "@/components/google-settings";
 import { PageHeader } from "@/components/page-header";
 import { SubmitButton } from "@/components/submit-button";
-import { btnCls, btnGhostCls, Field, inputCls } from "@/components/ui";
+import { btnCls, btnGhostCls, Card, Field, inputCls } from "@/components/ui";
 import { UserMenu } from "@/components/user-menu";
 import { changePassword } from "@/lib/actions/account";
 import { requireUser } from "@/lib/auth";
@@ -25,7 +25,7 @@ export default async function ConfiguracoesPage({ searchParams }: PageProps<"/co
 
   return (
     <>
-      <PageHeader eyebrow="Conta" title="Configurações" />
+      <PageHeader title="Configurações" />
       <div className="grid gap-4">
         <Section title="Conta">
           <UserMenu user={user} />
@@ -42,7 +42,7 @@ export default async function ConfiguracoesPage({ searchParams }: PageProps<"/co
           {msg && (
             <p role="status" className={`mb-3 rounded-xl px-3 py-2 text-sm ${msg[1] ? "bg-brand-soft text-brand" : "bg-danger-soft text-danger"}`}>
               {msg[0]}
-              {detail && !sp.google && <span className="block text-xs opacity-80">{detail}</span>}
+              {detail && !sp.google && <span className="block text-xs">{detail}</span>}
             </p>
           )}
           <form action={changePassword} className="grid gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
@@ -58,13 +58,15 @@ export default async function ConfiguracoesPage({ searchParams }: PageProps<"/co
         <Section title="Fuso horário">
           <p className="text-sm">{TIMEZONE.replace("_", " ")}</p>
         </Section>
-        <Section title="Google Agenda" id="google">
-          <GoogleSettings
-            status={typeof sp.google === "string" ? sp.google : undefined}
-            detail={typeof sp.google === "string" ? detail : null}
-            sent={typeof sp.n === "string" ? sp.n : undefined}
-          />
-        </Section>
+        <div id="google" className="scroll-mt-20">
+          <Section title="Google Agenda">
+            <GoogleSettings
+              status={typeof sp.google === "string" ? sp.google : undefined}
+              detail={typeof sp.google === "string" ? detail : null}
+              sent={typeof sp.n === "string" ? sp.n : undefined}
+            />
+          </Section>
+        </div>
         <Section title="Exportar e backup">
           <p className="mb-3 text-sm text-muted">Baixe todos os seus dados (tarefas, projetos, metas, finanças, biblioteca…) em um arquivo JSON.</p>
           <a href="/configuracoes/exportar" className={btnGhostCls}>
@@ -76,11 +78,6 @@ export default async function ConfiguracoesPage({ searchParams }: PageProps<"/co
   );
 }
 
-function Section({ title, children, id }: { title: string; children: React.ReactNode; id?: string }) {
-  return (
-    <section id={id} className="scroll-mt-20 rounded-3xl border border-line bg-surface p-5 shadow-card">
-      <h2 className="mb-3 text-[11px] font-semibold tracking-wider text-muted uppercase">{title}</h2>
-      {children}
-    </section>
-  );
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return <Card title={title}>{children}</Card>;
 }

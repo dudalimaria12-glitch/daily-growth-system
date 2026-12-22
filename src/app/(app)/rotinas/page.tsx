@@ -23,21 +23,21 @@ export default async function RotinasPage() {
     listPickers(),
   ]);
   const list = (routines.data ?? []) as Routine[];
+  const active = list.filter((r) => r.is_active).length;
   const areaName = new Map(pickers.areas.map((a) => [a.id, a.title]));
 
   return (
     <>
       <PageHeader
-        eyebrow="Planejar"
         title="Rotinas"
         subtitle={`O que se repete vira tarefa sozinho: as rotinas ativas criam as tarefas dos próximos ${ROUTINE_HORIZON_DAYS} dias em Hoje, Semana e Calendário.`}
       />
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
-        <Card eyebrow="Nova" title="Criar rotina">
+        <Card title="Criar rotina">
           <RoutineForm action={createRoutine} areas={pickers.areas} />
         </Card>
 
-        <Card eyebrow="Suas rotinas" title={`${list.filter((r) => r.is_active).length} ativas`}>
+        <Card title="Suas rotinas" action={<span className="text-sm text-muted">{active} {active === 1 ? "ativa" : "ativas"}</span>}>
           {list.length === 0 ? (
             <Empty>Nenhuma rotina ainda. Comece pelo que você faz toda semana: academia, plantões, aulas, pagar contas, gravar conteúdo.</Empty>
           ) : (
@@ -45,12 +45,12 @@ export default async function RotinasPage() {
               {list.map((r) => (
                 <li key={r.id} className="py-3">
                   <div className="flex items-start gap-2">
-                    <span className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-xl ${r.is_active ? "bg-brand-soft text-brand" : "bg-surface-2 text-muted"}`}>
+                    <span className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg ${r.is_active ? "bg-brand-soft text-brand" : "bg-surface-2 text-muted"}`}>
                       <Repeat size={15} aria-hidden />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className={`text-sm font-medium ${r.is_active ? "" : "text-muted line-through"}`}>{r.title}</p>
-                      <p className="mt-0.5 flex flex-wrap gap-1 text-xs text-muted">
+                      <p className={`text-item font-medium ${r.is_active ? "" : "text-muted"}`}>{r.title}</p>
+                      <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-note text-muted">
                         <span>{describeRoutine(r)}</span>
                         {r.area_id && areaName.get(r.area_id) && <Badge>{areaName.get(r.area_id)}</Badge>}
                         {!r.is_active && <Badge tone="warn">pausada</Badge>}

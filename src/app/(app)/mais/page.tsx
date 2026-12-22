@@ -12,24 +12,22 @@ export default async function MaisPage() {
   const user = await requireUser();
   return (
     <>
-      <PageHeader eyebrow="Menu" title="Todas as telas" />
-      <ul className="grid gap-2 sm:grid-cols-2">
+      <PageHeader title="Todas as telas" />
+      <ul className="grid gap-px overflow-hidden rounded-3xl bg-line lg:grid-cols-2">
         {[...NAV_ITEMS, SETTINGS_ITEM].map(({ href, label, description, icon: Icon }) => (
-          <li key={href}>
-            <Link href={href} className="flex min-h-16 items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-card transition hover:border-brand/40">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand">
-                <Icon aria-hidden size={19} />
-              </span>
+          <li key={href} className="min-w-0 bg-surface lg:last:odd:col-span-2">
+            <Link href={href} className="flex min-h-16 items-center gap-3.5 px-4 py-3 transition-colors -outline-offset-2 hover:bg-brand-soft sm:px-5">
+              <Icon aria-hidden size={21} strokeWidth={1.9} className="shrink-0 text-brand" />
               <div className="min-w-0 flex-1">
                 <p className="font-semibold">{label}</p>
-                <p className="truncate text-xs text-muted">{description}</p>
+                <p className="text-sm text-pretty text-muted">{description}</p>
               </div>
-              <ChevronRight aria-hidden size={16} className="text-muted" />
+              <ChevronRight aria-hidden size={18} className="shrink-0 text-muted" />
             </Link>
           </li>
         ))}
       </ul>
-      <div className="mt-6 rounded-2xl border border-line bg-surface p-4 shadow-card">
+      <div className="mt-4 rounded-3xl bg-surface p-4 sm:px-5">
         <UserMenu user={user} />
       </div>
     </>

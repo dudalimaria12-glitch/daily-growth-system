@@ -51,6 +51,8 @@ export type GoogleEvent = {
   meet: string | null;
   /** Preenchido quando o evento foi criado pelo Duda OS a partir de uma tarefa. */
   taskId: string | null;
+  /** Evento com hora que ainda não terminou (amarelo, pela Regra do Sol). */
+  upcoming: boolean;
 };
 
 export function authUrl(redirectUri: string, state: string) {
@@ -189,6 +191,7 @@ export const listEvents = cache(async (from: string, to: string): Promise<{ even
     const byId = new Map(calendars.map((c) => [c.id, c]));
     const primaryId = calendars.find((c) => c.primary)?.id;
     const ids = conn.calendar_ids.length ? conn.calendar_ids : ["primary"];
+    const nowMs = Date.now();
     const timeMin = new Date(`${from}T00:00:00-03:00`).toISOString();
     const timeMax = new Date(`${to}T23:59:59-03:00`).toISOString();
     const lists = await Promise.all(
@@ -217,6 +220,7 @@ export const listEvents = cache(async (from: string, to: string): Promise<{ even
               link: e.htmlLink ?? null,
               meet: e.hangoutLink ?? null,
               taskId: e.extendedProperties?.private?.dudaTaskId ?? null,
+              upcoming: !allDay && new Date(e.end?.dateTime ?? e.start!.dateTime!).getTime() > nowMs,
             };
           });
       }),

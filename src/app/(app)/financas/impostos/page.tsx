@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { BadgeCheck, CalendarDays, Calculator, Info, Landmark, Scale, Stethoscope } from "lucide-react";
+import { BadgeCheck, CalendarDays, Info } from "lucide-react";
 import { FinanceHeader } from "@/components/finance-header";
 import { SubmitButton } from "@/components/submit-button";
-import { Badge, btnCls, btnGhostCls, Callout, Card, Field, inputCls, Stat } from "@/components/ui";
+import { Badge, btnCls, Callout, Card, Field, inputCls } from "@/components/ui";
 import { saveFinanceProfile } from "@/lib/actions/finance";
 import { getFinanceProfile } from "@/lib/finance/profile";
 import { breakEvenPj, compareRegimes, OBLIGATIONS, PARAMS, pct, REGIMES, TAX_YEAR } from "@/lib/finance/tax";
@@ -45,25 +45,38 @@ export default async function ImpostosPage({ searchParams }: PageProps<"/financa
     <>
       <FinanceHeader section="/financas/impostos" ledger={ledger} ym={ym} label={info.label} prev={info.prev} next={info.next} showLedgers={false} showMonth={false} title="Impostos e assistente" />
 
-      <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Renda de trabalho" value={formatMoney(avgWork)} icon={Stethoscope} hint={withIncome.length ? `média de ${withIncome.length} ${withIncome.length === 1 ? "mês" : "meses"}` : "sem lançamentos ainda"} />
-        <Stat label="Seu regime" value={<span className="text-base sm:text-lg">{REGIMES[profile.regime]}</span>} icon={Landmark} />
-        <Stat label="Separe de cada recebimento" value={pct(mine.aliquotaEfetiva)} tone="brand" icon={Calculator} hint={`para ${formatMoney(bruto)}/mês`} />
-        <Stat
-          label="Ponto de virada PJ"
-          value={breakEven ? formatMoney(breakEven) : "—"}
-          icon={Scale}
-          hint="renda/mês em que a PJ compensa"
-        />
-      </div>
+      {/* A resposta primeiro: quanto guardar de cada plantão. */}
+      <section aria-labelledby="separar" className="on-sea mb-4 grid grid-cols-1 gap-x-12 gap-y-6 rounded-3xl bg-sea p-5 text-on-sea md:p-7 xl:mb-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:items-center">
+        <div className="min-w-0">
+          <h2 id="separar" className="text-lg font-bold tracking-tight">
+            Separe de cada recebimento
+          </h2>
+          <p className="font-display mt-2 text-5xl leading-none font-extrabold tracking-[-0.03em] md:text-6xl">{pct(mine.aliquotaEfetiva)}</p>
+          <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-sea-2" aria-hidden>
+            <div className="h-full rounded-full bg-on-sea" style={{ width: `${Math.min(100, mine.aliquotaEfetiva * 100)}%` }} />
+          </div>
+          <p className="mt-3 text-sm text-pretty text-on-sea-muted md:text-base">
+            De {formatMoney(bruto)} por mês, {formatMoney(mine.total)} vão para impostos e <strong className="font-semibold text-on-sea">{formatMoney(mine.liquido)} ficam com você</strong>.
+          </p>
+        </div>
+        <dl className="divide-y divide-sea-2 text-sm">
+          <Fact label="Seu regime">{REGIMES[profile.regime]}</Fact>
+          <Fact label="Renda de trabalho" hint={withIncome.length ? `média de ${withIncome.length} ${withIncome.length === 1 ? "mês" : "meses"}` : "sem lançamentos ainda"}>
+            {formatMoney(avgWork)}
+          </Fact>
+          <Fact label="A PJ compensa a partir de" hint="ponto de virada, por mês">
+            {breakEven ? formatMoney(breakEven) : "não compensa"}
+          </Fact>
+        </dl>
+      </section>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start">
-        <div className="grid gap-5">
-          <Card eyebrow="Simulador" title="Quanto você pagaria em cada regime">
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:items-start xl:gap-5">
+        <div className="grid min-w-0 gap-4 xl:gap-5">
+          <Card title="Quanto você pagaria em cada regime">
             <form method="get" className="mb-5 flex flex-wrap items-end gap-2">
               <input type="hidden" name="livro" value={ledger} />
               <input type="hidden" name="mes" value={ym} />
-              <Field label="Receita bruta de trabalho por mês (R$)" className="min-w-48 flex-1">
+              <Field label="Receita bruta de trabalho por mês (R$)" className="flex-1 basis-48">
                 <input name="bruto" inputMode="decimal" defaultValue={String(bruto).replace(".", ",")} className={`${inputCls} text-base font-semibold`} />
               </Field>
               <button type="submit" className={btnCls}>
@@ -71,11 +84,11 @@ export default async function ImpostosPage({ searchParams }: PageProps<"/financa
               </button>
             </form>
 
-            <ul className="grid gap-4">
+            <ul className="divide-y divide-line">
               {results.map((r) => {
                 const best = r.id === cheapest.id;
                 return (
-                  <li key={r.id} className={`rounded-2xl border p-4 ${best ? "border-ok/50 bg-ok-soft/40" : "border-line"}`}>
+                  <li key={r.id} className="py-5 first:pt-0 last:pb-1">
                     <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                       <p className="font-semibold">
                         {r.nome} {best && <Badge tone="ok">mais barato</Badge>} {r.id === profile.regime && <Badge tone="brand">seu regime</Badge>}
@@ -88,8 +101,8 @@ export default async function ImpostosPage({ searchParams }: PageProps<"/financa
                     <div className="mb-3 h-2.5 rounded-full bg-surface-2" role="img" aria-label={`${pct(r.aliquotaEfetiva)} de impostos`}>
                       <div className="h-full rounded-full" style={{ width: `${(r.total / maxTotal) * 100}%`, background: best ? "var(--ok)" : "var(--brand)" }} />
                     </div>
-                    <p className="mb-2 text-[13px] text-muted">{r.resumo}</p>
-                    <dl className="grid gap-x-6 gap-y-1 text-[13px] sm:grid-cols-2">
+                    <p className="mb-2 text-sm text-muted">{r.resumo}</p>
+                    <dl className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
                       {r.itens.map((i) => (
                         <div key={i.label} className="flex justify-between gap-2">
                           <dt className="text-muted">{i.label}</dt>
@@ -105,21 +118,21 @@ export default async function ImpostosPage({ searchParams }: PageProps<"/financa
                 );
               })}
             </ul>
-            <p className="mt-4 text-xs leading-relaxed text-muted">
+            <p className="mt-4 max-w-[58ch] text-xs leading-relaxed text-muted">
               Estimativa mensal com as tabelas de {TAX_YEAR}: IR com a isenção até {formatMoney(PARAMS.reducao.isencaoAte)} da Lei 15.270/2025, INSS com teto de{" "}
               {formatMoney(PARAMS.tetoInss)} e Simples pelo faturamento dos últimos 12 meses ({formatMoney(bruto * 12)}). Não inclui a tributação de lucros acima de R$ 50 mil por
               mês nem a transição da reforma tributária (CBS/IBS a partir de 2027). Confirme a decisão com a sua contadora.
             </p>
           </Card>
 
-          <Card eyebrow="Início de carreira" title="Checklist da médica recém-formada">
+          <Card title="Checklist da médica recém-formada">
             <ol className="grid gap-3">
               {CHECKLIST.map((c, i) => (
                 <li key={c.title} className="flex gap-3">
-                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-soft text-xs font-bold text-brand">{i + 1}</span>
+                  <span className="w-5 shrink-0 text-right font-bold text-brand">{i + 1}</span>
                   <div>
                     <p className="text-sm font-semibold">{c.title}</p>
-                    <p className="text-[13px] leading-relaxed text-muted">{c.text}</p>
+                    <p className="text-sm leading-relaxed text-muted">{c.text}</p>
                   </div>
                 </li>
               ))}
@@ -127,25 +140,25 @@ export default async function ImpostosPage({ searchParams }: PageProps<"/financa
           </Card>
         </div>
 
-        <div className="grid gap-5">
-          <Card eyebrow="Agenda" title={`Obrigações · ${REGIMES[profile.regime]}`}>
+        <div className="grid min-w-0 gap-4 xl:gap-5">
+          <Card title="Obrigações" eyebrow={REGIMES[profile.regime]}>
             <ul className="grid gap-3">
               {OBLIGATIONS.filter((o) => o.para.includes(profile.regime)).map((o) => (
                 <li key={o.oque} className="flex gap-3">
                   <CalendarDays size={18} aria-hidden className="mt-0.5 shrink-0 text-brand" />
                   <div>
                     <p className="text-sm font-semibold">{o.quando}</p>
-                    <p className="text-[13px] text-muted">{o.oque}</p>
+                    <p className="text-sm text-muted">{o.oque}</p>
                   </div>
                 </li>
               ))}
             </ul>
           </Card>
 
-          <Card eyebrow="Seu perfil" title="Dados que o assistente usa">
-            <form id="perfil" action={saveFinanceProfile} className="grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          <Card title="Seu perfil" eyebrow="Dados que o assistente usa">
+            <form id="perfil" action={saveFinanceProfile} className="grid items-start gap-3 sm:grid-cols-2">
               <input type="hidden" name="back" value={back} />
-              <Field label="Regime atual" className="sm:col-span-2 lg:col-span-1 xl:col-span-2">
+              <Field label="Regime atual" className="sm:col-span-2">
                 <select name="regime" defaultValue={profile.regime} className={inputCls}>
                   {Object.entries(REGIMES).map(([k, v]) => (
                     <option key={k} value={k}>
@@ -175,11 +188,11 @@ export default async function ImpostosPage({ searchParams }: PageProps<"/financa
               <Field label="Meta da reserva (meses)">
                 <input name="reservaMeses" type="number" min={1} max={24} defaultValue={profile.reservaMeses} className={inputCls} />
               </Field>
-              <Field label="Categorias de receita do trabalho" hint="separadas por vírgula" className="sm:col-span-2 lg:col-span-1 xl:col-span-2">
+              <Field label="Categorias de receita do trabalho" hint="separadas por vírgula" className="sm:col-span-2">
                 <input name="categoriasTrabalho" defaultValue={profile.categoriasTrabalho.join(", ")} className={inputCls} />
               </Field>
-              <div className="sm:col-span-2 lg:col-span-1 xl:col-span-2">
-                <SubmitButton className={`${btnGhostCls} w-full`}>Salvar perfil</SubmitButton>
+              <div className="sm:col-span-2">
+                <SubmitButton className={`${btnCls} w-full`}>Salvar perfil</SubmitButton>
               </div>
             </form>
           </Card>
@@ -193,6 +206,18 @@ export default async function ImpostosPage({ searchParams }: PageProps<"/financa
         </div>
       </div>
     </>
+  );
+}
+
+function Fact({ label, hint, children }: { label: string; hint?: string; children: string }) {
+  return (
+    <div className="flex flex-wrap items-baseline justify-between gap-x-4 py-3 first:pt-0 last:pb-0">
+      <dt className="min-w-0 grow basis-[min-content] text-on-sea-muted">
+        {label}
+        {hint && <span className="block text-xs">{hint}</span>}
+      </dt>
+      <dd className="text-right font-semibold">{children}</dd>
+    </div>
   );
 }
 

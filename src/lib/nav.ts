@@ -3,6 +3,7 @@ import {
   CalendarDays,
   CalendarRange,
   ClipboardCheck,
+  ListChecks,
   Compass,
   FolderKanban,
   Inbox,
@@ -29,6 +30,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/hoje", label: "Hoje", icon: Sun, description: "Compromissos, Top 3 e próximos passos do dia." },
   { href: "/semana", label: "Semana", icon: CalendarRange, description: "Tarefas, projetos ativos e agenda da semana." },
   { href: "/inbox", label: "Inbox", icon: Inbox, description: "Captura rápida de tudo que ainda não foi organizado." },
+  { href: "/afazeres", label: "Afazeres", icon: ListChecks, description: "Sua lista geral de afazeres: fale em áudio e a IA organiza." },
   { href: "/ideias", label: "Ideias", icon: Lightbulb, description: "Fale suas ideias em áudio e a IA organiza por área." },
   { href: "/projetos", label: "Projetos", icon: FolderKanban, description: "Iniciativas com resultado definido, tarefas e prazo." },
   { href: "/metas", label: "Metas", icon: Target, description: "Objetivos anuais, trimestrais e mensais." },
@@ -48,19 +50,20 @@ export const SETTINGS_ITEM: NavItem = {
   description: "Conta, fuso horário, integrações e exportação.",
 };
 
+function byHref(...hrefs: string[]) {
+  return hrefs.map((h) => NAV_ITEMS.find((i) => i.href === h)!);
+}
+
 /** Menu lateral em grupos, do dia a dia ao longo prazo. */
 export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
-  { label: "Dia a dia", items: [NAV_ITEMS[0], NAV_ITEMS[1], NAV_ITEMS[2], NAV_ITEMS[3], NAV_ITEMS[7]] },
-  { label: "Planejar", items: [NAV_ITEMS[4], NAV_ITEMS[5], NAV_ITEMS[11], NAV_ITEMS[10]] },
-  { label: "Vida", items: [NAV_ITEMS[6], NAV_ITEMS[8], NAV_ITEMS[9]] },
+  { label: "Dia a dia", items: byHref("/hoje", "/semana", "/afazeres", "/inbox", "/ideias", "/calendario") },
+  { label: "Planejar", items: byHref("/projetos", "/metas", "/rotinas", "/revisoes") },
+  { label: "Vida", items: byHref("/minha-vida", "/financas", "/biblioteca") },
 ];
 
 /** Barra inferior do celular: as 4 telas mais usadas + "Mais". A Inbox fica no botão de captura. */
 export const MOBILE_TABS: NavItem[] = [
-  NAV_ITEMS[0],
-  NAV_ITEMS[1],
-  NAV_ITEMS[6],
-  NAV_ITEMS[8],
+  ...byHref("/hoje", "/semana", "/minha-vida", "/financas"),
   { href: "/mais", label: "Mais", icon: LayoutGrid, description: "Todas as telas." },
 ];
 

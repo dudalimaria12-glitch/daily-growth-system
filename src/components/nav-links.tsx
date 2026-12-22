@@ -18,23 +18,25 @@ export function SidebarNav({ inboxCount = 0 }: { inboxCount?: number }) {
         href={href}
         aria-current={active ? "page" : undefined}
         className={[
-          "group flex min-h-10 items-center gap-3 rounded-xl px-3 text-sm transition",
-          active ? "bg-fg text-bg font-semibold shadow-card" : "text-muted hover:bg-surface-2 hover:text-fg",
+          "flex min-h-[calc(1.875rem+var(--slack)*0.625)] items-center [@media(max-height:40.4rem)_and_(pointer:fine)]:min-h-7 gap-3 rounded-lg px-3 text-sm transition-colors -outline-offset-2",
+          active ? "bg-on-sea font-semibold text-[#05403e]" : "text-on-sea hover:bg-sea-2",
         ].join(" ")}
       >
         <Icon aria-hidden size={18} strokeWidth={active ? 2.2 : 1.8} />
         <span className="flex-1">{label}</span>
         {href === "/inbox" && inboxCount > 0 && (
-          <span className={`rounded-full px-1.5 text-[11px] font-bold tabular-nums ${active ? "bg-bg/20" : "bg-brand-soft text-brand"}`}>{inboxCount}</span>
+          <span className="rounded-md bg-kite-air px-1.5 text-xs leading-5 font-bold text-on-kite-air">{inboxCount}</span>
         )}
       </Link>
     );
   };
   return (
-    <nav aria-label="Principal" className="flex flex-1 flex-col gap-5 overflow-y-auto">
+    <nav aria-label="Principal" className="-mx-1 flex min-h-0 flex-1 flex-col gap-[calc(0.5rem+var(--slack)*0.5)] overflow-y-auto px-1 [@media(max-height:40.4rem)_and_(pointer:fine)]:gap-1">
       {NAV_GROUPS.map((g) => (
-        <div key={g.label} className="grid gap-0.5">
-          <p className="px-3 pb-1 text-[10px] font-bold tracking-[0.16em] text-muted/80 uppercase">{g.label}</p>
+        <div key={g.label} role="group" aria-label={g.label} className="grid gap-[calc(var(--slack)*0.125)]">
+          <p aria-hidden className="px-3 pb-[calc(var(--slack)*0.25)] text-sm text-on-sea-muted [@media(max-height:40.4rem)_and_(pointer:fine)]:hidden">
+            {g.label}
+          </p>
           {g.items.map(link)}
         </div>
       ))}
@@ -50,10 +52,10 @@ export function BottomTabs() {
   return (
     <nav
       aria-label="Principal"
-      className="fixed inset-x-3 bottom-3 z-20 rounded-3xl border border-line bg-surface/90 shadow-[0_10px_30px_-10px_rgb(0_0_0/0.25)] backdrop-blur-xl md:hidden"
-      style={{ marginBottom: "env(safe-area-inset-bottom)" }}
+      className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface md:hidden"
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
-      <ul className="mx-auto grid max-w-lg grid-cols-5 p-1">
+      <ul className="mx-auto grid max-w-lg grid-cols-5">
         {MOBILE_TABS.map(({ href, label, icon: Icon }) => {
           const active = href === "/mais" ? moreActive : isActive(pathname, href);
           return (
@@ -62,11 +64,13 @@ export function BottomTabs() {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={[
-                  "flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] transition",
-                  active ? "bg-brand-soft font-semibold text-brand" : "text-muted",
+                  "flex min-h-16 flex-col items-center justify-center gap-1 text-[min(0.75rem,3.75vw,17px)] leading-[1.35] whitespace-nowrap transition-colors -outline-offset-4",
+                  active ? "font-bold text-brand" : "text-muted",
                 ].join(" ")}
               >
-                <Icon aria-hidden size={21} strokeWidth={active ? 2.2 : 1.8} />
+                <span className={`grid h-[28px] w-[48px] place-items-center rounded-lg transition-colors ${active ? "bg-brand-soft" : ""}`}>
+                  <Icon aria-hidden size={21} strokeWidth={active ? 2.2 : 1.8} />
+                </span>
                 {label}
               </Link>
             </li>

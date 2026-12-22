@@ -51,7 +51,7 @@ export default async function BuscarPage({ searchParams }: PageProps<"/buscar">)
 
   return (
     <>
-      <PageHeader eyebrow="Encontrar" title="Buscar" subtitle="Procura em tarefas, projetos, metas, Inbox, ideias, biblioteca, contatos, conteúdo e lançamentos." />
+      <PageHeader title="Buscar" subtitle="Procura em tarefas, projetos, metas, Inbox, ideias, biblioteca, contatos, conteúdo e lançamentos." />
       <form className="mb-6 flex gap-2" role="search">
         <input name="q" defaultValue={q} autoFocus placeholder="Digite uma palavra…" className={inputCls} aria-label="O que você procura" />
         <button className={btnCls}>
@@ -67,9 +67,9 @@ export default async function BuscarPage({ searchParams }: PageProps<"/buscar">)
                 .filter((h) => h.group === g)
                 .map((h) => (
                   <li key={h.key}>
-                    <Link href={h.href} className="flex items-center justify-between gap-3 py-2 text-sm hover:text-brand">
-                      <span className="min-w-0 truncate">{h.title}</span>
-                      {h.detail && <span className="shrink-0 text-xs text-muted">{h.detail}</span>}
+                    <Link href={h.href} className="flex min-h-11 items-center justify-between gap-3 py-2 hover:text-brand">
+                      <span className="min-w-0 truncate text-item font-medium">{h.title}</span>
+                      {h.detail && <span className="shrink-0 text-note text-muted">{h.detail}</span>}
                     </Link>
                   </li>
                 ))}

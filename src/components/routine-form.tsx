@@ -37,12 +37,12 @@ export function RoutineForm({
         <input type="number" name="month_day" min={1} max={31} defaultValue={rule?.byMonthDay[0] ?? 5} className={inputCls} />
       </Field>
       <fieldset className="sm:col-span-2">
-        <legend className="mb-1.5 text-xs font-semibold text-muted">Dias da semana (se semanal)</legend>
+        <legend className="mb-1.5 text-note font-medium text-muted">Dias da semana (se semanal)</legend>
         <div className="flex flex-wrap gap-1.5">
           {WEEKDAYS.map(([k, label]) => (
             <label key={k} className="cursor-pointer">
               <input type="checkbox" name="byday" value={k} defaultChecked={days.includes(k)} className="peer sr-only" />
-              <span className="inline-grid min-h-9 min-w-11 place-items-center rounded-xl border border-line px-2 text-sm transition peer-checked:border-brand peer-checked:bg-brand peer-checked:text-on-brand peer-focus-visible:ring-4 peer-focus-visible:ring-brand/20">
+              <span className="inline-grid min-h-11 min-w-12 place-items-center rounded-xl bg-surface-2 px-2 text-sm font-medium transition-colors peer-checked:bg-brand peer-checked:text-on-brand peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand">
                 {label}
               </span>
             </label>
