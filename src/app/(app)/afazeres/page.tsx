@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { AreaIcon } from "@/components/area-icon";
+import { EmptyState } from "@/components/empty-state";
 import { IdeaRecorder, type RecorderCopy } from "@/components/idea-recorder";
 import { PageHeader } from "@/components/page-header";
 import { QuickTaskForm, TaskList } from "@/components/tasks";
-import { Card, Empty, Tabs } from "@/components/ui";
+import { Card, Tabs } from "@/components/ui";
 import { listPickers, TASK_COLS, type Task } from "@/lib/data/common";
 import { addDays, todayISO } from "@/lib/dates";
 import { getDb } from "@/lib/db";
@@ -58,15 +60,15 @@ export default async function AfazeresPage({ searchParams }: PageProps<"/afazere
   const tasks = (list.data ?? []) as Task[];
 
   // Agrupa por área ("Geral" para o que não tem área).
-  const areaName = new Map(pickers.areas.map((a) => [a.id, a.title]));
+  const areaIds = new Set(pickers.areas.map((a) => a.id));
   const groups = new Map<string, Task[]>();
   for (const t of tasks) {
-    const key = t.area_id && areaName.has(t.area_id) ? t.area_id : "";
+    const key = t.area_id && areaIds.has(t.area_id) ? t.area_id : "";
     groups.set(key, [...(groups.get(key) ?? []), t]);
   }
   const ordered = [
-    ...pickers.areas.filter((a) => groups.has(a.id)).map((a) => ({ key: a.id, title: a.title, items: groups.get(a.id)! })),
-    ...(groups.has("") ? [{ key: "", title: "Geral", items: groups.get("")! }] : []),
+    ...pickers.areas.filter((a) => groups.has(a.id)).map((a) => ({ key: a.id, area: a, items: groups.get(a.id)! })),
+    ...(groups.has("") ? [{ key: "", area: null, items: groups.get("")! }] : []),
   ];
 
   const tabs = (Object.keys(VIEWS) as View[]).map((v) => ({
@@ -75,24 +77,19 @@ export default async function AfazeresPage({ searchParams }: PageProps<"/afazere
     href: v === "todos" ? "/afazeres" : `/afazeres?ver=${v}`,
   }));
 
-  const empty =
-    view === "feitos"
-      ? "Nada concluído nos últimos 14 dias."
-      : view === "todos"
-        ? "Nenhum afazer em aberto. Toque no microfone e fale o que precisa fazer. ✨"
-        : "Nada por aqui.";
+  const empty: Record<View, string> = {
+    todos: "Nenhum afazer em aberto",
+    hoje: "Nada para hoje nem atrasado",
+    proximos: "Nada marcado para os próximos dias",
+    sem_data: "Nenhum afazer sem data",
+    feitos: "Nada concluído nos últimos 14 dias",
+  };
 
   return (
     <>
-      <PageHeader
-        eyebrow="Dia a dia"
-        title="Afazeres"
-        subtitle="Sua lista geral de coisas a fazer. Fale em áudio e eu separo cada tarefa, por área, com data quando você disser."
-      />
+      <PageHeader title="Afazeres" subtitle="Sua lista geral de coisas a fazer, separada por área." />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
-        <Card className="mx-auto w-full max-w-xl min-w-0">
-          <IdeaRecorder autoStart={autoStart} copy={COPY} />
-        </Card>
+        <IdeaRecorder autoStart={autoStart} copy={COPY} />
 
         <section>
           <Tabs items={tabs} current={view} />
@@ -102,11 +99,20 @@ export default async function AfazeresPage({ searchParams }: PageProps<"/afazere
             </Card>
           )}
           {ordered.length === 0 ? (
-            <Empty>{empty}</Empty>
+            <EmptyState title={empty[view]}>{view === "todos" && "Toque no microfone e fale o que precisa fazer, ou digite aqui em cima."}</EmptyState>
           ) : (
             <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
               {ordered.map((g) => (
-                <Card key={g.key || "geral"} title={`${g.title} · ${g.items.length}`}>
+                <Card
+                  key={g.key || "geral"}
+                  title={
+                    <span className="flex min-h-8 items-center gap-2.5">
+                      {g.area && <AreaIcon small template={g.area.template} icon={g.area.icon} />}
+                      {g.area?.name ?? "Geral"}
+                    </span>
+                  }
+                  action={<span className="flex min-h-8 items-center text-sm text-muted">{g.items.length}</span>}
+                >
                   <TaskList tasks={g.items} pickers={pickers} />
                 </Card>
               ))}

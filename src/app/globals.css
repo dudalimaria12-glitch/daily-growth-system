@@ -1,54 +1,79 @@
 @import "tailwindcss";
 
 /*
- * Duda OS · identidade visual 2 (dezembro de 2026)
- * Papel quente, tinta escura e um bordô como cor da marca. Azul para receitas
- * e rosa para despesas nos gráficos (par validado para daltonismo).
- * Cores definidas uma vez aqui e reaproveitadas no app.
+ * Duda OS · identidade visual 3 (dezembro de 2026): "a janela de vento"
+ * O dia é um céu aberto na orla e o Top 3 é a vela do kite.
+ * Verde-mar (também a cor do pijama cirúrgico) é a base e as ações; rosa de
+ * vela é só para o agora: Top 3, gravar e capturar. Amarelo-sol é hora marcada.
+ * Regras completas em DESIGN.md. Cores definidas uma vez aqui.
  */
 :root {
-  --bg: #f6f2ec;
-  --surface: #fffdfa;
-  --surface-2: #f0ebe4;
-  --line: #e6ded4;
-  --fg: #1f1a17;
-  --muted: #6b625b;
-  --brand: #8c2f5a;
-  --brand-strong: #6e2346;
-  --brand-soft: #f6e5ec;
+  color-scheme: light dark;
+  --bg: #e6efed;
+  --surface: #ffffff;
+  --surface-2: #d9e6e3;
+  --line: #c9dad6;
+  --field: #6d8b86;
+  --fg: #06302e;
+  --muted: #46625f;
+  --brand: #00665c;
+  --brand-strong: #004f47;
+  --brand-soft: #cfeae4;
   --on-brand: #ffffff;
-  --ok: #24704d;
-  --ok-soft: #e2f0e7;
-  --warn: #9a5a00;
-  --warn-soft: #fbefd9;
-  --danger: #b42318;
-  --danger-soft: #fdecea;
-  --income: #235e96;
-  --expense: #e8829f;
-  --shadow: 0 1px 2px rgb(60 40 30 / 0.04), 0 8px 24px -12px rgb(60 40 30 / 0.12);
+  --sea: #05403e;
+  --sea-2: #0b5652;
+  --on-sea: #e6f5f1;
+  --on-sea-muted: #a5d0c7;
+  --kite: #d81e63;
+  --kite-strong: #b01450;
+  --kite-ink: #b01450;
+  --kite-soft: #fce1eb;
+  --on-kite: #ffffff;
+  /* A vela sobre o verde-mar (igual nos dois temas). */
+  --kite-air: #ff6fa1;
+  --kite-air-strong: #ff92b8;
+  --on-kite-air: #33061a;
+  --sun: #ffc83d;
+  --sun-soft: #ffedbd;
+  --on-sun: #3a2600;
+  --ok: #28713b;
+  --ok-soft: #dff0df;
+  --warn: #7d4b00;
+  --warn-soft: #fdeec5;
+  --danger: #a92c0f;
+  --danger-soft: #fde5dc;
+  /* Gráficos: par azul do mar e coral, conferido para daltonismo nos dois temas. */
+  --income: #006f94;
+  --expense: #df6a4e;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #141113;
-    --surface: #1c181a;
-    --surface-2: #262124;
-    --line: #352e32;
-    --fg: #f2edef;
-    --muted: #ab9fa5;
-    --brand: #eba0c3;
-    --brand-strong: #f5bdd6;
-    --brand-soft: #3a2430;
-    --on-brand: #2a1020;
-    --ok: #7cc29a;
-    --ok-soft: #1d3327;
-    --warn: #f0b660;
-    --warn-soft: #3a2c14;
-    --danger: #ff8a80;
-    --danger-soft: #3b1f1d;
-    --income: #5fa4e0;
-    --expense: #e86f9e;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+    --bg: #041f1f;
+    --surface: #0b302f;
+    --surface-2: #123d3b;
+    --line: #1e4e4b;
+    --field: #5c8a84;
+    --fg: #e4f4f0;
+    --muted: #97bab3;
+    --brand: #5ed6c0;
+    --brand-strong: #8be6d5;
+    --brand-soft: #12463f;
+    --on-brand: #03211f;
+    --kite: #ff7aa8;
+    --kite-strong: #ff9bbe;
+    --kite-ink: #ff9bbe;
+    --kite-soft: #4a1730;
+    --on-kite: #33061a;
+    --sun-soft: #4a3a10;
+    --ok: #8fd39b;
+    --ok-soft: #16402a;
+    --warn: #f3c566;
+    --warn-soft: #43340f;
+    --danger: #ff9b7d;
+    --danger-soft: #4b2116;
+    --income: #30aebd;
+    --expense: #df7a60;
   }
 }
 
@@ -57,12 +82,28 @@
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-line: var(--line);
+  --color-field: var(--field);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-brand: var(--brand);
   --color-brand-strong: var(--brand-strong);
   --color-brand-soft: var(--brand-soft);
   --color-on-brand: var(--on-brand);
+  --color-sea: var(--sea);
+  --color-sea-2: var(--sea-2);
+  --color-on-sea: var(--on-sea);
+  --color-on-sea-muted: var(--on-sea-muted);
+  --color-kite: var(--kite);
+  --color-kite-strong: var(--kite-strong);
+  --color-kite-ink: var(--kite-ink);
+  --color-kite-soft: var(--kite-soft);
+  --color-on-kite: var(--on-kite);
+  --color-kite-air: var(--kite-air);
+  --color-kite-air-strong: var(--kite-air-strong);
+  --color-on-kite-air: var(--on-kite-air);
+  --color-sun: var(--sun);
+  --color-sun-soft: var(--sun-soft);
+  --color-on-sun: var(--on-sun);
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
   --color-warn: var(--warn);
@@ -71,13 +112,26 @@
   --color-danger-soft: var(--danger-soft);
   --color-income: var(--income);
   --color-expense: var(--expense);
-  --shadow-card: var(--shadow);
-  --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-display: var(--font-serif), ui-serif, Georgia, serif;
+  /* Os painéis são chapados: a cor do fundo já separa um do outro. */
+  --shadow-card: 0 0 #0000;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 1rem;
+  --font-sans: var(--font-anek), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font-sans);
+  /* Entre os tamanhos do Tailwind: o nome de um item de lista e a nota embaixo dele. */
+  --text-item: 0.9375rem;
+  --text-note: 0.8125rem;
 }
 
 html {
   -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--field) transparent;
+}
+
+/* Dentro do app a barra de rolagem tem lugar fixo: trocar de tela não desloca nada. */
+html:has(#conteudo) {
   scrollbar-gutter: stable;
 }
 
@@ -85,23 +139,85 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv11";
+  font-stretch: 104%;
+  caret-color: var(--kite);
+  accent-color: var(--brand);
+}
+
+h1,
+h2,
+.font-display {
+  font-stretch: 122%;
+}
+
+/* Última linha sem palavra sozinha (só o estilo: nowrap e truncate continuam valendo). */
+@layer base {
+  p,
+  li,
+  dd {
+    text-wrap-style: pretty;
+  }
 }
 
 ::selection {
-  background: var(--brand-soft);
-  color: var(--brand-strong);
+  background: var(--sun);
+  color: var(--on-sun);
 }
 
 :focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
-  border-radius: 6px;
+}
+
+/* Sobre o verde-mar, o foco precisa ser claro. */
+.on-sea :focus-visible,
+.on-sea:focus-visible {
+  outline-color: var(--sun);
+}
+.on-sea .off-sea :focus-visible {
+  outline-color: var(--brand);
+}
+.on-sea {
+  scrollbar-color: var(--on-sea-muted) transparent;
 }
 
 input[type="date"],
 input[type="time"] {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Abas: no toque rolam de lado e esmaecem onde ainda há mais; com mouse, quebram de linha. */
+.tab-strip {
+  scrollbar-width: none;
+}
+.tab-strip[data-more-left],
+.tab-strip[data-more-right] {
+  --left: 0px;
+  --right: 0px;
+  mask-image: linear-gradient(to right, transparent, #000 var(--left), #000 calc(100% - var(--right)), transparent);
+}
+.tab-strip[data-more-left] {
+  --left: 2.5rem;
+}
+.tab-strip[data-more-right] {
+  --right: 2.5rem;
+}
+@media (pointer: fine) {
+  .tab-strip {
+    flex-wrap: wrap;
+  }
+}
+
+/* A vela enche quando uma tarefa do Top 3 é concluída. */
+.kite-panel {
+  transition:
+    fill 240ms ease-out,
+    fill-opacity 240ms ease-out,
+    stroke 240ms ease-out;
 }
 
 /* Transições suaves entre telas (View Transitions nativas do navegador). */

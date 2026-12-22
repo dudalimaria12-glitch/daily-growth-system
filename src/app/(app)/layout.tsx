@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ListChecks, Mic, Plus } from "lucide-react";
+import { Logo } from "@/components/kite";
 import { BottomTabs, SidebarNav } from "@/components/nav-links";
 import { UserMenu } from "@/components/user-menu";
 import { requireUser } from "@/lib/auth";
@@ -16,54 +17,55 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   const inboxCount = count ?? 0;
 
   return (
-    <div className="min-h-dvh md:grid md:grid-cols-[16.5rem_1fr]">
-      <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:bg-surface focus:px-3 focus:py-2">
+    <div className="min-h-dvh md:grid md:grid-cols-[15.5rem_minmax(0,1fr)]">
+      <a
+        href="#conteudo"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:bg-sun focus:px-4 focus:py-3 focus:font-semibold focus:text-on-sun"
+      >
         Pular para o conteúdo
       </a>
-      <aside className="sticky top-0 hidden h-dvh flex-col gap-5 border-r border-line bg-surface/60 px-3 py-5 md:flex">
-        <Link href="/hoje" className="flex items-center gap-2.5 px-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icons/icon-192.png" alt="" width={32} height={32} className="rounded-xl" />
-          <span className="font-display text-xl font-medium tracking-tight">Duda OS</span>
+      <aside className="on-sea sticky top-0 hidden h-dvh flex-col gap-5 bg-sea px-3 pt-6 pb-4 text-on-sea md:flex">
+        <Link href="/hoje" className="mx-1 w-fit rounded-lg px-2">
+          <Logo />
         </Link>
         <Link
           href="/inbox"
-          className="flex min-h-10 items-center gap-2 rounded-xl border border-dashed border-line px-3 text-sm text-muted transition hover:border-brand hover:text-brand"
+          className="mx-1 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-kite-air px-3 text-sm font-bold text-on-kite-air transition-colors hover:bg-kite-air-strong"
         >
-          <Plus size={16} aria-hidden /> Capturar algo…
+          <Plus size={18} aria-hidden /> Capturar
         </Link>
         <SidebarNav inboxCount={inboxCount} />
-        <div className="rounded-2xl border border-line bg-surface p-3">
-          <UserMenu user={user} />
+        <div className="border-t border-sea-2 px-2 pt-4">
+          <UserMenu user={user} onSea />
         </div>
       </aside>
 
       <div className="min-w-0">
         <header
-          className="sticky top-0 z-10 flex items-center justify-between border-b border-line/70 bg-bg/85 px-4 py-2.5 backdrop-blur-xl md:hidden"
-          style={{ paddingTop: "max(0.625rem, env(safe-area-inset-top))" }}
+          className="on-sea sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-2 bg-sea px-4 pb-2 text-on-sea max-[379px]:px-3 md:hidden"
+          style={{ paddingTop: "max(0.5rem, env(safe-area-inset-top))" }}
         >
-          <Link href="/hoje" className="flex items-center gap-2">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icons/icon-192.png" alt="" width={28} height={28} className="rounded-lg" />
-            <span className="font-display text-lg font-medium">Duda OS</span>
+          <Link href="/hoje" className="rounded-lg py-2" aria-label="Duda OS, ir para Hoje">
+            <Logo className="max-[345px]:[&>span]:hidden" />
           </Link>
-          <div className="flex items-center gap-2">
-          <Link href="/afazeres?gravar=1" className="grid size-10 place-items-center rounded-full border border-line bg-surface text-brand shadow-sm" aria-label="Falar afazeres">
-            <ListChecks size={18} aria-hidden />
-          </Link>
-          <Link href="/ideias?gravar=1" className="grid size-10 place-items-center rounded-full bg-brand text-on-brand shadow-sm" aria-label="Gravar uma ideia">
-            <Mic size={18} aria-hidden />
-          </Link>
-          <Link href="/inbox" className="relative flex min-h-10 items-center gap-1.5 rounded-full bg-fg px-3.5 text-sm font-semibold text-bg" aria-label={`Capturar na Inbox (${inboxCount} itens)`}>
-            <Plus size={16} aria-hidden /> Inbox
-            {inboxCount > 0 && (
-              <span className="absolute -top-1 -right-1 grid min-w-5 place-items-center rounded-full bg-brand px-1 text-[10px] font-bold text-on-brand">{inboxCount}</span>
-            )}
-          </Link>
+          <div className="flex items-center gap-1 max-[379px]:gap-0">
+            <Link href="/afazeres?gravar=1" className="grid size-[44px] place-items-center rounded-xl transition-colors hover:bg-sea-2" aria-label="Falar afazeres" title="Falar afazeres">
+              <ListChecks size={21} aria-hidden />
+            </Link>
+            <Link href="/ideias?gravar=1" className="grid size-[44px] place-items-center rounded-xl transition-colors hover:bg-sea-2" aria-label="Gravar uma ideia" title="Gravar uma ideia">
+              <Mic size={21} aria-hidden />
+            </Link>
+            <Link
+              href="/inbox"
+              className="ml-1 flex min-h-11 items-center gap-1.5 rounded-xl bg-kite-air px-3 text-sm font-bold text-on-kite-air"
+              aria-label={`Capturar na Inbox (${inboxCount} ${inboxCount === 1 ? "item" : "itens"})`}
+            >
+              <Plus size={17} aria-hidden /> Inbox
+              {inboxCount > 0 && <span>{inboxCount}</span>}
+            </Link>
           </div>
         </header>
-        <main id="conteudo" className="mx-auto w-full max-w-6xl px-4 pt-6 pb-32 md:px-10 md:pt-10 md:pb-14">
+        <main id="conteudo" className="mx-auto w-full max-w-6xl px-4 pt-6 pb-28 md:px-8 md:pt-8 md:pb-14 lg:px-10">
           {children}
         </main>
       </div>

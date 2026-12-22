@@ -2,7 +2,7 @@ import { formatMoney } from "@/lib/form";
 
 /*
  * Gráficos leves em SVG/HTML, renderizados no servidor (sem biblioteca).
- * Receitas em azul e despesas em rosa: par validado para daltonismo.
+ * Receitas em azul do mar e despesas em coral: par validado para daltonismo.
  * Cada gráfico tem legenda, dica ao passar o mouse (<title>) e uma tabela
  * escondida para leitores de tela.
  */
@@ -51,7 +51,7 @@ export function MonthlyBars({
         ]}
       />
       <div className="grid grid-cols-[auto_1fr] gap-2" aria-hidden>
-        <div className="flex h-48 flex-col justify-between text-right text-[11px] text-muted tabular-nums sm:h-56">
+        <div className="flex h-48 flex-col justify-between text-right text-xs text-muted tabular-nums sm:h-56">
           {ticks.map((t) => (
             <span key={t} className="-translate-y-1/2 first:translate-y-0 last:translate-y-0">
               {compact(t)}
@@ -60,23 +60,23 @@ export function MonthlyBars({
         </div>
         <div className="relative h-48 sm:h-56">
           <div className="pointer-events-none absolute inset-0 flex flex-col justify-between">
-            <span className="border-t border-dashed border-line" />
-            <span className="border-t border-dashed border-line" />
             <span className="border-t border-line" />
+            <span className="border-t border-line" />
+            <span className="border-t border-field" />
           </div>
           <div className="relative flex h-full items-stretch">
             {data.map((d) => {
               const on = d.key === highlight;
               return (
-                <div key={d.key} className={`flex flex-1 items-end justify-center gap-1 rounded-xl px-1 ${on ? "bg-surface-2/80" : ""}`}>
+                <div key={d.key} className={`flex flex-1 items-end justify-center gap-0.5 px-1 ${on ? "bg-surface-2/70" : ""}`}>
                   <div
                     title={`${d.label}: receitas ${formatMoney(d.income)}`}
-                    className="w-full max-w-5 rounded-t-[4px]"
+                    className="w-full max-w-5 rounded-t"
                     style={{ height: h(d.income), background: "var(--income)" }}
                   />
                   <div
                     title={`${d.label}: despesas ${formatMoney(d.expense)}`}
-                    className="w-full max-w-5 rounded-t-[4px]"
+                    className="w-full max-w-5 rounded-t"
                     style={{ height: h(d.expense), background: "var(--expense)" }}
                   />
                 </div>
@@ -87,31 +87,33 @@ export function MonthlyBars({
         <span />
         <div className="flex">
           {data.map((d) => (
-            <span key={d.key} className={`flex-1 text-center text-[11px] ${d.key === highlight ? "font-bold text-fg" : "text-muted"}`}>
+            <span key={d.key} className={`flex-1 text-center text-xs ${d.key === highlight ? "font-bold text-fg" : "text-muted"}`}>
               {d.label}
             </span>
           ))}
         </div>
       </div>
-      <table className="sr-only">
-        <caption>Receitas e despesas por mês</caption>
-        <thead>
-          <tr>
-            <th>Mês</th>
-            <th>Receitas</th>
-            <th>Despesas</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((d) => (
-            <tr key={d.key}>
-              <td>{d.label}</td>
-              <td>{formatMoney(d.income)}</td>
-              <td>{formatMoney(d.expense)}</td>
+      <div className="sr-only">
+        <table>
+          <caption>Receitas e despesas por mês</caption>
+          <thead>
+            <tr>
+              <th>Mês</th>
+              <th>Receitas</th>
+              <th>Despesas</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {data.map((d) => (
+              <tr key={d.key}>
+                <td>{d.label}</td>
+                <td>{formatMoney(d.income)}</td>
+                <td>{formatMoney(d.expense)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }
@@ -129,27 +131,27 @@ export function RankBars({
   if (items.length === 0) return <p className="py-6 text-center text-sm text-muted">{empty}</p>;
   const max = Math.max(...items.map((i) => Math.max(i.value, i.limit ?? 0)), 1);
   const total = items.reduce((s, i) => s + i.value, 0);
+  const w = (v: number) => `${Math.max(0, (v / max) * 100)}%`;
   return (
-    <ul className="grid gap-3">
+    <ul className="grid grid-cols-1 gap-3.5">
       {items.map((i) => {
-        const over = i.limit !== undefined && i.value > i.limit;
+        // O que passou do limite vira um pedaço separado, depois do traço.
+        const over = i.limit !== undefined ? Math.max(0, i.value - i.limit) : 0;
         return (
           <li key={i.label} title={`${i.label}: ${formatMoney(i.value)}${i.limit ? ` de ${formatMoney(i.limit)}` : ""}`}>
-            <div className="mb-1 flex items-baseline justify-between gap-2 text-sm">
-              <span className="truncate">{i.label}</span>
-              <span className="flex shrink-0 items-center gap-1.5 text-xs text-muted tabular-nums">
-                <span className="font-semibold text-fg">{formatMoney(i.value)}</span>
+            <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-2 text-sm">
+              <span className="min-w-0">{i.label}</span>
+              <span className="ml-auto flex flex-wrap items-center justify-end gap-x-1.5 text-xs text-muted tabular-nums">
+                <span className={`text-sm font-semibold ${over ? "text-danger" : "text-fg"}`}>{formatMoney(i.value)}</span>
                 {i.limit ? `de ${formatMoney(i.limit)}` : total > 0 ? `${Math.round((i.value / total) * 100)}%` : null}
                 {i.extra}
               </span>
             </div>
-            <div className="relative h-2.5 rounded-full bg-surface-2">
-              <div
-                className="h-full rounded-full"
-                style={{ width: `${Math.max(1.5, (i.value / max) * 100)}%`, background: over ? "var(--danger)" : color }}
-              />
-              {i.limit !== undefined && (
-                <span aria-hidden className="absolute -top-1 h-4.5 w-0.5 rounded bg-fg/60" style={{ left: `${(i.limit / max) * 100}%` }} />
+            <div className="relative flex h-2.5 gap-0.5 rounded bg-surface-2">
+              {i.value > 0 && <div className="h-full min-w-1 rounded" style={{ width: w(i.value - over), background: color }} />}
+              {over > 0 && <div className="h-full min-w-1 rounded" style={{ width: w(over), background: "var(--danger)" }} />}
+              {i.limit !== undefined && i.limit < max && (
+                <span aria-hidden className="absolute -top-1 h-4.5 w-0.5 bg-fg" style={{ left: w(i.limit) }} />
               )}
             </div>
           </li>
@@ -165,7 +167,7 @@ export function SplitBar({ parts, total }: { parts: { label: string; value: numb
   if (sum <= 0) return null;
   return (
     <div className="grid gap-3">
-      <div className="flex h-4 gap-0.5 overflow-hidden rounded-full bg-surface-2" role="img" aria-label={parts.map((p) => `${p.label} ${formatMoney(p.value)}`).join(", ")}>
+      <div className="flex h-5 gap-0.5 overflow-hidden rounded-md" role="img" aria-label={parts.map((p) => `${p.label} ${formatMoney(p.value)}`).join(", ")}>
         {parts
           .filter((p) => p.value > 0)
           .map((p) => (
@@ -174,12 +176,12 @@ export function SplitBar({ parts, total }: { parts: { label: string; value: numb
       </div>
       <ul className="grid gap-1.5 text-sm">
         {parts.map((p) => (
-          <li key={p.label} className="flex items-center justify-between gap-2">
+          <li key={p.label} className="flex flex-wrap items-center justify-between gap-x-2">
             <span className="flex items-center gap-2 text-muted">
               <span aria-hidden className="size-2.5 rounded-[3px]" style={{ background: p.color }} />
               {p.label}
             </span>
-            <span className="font-semibold tabular-nums">
+            <span className="ml-auto font-semibold tabular-nums">
               {formatMoney(p.value)} <span className="text-xs font-normal text-muted">{Math.round((p.value / sum) * 100)}%</span>
             </span>
           </li>
@@ -206,7 +208,7 @@ export function BalanceLine({ points, label }: { points: { day: number; value: n
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={label}>
       <line x1={pad} x2={W - pad} y1={y(0)} y2={y(0)} stroke="var(--line)" />
-      <path d={`${line} L${x(last.day)},${y(0)} L${x(points[0].day)},${y(0)} Z`} fill="var(--income)" opacity="0.12" />
+      <path d={`${line} L${x(last.day)},${y(0)} L${x(points[0].day)},${y(0)} Z`} fill="var(--income)" opacity="0.14" />
       <path d={line} fill="none" stroke="var(--income)" strokeWidth="2" strokeLinejoin="round" />
       <circle cx={x(last.day)} cy={y(last.value)} r="4.5" fill="var(--income)" stroke="var(--surface)" strokeWidth="2">
         <title>{`Dia ${last.day}: ${formatMoney(last.value)}`}</title>

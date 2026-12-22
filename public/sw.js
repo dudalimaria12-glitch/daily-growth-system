@@ -5,7 +5,7 @@
  *   ou a página offline.
  * Dados pessoais vindos da API nunca são guardados aqui.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const STATIC_CACHE = `duda-static-${VERSION}`;
 const PAGES_CACHE = `duda-pages-${VERSION}`;
 const OFFLINE_URL = "/offline.html";

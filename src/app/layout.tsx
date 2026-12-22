@@ -1,16 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Anek_Latin } from "next/font/google";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
 import "./globals.css";
 
-const body = Manrope({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const serif = Fraunces({ subsets: ["latin"], variable: "--font-serif", display: "swap", axes: ["SOFT", "opsz"] });
+// Uma família só. A largura variável (wdth) dá aos títulos a cara de letreiro de vela
+// e deixa o texto corrido compacto para caber no celular (larguras em globals.css).
+const sans = Anek_Latin({ subsets: ["latin"], variable: "--font-anek", display: "swap", axes: ["wdth"] });
 
 export const metadata: Metadata = {
   title: { default: "Duda OS", template: "%s · Duda OS" },
   description: "Central pessoal de organização: tarefas, projetos, metas, agenda e finanças.",
   applicationName: "Duda OS",
-  appleWebApp: { capable: true, title: "Duda OS", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Duda OS", statusBarStyle: "black-translucent" },
   icons: {
     icon: "/favicon.ico",
     apple: "/icons/apple-touch-icon.png",
@@ -19,10 +20,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f2ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#141113" },
-  ],
+  themeColor: "#05403e",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -30,7 +28,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`h-full antialiased ${body.variable} ${serif.variable}`}>
+    <html lang="pt-BR" className={`h-full antialiased ${sans.variable}`}>
       <body className="min-h-full">
         {children}
         <ServiceWorkerRegister />

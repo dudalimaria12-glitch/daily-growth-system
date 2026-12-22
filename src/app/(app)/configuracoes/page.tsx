@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
 import { SubmitButton } from "@/components/submit-button";
-import { btnCls, btnGhostCls, Field, inputCls } from "@/components/ui";
+import { btnCls, btnGhostCls, Card, Field, inputCls } from "@/components/ui";
 import { UserMenu } from "@/components/user-menu";
 import { changePassword } from "@/lib/actions/account";
 import { requireUser } from "@/lib/auth";
@@ -24,7 +24,7 @@ export default async function ConfiguracoesPage({ searchParams }: PageProps<"/co
 
   return (
     <>
-      <PageHeader eyebrow="Conta" title="Configurações" />
+      <PageHeader title="Configurações" />
       <div className="grid gap-4">
         <Section title="Conta">
           <UserMenu user={user} />
@@ -75,10 +75,5 @@ export default async function ConfiguracoesPage({ searchParams }: PageProps<"/co
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="rounded-3xl border border-line bg-surface p-5 shadow-card">
-      <h2 className="mb-3 text-[11px] font-semibold tracking-wider text-muted uppercase">{title}</h2>
-      {children}
-    </section>
-  );
+  return <Card title={title}>{children}</Card>;
 }

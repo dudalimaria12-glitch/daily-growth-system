@@ -4,19 +4,18 @@ export function PageHeader({
   title,
   subtitle,
   action,
-  eyebrow,
 }: {
   title: ReactNode;
   subtitle?: ReactNode;
   action?: ReactNode;
+  /** Aceito por compatibilidade: o menu já diz onde a pessoa está. */
   eyebrow?: ReactNode;
 }) {
   return (
-    <header className="mb-6 flex flex-wrap items-end justify-between gap-4 md:mb-8">
+    <header className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 md:mb-7">
       <div className="min-w-0">
-        {eyebrow && <p className="mb-1 text-xs font-semibold tracking-[0.14em] text-brand uppercase">{eyebrow}</p>}
-        <h1 className="font-display text-3xl leading-tight font-medium tracking-tight text-balance md:text-4xl">{title}</h1>
-        {subtitle && <p className="mt-1.5 max-w-2xl text-sm text-muted">{subtitle}</p>}
+        <h1 className="font-display text-[1.75rem] leading-[1.1] font-extrabold tracking-[-0.02em] text-balance break-words md:text-4xl">{title}</h1>
+        {subtitle && <p className="mt-1.5 max-w-[65ch] text-sm text-pretty text-muted md:text-base">{subtitle}</p>}
       </div>
       {action}
     </header>

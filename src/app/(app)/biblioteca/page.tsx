@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { ExternalLink, Trash2 } from "lucide-react";
+import { EmptyState } from "@/components/empty-state";
 import { PageHeader } from "@/components/page-header";
 import { PickerSelect } from "@/components/pickers";
 import { SubmitButton } from "@/components/submit-button";
-import { Badge, btnCls, Card, Disclosure, Empty, Field, iconBtnCls, inputCls, Options, Tabs } from "@/components/ui";
+import { Badge, btnCls, Card, Disclosure, Field, iconBtnCls, inputCls, Options, Tabs, textDangerCls } from "@/components/ui";
 import { createLibraryItem, deleteLibraryItem, updateLibraryItem } from "@/lib/actions/library";
 import { listPickers } from "@/lib/data/common";
-import { shortDate } from "@/lib/dates";
+import { deadline, shortDate, todayISO } from "@/lib/dates";
 import { getDb } from "@/lib/db";
 import { LIBRARY_KIND, LIBRARY_STATUS } from "@/lib/options";
 
@@ -43,11 +44,12 @@ export default async function BibliotecaPage({ searchParams }: PageProps<"/bibli
   const [items, pickers] = await Promise.all([query, listPickers()]);
   const list = (items.data ?? []) as Item[];
   const areaName = new Map(pickers.areas.map((a) => [a.id, a.title]));
+  const today = todayISO();
   const back = `/biblioteca${kind ? `?tipo=${kind}` : ""}`;
 
   return (
     <>
-      <PageHeader eyebrow="Vida" title="Biblioteca" subtitle="Materiais, referências, protocolos, cursos e aprendizados. Sem dados de pacientes." />
+      <PageHeader title="Biblioteca" subtitle="Materiais, referências, protocolos, cursos e aprendizados. Sem dados de pacientes." />
       <div className="grid gap-4">
         <Disclosure summary="Guardar algo" open={list.length === 0 && !search && !kind}>
           <form action={createLibraryItem} className="grid gap-2 sm:grid-cols-2">
@@ -90,6 +92,7 @@ export default async function BibliotecaPage({ searchParams }: PageProps<"/bibli
         </form>
 
         <Tabs
+          className=""
           current={kind ?? "todos"}
           items={[
             { value: "todos", label: "Tudo", href: "/biblioteca" },
@@ -97,24 +100,31 @@ export default async function BibliotecaPage({ searchParams }: PageProps<"/bibli
           ]}
         />
 
-        <Card title={`${list.length} ${list.length === 1 ? "item" : "itens"}`}>
-          {list.length === 0 ? (
-            <Empty>{search ? "Nada encontrado." : "Nada guardado aqui ainda."}</Empty>
-          ) : (
-            <ul className="divide-y divide-line">
+        {list.length === 0 ? (
+          <EmptyState title={search ? "Nada encontrado" : "Nada guardado aqui ainda"}>
+            {search ? "Tente outra palavra ou outro tipo." : "Guarde links, cursos, protocolos e aprendizados em “Guardar algo”."}
+          </EmptyState>
+        ) : (
+          <Card title={`${list.length} ${list.length === 1 ? "item" : "itens"}`}>
+            <ul className="@container -mt-1 -mb-2 divide-y divide-line">
               {list.map((i) => (
-                <li key={i.id} className="flex items-start gap-2 py-2">
+                <li key={i.id} className="group/row flex items-start gap-1 py-0.5">
                   <details className="min-w-0 flex-1">
-                    <summary className="cursor-pointer list-none text-sm">
-                      <span className="font-medium">{i.title}</span>{" "}
-                      <Badge tone="brand">{LIBRARY_KIND[i.kind]}</Badge>{" "}
-                      {i.status && <Badge>{LIBRARY_STATUS[i.status]}</Badge>}{" "}
-                      {i.area_id && <span className="text-xs text-muted">{areaName.get(i.area_id)}</span>}
+                    <summary className="flex min-h-10 cursor-pointer list-none flex-wrap items-center gap-x-2.5 gap-y-0.5 rounded-lg py-1.5 transition-colors hover:text-brand">
+                      <span className="text-item leading-snug font-medium">{i.title}</span>
+                      <span className="text-note text-muted">
+                        {[LIBRARY_KIND[i.kind], i.area_id && areaName.get(i.area_id), i.status && LIBRARY_STATUS[i.status].toLowerCase()].filter(Boolean).join(" · ")}
+                      </span>
+                      {i.due_date && (
+                        <Badge tone={i.status !== "concluido" && i.due_date < today ? "danger" : "muted"}>
+                          {i.status !== "concluido" && i.due_date < today ? "venceu" : "vence"} {deadline(i.due_date)}
+                        </Badge>
+                      )}
                     </summary>
-                    {i.body && <p className="mt-1 whitespace-pre-wrap text-sm text-muted">{i.body}</p>}
-                    <form action={updateLibraryItem} className="mt-2 grid gap-2 rounded-xl bg-surface-2 p-3 sm:grid-cols-2">
+                    {i.body && <p className="max-w-[70ch] pb-2 text-sm whitespace-pre-wrap text-muted">{i.body}</p>}
+                    <form action={updateLibraryItem} className="mb-2 grid gap-3 rounded-xl bg-bg p-3 @lg:grid-cols-2">
                       <input type="hidden" name="id" value={i.id} />
-                      <Field label="Título" className="sm:col-span-2">
+                      <Field label="Título" className="@lg:col-span-2">
                         <input name="title" defaultValue={i.title} required className={inputCls} />
                       </Field>
                       <Field label="Tipo">
@@ -136,31 +146,40 @@ export default async function BibliotecaPage({ searchParams }: PageProps<"/bibli
                       <Field label="Vencimento / prazo">
                         <input type="date" name="due_date" defaultValue={i.due_date ?? ""} className={inputCls} />
                       </Field>
-                      <Field label="Conteúdo" className="sm:col-span-2">
+                      <Field label="Conteúdo" className="@lg:col-span-2">
                         <textarea name="body" rows={5} defaultValue={i.body ?? ""} className={inputCls} />
                       </Field>
-                      <p className="text-xs text-muted sm:col-span-2">Guardado em {shortDate(i.created_at.slice(0, 10))}</p>
-                      <div className="sm:col-span-2">
+                      <p className="text-xs text-muted @lg:col-span-2">Guardado em {shortDate(i.created_at.slice(0, 10))}</p>
+                      <div className="@lg:col-span-2">
                         <SubmitButton className={btnCls}>Salvar</SubmitButton>
                       </div>
                     </form>
+                    {/* No celular a edição usa a linha inteira; o apagar vem para dentro. */}
+                    <form action={deleteLibraryItem} className="mb-1 @md:hidden">
+                      <input type="hidden" name="id" value={i.id} />
+                      <SubmitButton className={textDangerCls} pendingText="Apagando…">
+                        <Trash2 size={15} aria-hidden /> Apagar da biblioteca
+                      </SubmitButton>
+                    </form>
                   </details>
-                  {i.url && (
-                    <a href={i.url} target="_blank" rel="noreferrer" className={iconBtnCls} title="Abrir link">
-                      <ExternalLink size={14} aria-hidden />
-                    </a>
-                  )}
-                  <form action={deleteLibraryItem}>
-                    <input type="hidden" name="id" value={i.id} />
-                    <SubmitButton pendingText="" title="Apagar" className={iconBtnCls}>
-                      <Trash2 size={14} aria-hidden />
-                    </SubmitButton>
-                  </form>
+                  <div className="flex shrink-0 gap-1 @max-md:group-has-[details[open]]/row:hidden">
+                    {i.url && (
+                      <a href={i.url} target="_blank" rel="noreferrer" className={iconBtnCls} aria-label={`Abrir ${i.title}`} title="Abrir link">
+                        <ExternalLink size={16} aria-hidden />
+                      </a>
+                    )}
+                    <form action={deleteLibraryItem}>
+                      <input type="hidden" name="id" value={i.id} />
+                      <SubmitButton pendingText="" title="Apagar" className={iconBtnCls}>
+                        <Trash2 size={15} aria-hidden />
+                      </SubmitButton>
+                    </form>
+                  </div>
                 </li>
               ))}
             </ul>
-          )}
-        </Card>
+          </Card>
+        )}
       </div>
     </>
   );

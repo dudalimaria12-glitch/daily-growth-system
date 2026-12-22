@@ -1,20 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  AlertTriangle,
-  ArrowDownLeft,
-  ArrowUpRight,
-  CalendarClock,
-  Landmark,
-  PiggyBank,
-  Plus,
-  Sparkles,
-  TrendingUp,
-  type LucideIcon,
-} from "lucide-react";
+import { AlertTriangle, CalendarClock, ChevronRight, Landmark, PiggyBank, Plus, Sparkles, TrendingUp, type LucideIcon } from "lucide-react";
 import { MonthlyBars, RankBars, Ring, SplitBar } from "@/components/charts";
 import { FinanceHeader } from "@/components/finance-header";
-import { btnCls, Callout, Card, Empty, Stat, type Tone } from "@/components/ui";
+import { btnCls, Card, Empty, linkCls, Stat, Stats } from "@/components/ui";
 import { shortDate } from "@/lib/dates";
 import { getDb } from "@/lib/db";
 import { getFinanceProfile } from "@/lib/finance/profile";
@@ -25,7 +14,16 @@ import { LEDGERS } from "@/lib/options";
 
 export const metadata: Metadata = { title: "Finanças" };
 
-type Insight = { tone: Tone; icon: LucideIcon; title: string; text: string; href?: string };
+type InsightTone = "brand" | "danger" | "warn" | "ok" | "muted";
+type Insight = { tone: InsightTone; icon: LucideIcon; title: string; text: string; href?: string };
+
+const INK: Record<InsightTone, string> = {
+  brand: "text-brand",
+  danger: "text-danger",
+  warn: "text-warn",
+  ok: "text-ok",
+  muted: "text-muted",
+};
 
 export default async function FinancasPage({ searchParams }: PageProps<"/financas">) {
   const { ledger, ym, info } = financeParams(await searchParams);
@@ -137,14 +135,13 @@ export default async function FinancasPage({ searchParams }: PageProps<"/financa
     <>
       <FinanceHeader section="/financas" ledger={ledger} ym={ym} label={label} prev={prev} next={next} />
 
-      <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Receitas" value={formatMoney(s.income)} icon={ArrowDownLeft} hint={s.pendingIn ? `${formatMoney(s.pendingIn)} a receber` : "no mês"} />
-        <Stat label="Despesas" value={formatMoney(s.expense)} icon={ArrowUpRight} hint={s.pendingOut ? `${formatMoney(s.pendingOut)} a pagar` : "no mês"} />
+      <Stats className="mb-5">
+        <Stat label="Receitas" value={formatMoney(s.income)} hint={s.pendingIn ? `${formatMoney(s.pendingIn)} a receber` : "no mês"} />
+        <Stat label="Despesas" value={formatMoney(s.expense)} hint={s.pendingOut ? `${formatMoney(s.pendingOut)} a pagar` : "no mês"} />
         {isPersonal ? (
           <Stat
             label="Impostos a separar"
             value={formatMoney(taxReserve)}
-            icon={Landmark}
             tone="brand"
             hint={work ? `${pct(tax?.aliquotaEfetiva ?? 0)} do trabalho` : "sem receita de trabalho"}
             href={q("/financas/impostos")}
@@ -159,12 +156,12 @@ export default async function FinancasPage({ searchParams }: PageProps<"/financa
           icon={PiggyBank}
           hint={isPersonal ? "mês todo, após gastos e impostos" : "do faturamento"}
         />
-      </div>
+      </Stats>
 
       {/* No celular as colunas somem (contents) e a ordem prioriza o assistente. */}
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start">
-        <div className="contents lg:grid lg:gap-5">
-          <Card className="order-2 lg:order-none" eyebrow="Últimos 6 meses" title={`Receitas e despesas · ${LEDGERS[ledger]}`}>
+      <div className="grid gap-4 xl:gap-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:items-start">
+        <div className="contents xl:grid xl:gap-5">
+          <Card className="order-2 xl:order-none" eyebrow="Últimos 6 meses" title={`Receitas e despesas · ${LEDGERS[ledger]}`}>
             {series.some((m) => m.income || m.expense) ? (
               <MonthlyBars data={series} highlight={ym} />
             ) : (
@@ -173,55 +170,63 @@ export default async function FinancasPage({ searchParams }: PageProps<"/financa
           </Card>
 
           {income > 0 && (
-            <Card className="order-3 lg:order-none" eyebrow="Para onde foi a receita" title="Cada real que entrou neste mês">
+            <Card className="order-3 xl:order-none" title="Para onde foi a receita" eyebrow="Cada real que entrou neste mês">
               <SplitBar
                 total={Math.max(income, current.expense + taxReserve)}
                 parts={[
                   { label: "Despesas", value: current.expense, color: "var(--expense)" },
-                  ...(isPersonal ? [{ label: "Impostos (estimativa)", value: taxReserve, color: "var(--warn)" }] : []),
+                  ...(isPersonal ? [{ label: "Impostos (estimativa)", value: taxReserve, color: "var(--field)" }] : []),
                   { label: leftover >= 0 ? "Sobra" : "Faltou", value: Math.abs(leftover), color: leftover >= 0 ? "var(--income)" : "var(--danger)" },
                 ]}
               />
             </Card>
           )}
 
-          <Card className="order-5 lg:order-none" eyebrow="Despesas do mês" title="Maiores categorias" action={<Link href={q("/financas/lancamentos")} className="text-xs font-semibold text-brand">Orçamentos →</Link>}>
+          <Card className="order-5 xl:order-none" eyebrow="Despesas do mês" title="Maiores categorias" action={<Link href={q("/financas/lancamentos")} className={`text-sm ${linkCls}`}>Orçamentos</Link>}>
             <RankBars items={catItems} empty="Sem despesas neste mês." />
           </Card>
         </div>
 
-        <div className="contents lg:grid lg:gap-5">
-          <Card className="order-1 lg:order-none" eyebrow="Assistente financeiro" title="O que merece sua atenção">
+        <div className="contents xl:grid xl:gap-5">
+          <Card className="order-1 xl:order-none" title="O que merece sua atenção">
             {insights.length === 0 ? (
               <Empty>Tudo em ordem por aqui. Lance receitas e despesas para eu acompanhar o mês com você.</Empty>
             ) : (
-              <ul className="grid gap-2">
-                {insights.map((i) => (
-                  <li key={i.title}>
-                    {i.href ? (
-                      <Link href={i.href} className="block rounded-2xl transition hover:opacity-85">
-                        <Callout tone={i.tone} icon={i.icon} title={i.title}>
-                          {i.text}
-                        </Callout>
-                      </Link>
-                    ) : (
-                      <Callout tone={i.tone} icon={i.icon} title={i.title}>
-                        {i.text}
-                      </Callout>
-                    )}
-                  </li>
-                ))}
+              <ul className="-my-1 divide-y divide-line">
+                {insights.map((i) => {
+                  const body = (
+                    <>
+                      <i.icon size={20} aria-hidden className={`mt-0.5 shrink-0 ${INK[i.tone]}`} />
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-semibold">{i.title}</span>
+                        <span className="mt-0.5 block text-sm text-pretty text-muted">{i.text}</span>
+                      </span>
+                    </>
+                  );
+                  return (
+                    <li key={i.title} className="py-1">
+                      {i.href ? (
+                        <Link href={i.href} className="group flex gap-3 rounded-lg py-2">
+                          {body}
+                          <ChevronRight size={18} aria-hidden className="mt-0.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />
+                        </Link>
+                      ) : (
+                        <div className="flex gap-3 py-2">{body}</div>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </Card>
 
           {isPersonal && (
-            <Card className="order-4 lg:order-none" eyebrow="Reserva de emergência" title={`Meta: ${profile.reservaMeses} meses de custo de vida`}>
-              <div className="flex items-center gap-4">
+            <Card className="order-4 xl:order-none" title="Reserva de emergência" eyebrow={`Meta: ${profile.reservaMeses} meses de custo de vida`}>
+              <div className="flex flex-wrap items-center gap-4">
                 <Ring value={reserveGoal > 0 ? profile.reservaAtual / reserveGoal : 0}>
-                  <span className="text-lg font-semibold tabular-nums">{reserveGoal > 0 ? pct(Math.min(1, profile.reservaAtual / reserveGoal), 0) : "—"}</span>
+                  <span className="text-lg font-semibold">{reserveGoal > 0 ? pct(Math.min(1, profile.reservaAtual / reserveGoal), 0) : "—"}</span>
                 </Ring>
-                <dl className="grid flex-1 gap-1.5 text-sm">
+                <dl className="grid flex-1 basis-44 gap-1.5 text-sm">
                   <div className="flex justify-between gap-2">
                     <dt className="text-muted">Guardado</dt>
                     <dd className="font-semibold tabular-nums">{formatMoney(profile.reservaAtual)}</dd>
@@ -236,17 +241,17 @@ export default async function FinancasPage({ searchParams }: PageProps<"/financa
                   </div>
                 </dl>
               </div>
-              <Link href={`${q("/financas/impostos")}#perfil`} className="mt-3 inline-block text-xs font-semibold text-brand">
-                Atualizar valor guardado →
+              <Link href={`${q("/financas/impostos")}#perfil`} className={`mt-2 inline-flex min-h-10 items-center text-sm ${linkCls}`}>
+                Atualizar valor guardado
               </Link>
             </Card>
           )}
 
-          <Card className="order-6 lg:order-none" eyebrow="Pendentes" title="A pagar e a receber">
+          <Card className="order-6 xl:order-none" title="A pagar e a receber">
             {pending.length === 0 ? (
               <Empty>Nada pendente neste mês.</Empty>
             ) : (
-              <ul className="divide-y divide-line text-sm">
+              <ul className="-my-1 divide-y divide-line text-sm">
                 {pending.slice(0, 8).map((r) => (
                   <li key={r.id} className="flex items-center justify-between gap-3 py-2">
                     <span className="min-w-0">

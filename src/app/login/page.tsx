@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AuthAlert, AuthShell, authButton, authInput } from "@/components/auth/auth-shell";
 import { SubmitButton } from "@/components/submit-button";
+import { btnGhostCls, labelCls } from "@/components/ui";
 import { signInWithGoogle, signInWithPassword } from "./actions";
 
 export const metadata: Metadata = { title: "Entrar" };
@@ -30,7 +31,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
 
       <form action={signInWithGoogle}>
         <input type="hidden" name="next" value={next} />
-        <SubmitButton className={authButton} pendingText="Abrindo o Google…">
+        <SubmitButton className={`${btnGhostCls} w-full gap-3`} pendingText="Abrindo o Google…">
           <GoogleMark />
           Entrar com Google
         </SubmitButton>
@@ -42,11 +43,11 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
 
       <form action={signInWithPassword} className="grid gap-3">
         <input type="hidden" name="next" value={next} />
-        <label className="grid gap-1 text-xs font-medium text-muted">
+        <label className={labelCls}>
           E-mail
           <input type="email" name="email" required autoComplete="email" defaultValue={email} className={authInput} />
         </label>
-        <label className="grid gap-1 text-xs font-medium text-muted">
+        <label className={labelCls}>
           Senha
           <input type="password" name="password" required autoComplete="current-password" className={authInput} />
         </label>
@@ -56,10 +57,10 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       </form>
 
       <div className="mt-5 flex justify-between text-sm">
-        <Link href="/cadastro" className="font-medium text-brand">
+        <Link href="/cadastro" className="inline-flex min-h-11 items-center font-semibold text-brand underline-offset-4 hover:underline">
           Criar conta
         </Link>
-        <Link href="/recuperar-senha" className="text-muted hover:text-fg">
+        <Link href="/recuperar-senha" className="inline-flex min-h-11 items-center font-semibold text-brand underline-offset-4 hover:underline">
           Esqueci a senha
         </Link>
       </div>
