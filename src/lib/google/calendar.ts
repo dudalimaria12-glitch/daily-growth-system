@@ -187,6 +187,7 @@ export const listEvents = cache(async (from: string, to: string): Promise<{ even
   const conn = await getConnection();
   if (!conn) return { events: [], error: null, connected: false };
   try {
+    await pushPending();
     const calendars = await listCalendars().catch(() => [] as GoogleCalendar[]);
     const byId = new Map(calendars.map((c) => [c.id, c]));
     const primaryId = calendars.find((c) => c.primary)?.id;
@@ -319,9 +320,21 @@ export async function pushTask(id: string) {
     if (eventId !== undefined && eventId !== data.calendar_event_id) {
       await supabase.from("tasks").update({ calendar_event_id: eventId }).eq("id", id);
     }
+    await supabase.from("tasks").update({ google_sync_pending: false }).eq("id", id).eq("google_sync_pending", true);
   } catch (e) {
     console.error("[google] falha ao sincronizar tarefa", id, e instanceof Error ? e.message : e);
   }
+}
+
+/**
+ * Leva ao Google o que o Muse mudou. Ele não tem acesso à conta Google, então o
+ * banco só marca a tarefa e o envio acontece aqui, antes de ler os eventos
+ * (senão o horário antigo do Google desfaria a mudança).
+ */
+async function pushPending() {
+  const supabase = await createClient();
+  const { data } = await supabase.from("tasks").select("id").eq("google_sync_pending", true).limit(20);
+  await Promise.all((data ?? []).map((t) => pushTask(t.id)));
 }
 
 /**
@@ -345,7 +358,7 @@ export async function mergeWithTasks<T extends { id: string; due_date: string | 
   });
   if (changed.length) {
     const supabase = await createClient();
-    await Promise.all(changed.map((c) => supabase.from("tasks").update({ due_date: c.due_date, starts_at: c.starts_at, ends_at: c.ends_at }).eq("id", c.id)));
+    await Promise.all(changed.map((c) => supabase.from("tasks").update({ due_date: c.due_date, starts_at: c.starts_at, ends_at: c.ends_at }).eq("id", c.id).eq("google_sync_pending", false)));
   }
   // Eventos criados pelo Duda OS já aparecem como tarefa.
   const googleOnly = events.filter((e) => !e.taskId);
