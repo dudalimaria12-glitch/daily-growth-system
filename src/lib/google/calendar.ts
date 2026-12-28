@@ -301,6 +301,21 @@ export async function syncTaskToGoogle(t: SyncableTask): Promise<string | null |
       if (!(e instanceof GoogleError && (e.code === "404" || e.code === "410"))) throw e;
     }
   }
+  // Id fixo por tarefa: dois envios ao mesmo tempo caem no mesmo evento, em vez de criar dois.
+  const eventId = t.id.replaceAll("-", "");
+  try {
+    await api(`/calendars/${cal}/events`, { method: "POST", body: JSON.stringify({ ...eventBody(t), id: eventId }) });
+    return eventId;
+  } catch (e) {
+    if (!(e instanceof GoogleError && e.code === "409")) throw e;
+  }
+  try {
+    await api(`/calendars/${cal}/events/${eventId}`, { method: "PATCH", body: JSON.stringify(eventBody(t)) });
+    return eventId;
+  } catch (e) {
+    if (!(e instanceof GoogleError && (e.code === "404" || e.code === "410"))) throw e;
+  }
+  // O id ficou preso a um evento apagado de vez: cria com outro.
   const created = await api<{ id: string }>(`/calendars/${cal}/events`, { method: "POST", body: JSON.stringify(eventBody(t)) });
   return created.id;
 }

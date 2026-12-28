@@ -1,7 +1,7 @@
 # Graph Report - daily-growth-system  (2026-12-28)
 
 ## Corpus Check
-- 294 files · ~275,608 words
+- 294 files · ~275,708 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 45 file(s) not represented in the graph (top: .csv 36, (none) 6, .example 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `fcad746a`
+- Built from commit: `9d286b13`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -606,16 +606,16 @@ Nodes (13): COPY, metadata, View, VIEWS, BuscarPage(), Hit, metadata, pattern() 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `getDb()` connect `getDb` to `ui.tsx`, `calendar.ts`, `next`, `rotinas/page.tsx`, `dates.ts`, `contas/page.tsx`, `minha-vida/page.tsx`, `configuracoes/page.tsx`, `todayISO`, `lib/options.ts`, `wishlist/page.tsx`, `PageHeader`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+- **Why does `next` connect `next` to `getDb`, `ui.tsx`, `calendar.ts`, `package.json`, `dependencies`, `react`, `@opennextjs/cloudflare`, `kite.tsx`, `rotinas/page.tsx`, `mcp.ts`, `inbox/ai.ts`, `google/callback/route.ts`, `nav.ts`, `dates.ts`, `contas/page.tsx`, `minha-vida/page.tsx`, `configuracoes/page.tsx`, `todayISO`, `lib/options.ts`, `wishlist/page.tsx`, `idea-recorder.tsx`, `PageHeader`?**
+  _High betweenness centrality (0.026) - this node is a cross-community bridge._
 - **Should `getDb` be split into smaller, more focused modules?**
   _Cohesion score 0.09876049580167932 - nodes in this community are weakly interconnected._
-- **Why does `next` connect `next` to `getDb`, `ui.tsx`, `calendar.ts`, `package.json`, `dependencies`, `react`, `@opennextjs/cloudflare`, `kite.tsx`, `rotinas/page.tsx`, `mcp.ts`, `inbox/ai.ts`, `google/callback/route.ts`, `nav.ts`, `dates.ts`, `contas/page.tsx`, `minha-vida/page.tsx`, `configuracoes/page.tsx`, `todayISO`, `lib/options.ts`, `wishlist/page.tsx`, `idea-recorder.tsx`, `PageHeader`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+- **Why does `getDb()` connect `getDb` to `ui.tsx`, `calendar.ts`, `next`, `rotinas/page.tsx`, `dates.ts`, `contas/page.tsx`, `minha-vida/page.tsx`, `configuracoes/page.tsx`, `todayISO`, `lib/options.ts`, `wishlist/page.tsx`, `PageHeader`?**
+  _High betweenness centrality (0.017) - this node is a cross-community bridge._
 - **Should `validate_data.py` be split into smaller, more focused modules?**
   _Cohesion score 0.09224489795918367 - nodes in this community are weakly interconnected._
-- **Why does `createClient()` connect `next` to `getDb`, `ui.tsx`, `calendar.ts`, `kite.tsx`, `rotinas/page.tsx`, `mcp.ts`, `inbox/ai.ts`, `google/callback/route.ts`, `dates.ts`, `minha-vida/page.tsx`, `configuracoes/page.tsx`, `lib/options.ts`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+- **Why does `lucide-react` connect `ui.tsx` to `calendar.ts`, `package.json`, `dependencies`, `rotinas/page.tsx`, `nav.ts`, `dates.ts`, `contas/page.tsx`, `minha-vida/page.tsx`, `configuracoes/page.tsx`, `todayISO`, `lib/options.ts`, `wishlist/page.tsx`, `muse-key-form.tsx`, `idea-recorder.tsx`, `PageHeader`?**
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
 - **Should `ui.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.08780841799709724 - nodes in this community are weakly interconnected._
 - **Should `calendar.ts` be split into smaller, more focused modules?**
