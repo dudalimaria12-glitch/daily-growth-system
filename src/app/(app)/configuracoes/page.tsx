@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GoogleSettings } from "@/components/google-settings";
+import { MuseSettings } from "@/components/muse-settings";
 import { PageHeader } from "@/components/page-header";
 import { SubmitButton } from "@/components/submit-button";
 import { btnCls, btnGhostCls, Card, Field, inputCls } from "@/components/ui";
@@ -26,7 +27,7 @@ export default async function ConfiguracoesPage({ searchParams }: PageProps<"/co
   return (
     <>
       <PageHeader title="Configurações" />
-      <div className="grid gap-4">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
         <Section title="Conta">
           <UserMenu user={user} />
         </Section>
@@ -65,6 +66,11 @@ export default async function ConfiguracoesPage({ searchParams }: PageProps<"/co
               detail={typeof sp.google === "string" ? detail : null}
               sent={typeof sp.n === "string" ? sp.n : undefined}
             />
+          </Section>
+        </div>
+        <div id="muse" className="scroll-mt-20">
+          <Section title="Muse">
+            <MuseSettings />
           </Section>
         </div>
         <Section title="Exportar e backup">

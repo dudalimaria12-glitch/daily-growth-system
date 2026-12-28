@@ -187,6 +187,7 @@ export const listEvents = cache(async (from: string, to: string): Promise<{ even
   const conn = await getConnection();
   if (!conn) return { events: [], error: null, connected: false };
   try {
+    await pushPending();
     const calendars = await listCalendars().catch(() => [] as GoogleCalendar[]);
     const byId = new Map(calendars.map((c) => [c.id, c]));
     const primaryId = calendars.find((c) => c.primary)?.id;
@@ -300,6 +301,21 @@ export async function syncTaskToGoogle(t: SyncableTask): Promise<string | null |
       if (!(e instanceof GoogleError && (e.code === "404" || e.code === "410"))) throw e;
     }
   }
+  // Id fixo por tarefa: dois envios ao mesmo tempo caem no mesmo evento, em vez de criar dois.
+  const eventId = t.id.replaceAll("-", "");
+  try {
+    await api(`/calendars/${cal}/events`, { method: "POST", body: JSON.stringify({ ...eventBody(t), id: eventId }) });
+    return eventId;
+  } catch (e) {
+    if (!(e instanceof GoogleError && e.code === "409")) throw e;
+  }
+  try {
+    await api(`/calendars/${cal}/events/${eventId}`, { method: "PATCH", body: JSON.stringify(eventBody(t)) });
+    return eventId;
+  } catch (e) {
+    if (!(e instanceof GoogleError && (e.code === "404" || e.code === "410"))) throw e;
+  }
+  // O id ficou preso a um evento apagado de vez: cria com outro.
   const created = await api<{ id: string }>(`/calendars/${cal}/events`, { method: "POST", body: JSON.stringify(eventBody(t)) });
   return created.id;
 }
@@ -311,17 +327,39 @@ export async function pushTask(id: string) {
     const supabase = await createClient();
     const { data } = await supabase
       .from("tasks")
-      .select("id, title, description, status, due_date, starts_at, ends_at, calendar_event_id, routine_id, deleted_at")
+      .select("id, title, description, status, due_date, starts_at, ends_at, calendar_event_id, routine_id, deleted_at, updated_at, google_sync_pending")
       .eq("id", id)
       .maybeSingle();
     if (!data) return;
     const eventId = await syncTaskToGoogle(data as SyncableTask);
-    if (eventId !== undefined && eventId !== data.calendar_event_id) {
-      await supabase.from("tasks").update({ calendar_event_id: eventId }).eq("id", id);
-    }
+    const link = eventId !== undefined && eventId !== data.calendar_event_id ? { calendar_event_id: eventId } : null;
+    if (!link && !data.google_sync_pending) return;
+    // Só dá a tarefa por enviada se ela não mudou durante o envio.
+    const { data: saved } = await supabase
+      .from("tasks")
+      .update({ ...link, google_sync_pending: false })
+      .eq("id", id)
+      .eq("updated_at", data.updated_at)
+      .select("id");
+    if (!saved?.length && link) await supabase.from("tasks").update(link).eq("id", id);
   } catch (e) {
     console.error("[google] falha ao sincronizar tarefa", id, e instanceof Error ? e.message : e);
   }
+}
+
+/**
+ * Leva ao Google o que o Muse mudou. Ele não tem acesso à conta Google, então o
+ * banco só marca a tarefa e o envio acontece aqui, antes de ler os eventos
+ * (senão o horário antigo do Google desfaria a mudança).
+ */
+async function pushPending() {
+  const supabase = await createClient();
+  const { data } = await supabase.from("tasks").select("id").eq("google_sync_pending", true).order("updated_at").limit(20);
+  if (!data?.length) return;
+  const ids = data.map((t) => t.id as string);
+  await Promise.all(ids.map((id) => pushTask(id)));
+  // As que falharam vão para o fim da fila (o gatilho renova updated_at), sem travar as outras.
+  await supabase.from("tasks").update({ google_sync_pending: true }).in("id", ids).eq("google_sync_pending", true);
 }
 
 /**
@@ -334,9 +372,17 @@ export async function mergeWithTasks<T extends { id: string; due_date: string | 
 ): Promise<{ tasks: T[]; googleOnly: GoogleEvent[] }> {
   const byTask = new Map(events.filter((e) => e.taskId).map((e) => [e.taskId!, e]));
   const changed: { id: string; due_date: string; starts_at: string; ends_at: string | null }[] = [];
+  // O que ainda não chegou ao Google vale mais do que o horário antigo de lá.
+  const linked = tasks.filter((t) => byTask.has(t.id)).map((t) => t.id);
+  const pending = new Set<string>();
+  if (linked.length) {
+    const supabase = await createClient();
+    const { data } = await supabase.from("tasks").select("id").in("id", linked).eq("google_sync_pending", true);
+    for (const t of data ?? []) pending.add(t.id);
+  }
   const merged = tasks.map((t) => {
     const ev = byTask.get(t.id);
-    if (!ev || !ev.start || !t.starts_at) return t;
+    if (pending.has(t.id) || !ev || !ev.start || !t.starts_at) return t;
     const same = new Date(ev.start).getTime() === new Date(t.starts_at).getTime() && (!ev.end || !t.ends_at || new Date(ev.end).getTime() === new Date(t.ends_at).getTime());
     if (same) return t;
     const next = { id: t.id, due_date: ev.date, starts_at: ev.start, ends_at: ev.end };
@@ -345,7 +391,7 @@ export async function mergeWithTasks<T extends { id: string; due_date: string | 
   });
   if (changed.length) {
     const supabase = await createClient();
-    await Promise.all(changed.map((c) => supabase.from("tasks").update({ due_date: c.due_date, starts_at: c.starts_at, ends_at: c.ends_at }).eq("id", c.id)));
+    await Promise.all(changed.map((c) => supabase.from("tasks").update({ due_date: c.due_date, starts_at: c.starts_at, ends_at: c.ends_at }).eq("id", c.id).eq("google_sync_pending", false)));
   }
   // Eventos criados pelo Duda OS já aparecem como tarefa.
   const googleOnly = events.filter((e) => !e.taskId);
