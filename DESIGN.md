@@ -305,7 +305,7 @@ Etiquetas de 12px com canto de 6px e fundo no tom claro do estado (`Badge`): neu
 Fundo de painel, borda de 1px no contorno, cantos de 10px, 44px de altura e nome sempre visível acima. No foco, borda verde e um anel de 2px a 25%.
 
 ### Navigation
-Menu sobre o mar em três grupos (Dia a dia, Planejar, Vida). O item atual é um bloco claro de espuma com texto do mar. As linhas apertam junto com a altura da janela (`--slack`, em `.side-menu`), para o menu caber inteiro a partir de 585px de altura; ao pôr um item novo, confira de novo. No celular, a aba atual tem o ícone sobre verde-água. As abas dentro de uma tela (`TabStrip`) rolam de lado no toque, mostram que há mais com um esmaecido e trazem a aba atual para o centro.
+Menu sobre o mar em três grupos (Dia a dia, Planejar, Vida). O item atual é um bloco claro de espuma com texto do mar. As linhas apertam junto com a altura da janela (`--slack` e `--row`, em `.side-menu`), para o menu caber inteiro a partir de 535px de altura; ao pôr um item novo, confira de novo em 535, 551, 690, 768 e 904px. Configurações fica fora da parte que rola, sempre à vista acima do nome; se a janela for ainda mais baixa, só os grupos rolam e a borda esmaece (sem esse efeito, por movimento reduzido ou navegador sem suporte, aparece uma barra fina). No celular, a aba atual tem o ícone sobre verde-água. As abas dentro de uma tela (`TabStrip`) rolam de lado no toque, mostram que há mais com um esmaecido e trazem a aba atual para o centro.
 
 ### Tarefa
 Uma linha: círculo para concluir, nome, etiquetas, estrela do Top 3, seta para amanhã e lixeira. Tocar no nome abre a edição no mesmo lugar. No celular, ao abrir, as ações viram texto dentro do formulário e ele ocupa a linha inteira.
