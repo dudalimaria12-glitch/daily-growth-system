@@ -26,6 +26,8 @@ alter table public.tasks add column if not exists google_sync_pending boolean no
 create index if not exists tasks_google_pending_idx on public.tasks (user_id) where google_sync_pending;
 
 -- Confere a chave e devolve a linha dela. Uso interno das funções abaixo.
+-- O update também trava a linha até o fim do pedido: dois pedidos da mesma chave
+-- rodam um de cada vez, e a checagem de repetidos em assistant_add_tasks vale.
 create or replace function public.assistant_auth(p_key text)
 returns public.assistant_keys
 language plpgsql
@@ -139,7 +141,10 @@ begin
     v_due := (r ->> 'data')::date;
     v_start := (v_due + (r ->> 'hora')::time) at time zone 'America/Fortaleza';
     v_end := (v_due + (r ->> 'hora_fim')::time) at time zone 'America/Fortaleza';
-    if v_start is null or v_end <= v_start then v_end := null; end if;
+    if v_end <= v_start then
+      raise exception 'assistant_end_before_start';
+    end if;
+    if v_start is null then v_end := null; end if;
     v_area := null;
     if r ->> 'area' is not null then
       select a.id into v_area from public.areas a
@@ -205,6 +210,9 @@ begin
   end if;
   v_start := (v_due + v_from) at time zone 'America/Fortaleza';
   v_end := (v_due + v_to) at time zone 'America/Fortaleza';
+  if v_end <= v_start and p_patch ->> 'hora_fim' is not null then
+    raise exception 'assistant_end_before_start';
+  end if;
   if v_start is null or v_end <= v_start then v_end := null; end if;
 
   v_area := t.area_id;
@@ -213,7 +221,9 @@ begin
      where a.user_id = k.user_id and a.template = p_patch ->> 'area'
        and a.deleted_at is null and a.archived_at is null
      order by a.position limit 1;
-    v_area := coalesce(v_area, t.area_id);
+    if v_area is null then
+      raise exception 'assistant_area_not_found';
+    end if;
   end if;
   v_status := coalesce(p_patch ->> 'status', t.status);
 

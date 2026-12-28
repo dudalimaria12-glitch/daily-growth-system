@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState } from "react";
 import { Check, Copy, KeyRound, Link2Off } from "lucide-react";
 import { createAssistantKey, removeAssistantKey, type AssistantKeyState } from "@/lib/actions/assistant";
 import { SubmitButton } from "./submit-button";
@@ -66,11 +66,13 @@ export function MuseKeyForm({ url, active, includePrivate }: { url: string; acti
 
 function CopyBox({ value, label }: { value: string; label: string }) {
   const [copied, setCopied] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   async function copy() {
     try {
       await navigator.clipboard.writeText(value);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopied(false), 2000);
     } catch {
       // Sem permissão para copiar: o texto continua selecionável.
     }

@@ -8,7 +8,11 @@ type Row = { include_private: boolean; last_used_at: string | null };
 /** Cartão "Muse" das Configurações: chave de acesso e passo a passo. */
 export async function MuseSettings() {
   const supabase = await createClient();
-  const { data } = await supabase.from("assistant_keys").select("include_private, last_used_at").is("deleted_at", null).maybeSingle();
+  const { data, error } = await supabase.from("assistant_keys").select("include_private, last_used_at").is("deleted_at", null).maybeSingle();
+  if (error) {
+    console.error("[muse] ler chave", error.message);
+    return <p className="text-sm text-muted">Não consegui ver a conexão com o Muse agora. Recarregue a página em instantes.</p>;
+  }
   const row = data as Row | null;
   const host = (await headers()).get("host") ?? "";
   const url = `${host.startsWith("localhost") ? "http" : "https"}://${host}/api/muse`;

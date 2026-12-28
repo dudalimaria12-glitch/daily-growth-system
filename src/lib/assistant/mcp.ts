@@ -148,6 +148,8 @@ function taskId(v: unknown) {
 const DB_ERRORS: Record<string, string> = {
   assistant_task_not_found: "Não achei esse afazer. Ele pode ter sido apagado ou estar em uma área privada, que só a Maria vê no app.",
   assistant_time_without_date: "Para marcar horário, envie também a data.",
+  assistant_end_before_start: "hora_fim precisa ser depois de hora, no mesmo dia.",
+  assistant_area_not_found: "Essa área não existe mais no Duda OS. O afazer não foi mudado.",
   assistant_invalid_input: "Envie de 1 a 20 afazeres.",
 };
 

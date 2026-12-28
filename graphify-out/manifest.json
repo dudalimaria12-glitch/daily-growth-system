@@ -1710,15 +1710,15 @@
     "semantic_hash": ""
   },
   "src/components/muse-key-form.tsx": {
-    "mtime": 1798457016.6210577,
-    "seen": 1798457104.80352,
-    "ast_hash": "0946e58d9d26f3ca46e27c5b7eec5c03",
+    "mtime": 1798457422.1869147,
+    "seen": 1798457463.0862033,
+    "ast_hash": "cd8b3ccadc8cb55cb875c58017689f9e",
     "semantic_hash": ""
   },
   "src/components/muse-settings.tsx": {
-    "mtime": 1798457016.6234424,
-    "seen": 1798457104.8035207,
-    "ast_hash": "5b49fd512c59f4bd8a7ac85508894226",
+    "mtime": 1798457422.18541,
+    "seen": 1798457463.0862055,
+    "ast_hash": "17479bbd9434b5312722dbd295f0d34d",
     "semantic_hash": ""
   },
   "src/components/routine-form.tsx": {
@@ -1752,15 +1752,15 @@
     "semantic_hash": ""
   },
   "src/lib/assistant/mcp.ts": {
-    "mtime": 1798456915.1560485,
-    "seen": 1798457104.8035495,
-    "ast_hash": "b4b31d3b3a3b5c6a1f7b0be401470e4d",
+    "mtime": 1798457422.1829402,
+    "seen": 1798457463.086249,
+    "ast_hash": "d77ea5eb722660be8c491f1b6949aac9",
     "semantic_hash": ""
   },
   "src/lib/google/calendar.ts": {
-    "mtime": 1798456915.21146,
-    "seen": 1798457104.8035638,
-    "ast_hash": "a4625a36e5387b911fc9c4c03a7cdfb0",
+    "mtime": 1798457422.1842542,
+    "seen": 1798457463.08627,
+    "ast_hash": "ba3101f00f65c1d21e5ea786a0eccb02",
     "semantic_hash": ""
   },
   "src/lib/google/origin.ts": {
@@ -1800,9 +1800,9 @@
     "semantic_hash": ""
   },
   "supabase/migrations/20261228000000_assistente_muse.sql": {
-    "mtime": 1798456915.15464,
-    "seen": 1798457104.8035834,
-    "ast_hash": "ef1cd01eb9b3181ca5af0506a53a7110",
+    "mtime": 1798457422.182356,
+    "seen": 1798457463.0862982,
+    "ast_hash": "f306e8385601514bf496656139aa985a",
     "semantic_hash": ""
   },
   "package-lock.json": {
