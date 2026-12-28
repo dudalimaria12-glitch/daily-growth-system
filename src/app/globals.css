@@ -191,12 +191,10 @@ summary::-webkit-details-marker {
 }
 
 /* Abas: no toque rolam de lado e esmaecem onde ainda há mais; com mouse, quebram de linha. */
-.tab-strip,
-.side-menu-scroll {
+.tab-strip {
   scrollbar-width: none;
 }
-.tab-strip::-webkit-scrollbar,
-.side-menu-scroll::-webkit-scrollbar {
+.tab-strip::-webkit-scrollbar {
   display: none;
 }
 .tab-strip[data-more-left],
@@ -237,7 +235,13 @@ summary::-webkit-details-marker {
   }
 }
 
-/* Se ainda assim não couber, a borda esmaece para mostrar que o menu rola. */
+/*
+ * Se ainda assim não couber, a borda esmaece para mostrar que o menu rola.
+ * Sem esse efeito (movimento reduzido ou navegador sem suporte), fica uma barra fina.
+ */
+.side-menu-scroll {
+  scrollbar-width: thin;
+}
 @property --menu-top {
   syntax: "<length>";
   inherits: false;
@@ -249,10 +253,13 @@ summary::-webkit-details-marker {
   initial-value: 0px;
 }
 @supports (animation-timeline: scroll()) {
-  .side-menu-scroll {
-    mask-image: linear-gradient(to bottom, transparent, black var(--menu-top), black calc(100% - var(--menu-bottom)), transparent);
-    animation: side-menu-fade linear;
-    animation-timeline: scroll(self);
+  @media not (prefers-reduced-motion: reduce) {
+    .side-menu-scroll {
+      scrollbar-width: none;
+      mask-image: linear-gradient(to bottom, transparent, black var(--menu-top), black calc(100% - var(--menu-bottom)), transparent);
+      animation: side-menu-fade linear;
+      animation-timeline: scroll(self);
+    }
   }
 }
 @keyframes side-menu-fade {
