@@ -192,11 +192,11 @@ summary::-webkit-details-marker {
 
 /* Abas: no toque rolam de lado e esmaecem onde ainda há mais; com mouse, quebram de linha. */
 .tab-strip,
-.side-menu nav {
+.side-menu-scroll {
   scrollbar-width: none;
 }
 .tab-strip::-webkit-scrollbar,
-.side-menu nav::-webkit-scrollbar {
+.side-menu-scroll::-webkit-scrollbar {
   display: none;
 }
 .tab-strip[data-more-left],
@@ -219,14 +219,50 @@ summary::-webkit-details-marker {
 
 /*
  * Menu lateral: aperta com a altura da janela para caber inteiro, sem barra de rolagem.
- * --slack vai de 0 (janela de 648px) a 1rem (904px). No toque fica sempre no máximo.
+ * --slack vai de 0 (janela de 688px) a 1rem (960px). No toque fica sempre no máximo.
+ * Abaixo de 688px somem os títulos dos grupos e a linha (--row) encolhe até 24px.
  */
 .side-menu {
-  --slack: clamp(0rem, calc((100dvh - 40.5rem) / 16), 1rem);
+  --slack: clamp(0rem, calc((100dvh - 43rem) / 17), 1rem);
+  --row: calc(1.875rem + var(--slack) * 0.625);
+}
+@media (max-height: 42.9rem) and (pointer: fine) {
+  .side-menu {
+    --row: clamp(1.5rem, calc((100dvh - 12.25rem) / 14), 1.875rem);
+  }
 }
 @media (pointer: coarse) {
   .side-menu {
     --slack: 1rem;
+  }
+}
+
+/* Se ainda assim não couber, a borda esmaece para mostrar que o menu rola. */
+@property --menu-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --menu-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@supports (animation-timeline: scroll()) {
+  .side-menu-scroll {
+    mask-image: linear-gradient(to bottom, transparent, black var(--menu-top), black calc(100% - var(--menu-bottom)), transparent);
+    animation: side-menu-fade linear;
+    animation-timeline: scroll(self);
+  }
+}
+@keyframes side-menu-fade {
+  from {
+    --menu-top: 0px;
+    --menu-bottom: 2rem;
+  }
+  to {
+    --menu-top: 2rem;
+    --menu-bottom: 0px;
   }
 }
 
