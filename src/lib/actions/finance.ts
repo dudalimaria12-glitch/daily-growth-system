@@ -64,7 +64,7 @@ export async function copyRecurring(fd: FormData) {
       .gte("occurred_on", from)
       .lte("occurred_on", to),
   ) as { kind: string; amount: number; occurred_on: string; category: string | null; description: string | null; method: string | null }[];
-  if (rows.length === 0) throw new Error("Não há lançamentos recorrentes no mês anterior.");
+  if (rows.length === 0) throw new Error("Não há lançamentos recorrentes para copiar do mês anterior. As contas fixas já se repetem sozinhas em Contas.");
   const [y, m] = target.split("-").map(Number);
   const lastDay = new Date(Date.UTC(y, m, 0)).getUTCDate();
   check(

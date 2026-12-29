@@ -38,5 +38,6 @@ export async function rpc(fn: string, args: Obj) {
   if (error.message === "assistant_invalid_key") throw new InvalidKeyError();
   // Erros que as funções do banco levantam de propósito ("assistant_…"): cada ferramenta traduz os seus.
   if (error.message.startsWith("assistant_")) throw new DbRuleError(error.message);
+  if (error.message.includes("fixed_bills_title_check")) throw new InputError("descricao de gasto fixo vai até 120 caracteres.");
   throw new Error(`${fn}: ${error.code} ${error.message}`);
 }
