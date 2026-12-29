@@ -20,8 +20,8 @@ export async function MuseSettings() {
   return (
     <>
       <p className="mb-3 max-w-[58ch] text-sm text-pretty text-muted">
-        Peça ao Muse para anotar, consultar, remarcar e concluir seus afazeres. Ele não vê suas finanças nem outras partes do
-        app, e não consegue apagar nada.
+        Peça ao Muse para cuidar dos seus afazeres e das suas finanças: lançar receitas e gastos, cadastrar gastos fixos e ver o
+        resumo do mês. Com a chave, ele vê os lançamentos dos quatro livros e pode excluí-los. Outras partes do app ficam de fora.
       </p>
       {row && (
         <p className="mb-3 text-sm">

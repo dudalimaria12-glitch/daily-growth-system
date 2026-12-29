@@ -35,7 +35,7 @@ export async function monthlySeries(ym: string, n: number, ledgers: Ledger[]) {
 }
 
 /** Receita do trabalho médico (base dos impostos) num conjunto de lançamentos. */
-export function workIncome(rows: Txn[], profile: FinanceProfile) {
+export function workIncome(rows: Pick<Txn, "kind" | "ledger" | "category" | "amount">[], profile: FinanceProfile) {
   const cats = new Set(profile.categoriasTrabalho.map((c) => c.toLowerCase()));
   return rows
     .filter((r) => r.kind === "receita" && r.ledger === "pessoal" && cats.has((r.category ?? "").toLowerCase()))

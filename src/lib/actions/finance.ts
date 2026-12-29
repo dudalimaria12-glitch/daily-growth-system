@@ -45,7 +45,7 @@ export async function deleteTransaction(fd: FormData) {
   refresh();
 }
 
-/** Copia os lançamentos recorrentes do mês anterior para o mês informado. */
+/** Copia os lançamentos recorrentes do mês anterior para o mês informado. Contas fixas ficam de fora: já se repetem na tela Contas. */
 export async function copyRecurring(fd: FormData) {
   const { supabase, user } = await getDb();
   const ledger = oneOf(fd, "ledger", keys(LEDGERS)) ?? "pessoal";
@@ -59,11 +59,12 @@ export async function copyRecurring(fd: FormData) {
       .select("kind, amount, occurred_on, category, description, method")
       .eq("ledger", ledger)
       .eq("is_recurring", true)
+      .is("bill_id", null)
       .is("deleted_at", null)
       .gte("occurred_on", from)
       .lte("occurred_on", to),
   ) as { kind: string; amount: number; occurred_on: string; category: string | null; description: string | null; method: string | null }[];
-  if (rows.length === 0) throw new Error("Não há lançamentos recorrentes no mês anterior.");
+  if (rows.length === 0) throw new Error("Não há lançamentos recorrentes para copiar do mês anterior. As contas fixas já se repetem sozinhas em Contas.");
   const [y, m] = target.split("-").map(Number);
   const lastDay = new Date(Date.UTC(y, m, 0)).getUTCDate();
   check(

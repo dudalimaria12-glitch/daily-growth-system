@@ -91,6 +91,7 @@ const BILL_STATE: Record<BillStatus["state"], { label: string; tone: Tone }> = {
   lancado: { label: "pendente", tone: "warn" },
   aberto: { label: "a pagar", tone: "warn" },
   pausado: { label: "pausado", tone: "muted" },
+  futuro: { label: "ainda não", tone: "muted" },
 };
 
 export default async function ContasPage({ searchParams }: PageProps<"/financas/contas">) {
@@ -101,7 +102,7 @@ export default async function ContasPage({ searchParams }: PageProps<"/financas/
   const months = lastMonths(prev, 3);
 
   const [billsRes, debtsRes, monthRes, pendingRes, history] = await Promise.all([
-    supabase.from("fixed_bills").select("id, title, amount, due_day, category, method, notes, active").eq("ledger", ledger).is("deleted_at", null).order("due_day").order("title"),
+    supabase.from("fixed_bills").select("id, title, amount, due_day, category, method, notes, active, starts_on").eq("ledger", ledger).is("deleted_at", null).order("due_day").order("title"),
     supabase
       .from("debts")
       .select("id, title, kind, creditor, original_amount, balance, installment_amount, installments_total, installments_paid, due_day, interest_rate, notes, settled_at")

@@ -4,7 +4,7 @@ import { check, getDb } from "@/lib/db";
 import { date, int, money, oneOf, required, str, uuid } from "@/lib/form";
 import { todayISO } from "@/lib/dates";
 import { keys, LEDGERS } from "@/lib/options";
-import { DEBT_KINDS } from "@/lib/finance/bills";
+import { DEBT_KINDS, dueDate } from "@/lib/finance/bills";
 import { nowISO, refresh } from "./shared";
 
 const ledgerOf = (fd: FormData) => oneOf(fd, "ledger", keys(LEDGERS)) ?? "pessoal";
@@ -97,11 +97,11 @@ export async function launchMonthBills(fd: FormData) {
   const bills = check(
     await supabase
       .from("fixed_bills")
-      .select("id, title, amount, due_day, category, method")
+      .select("id, title, amount, due_day, category, method, starts_on")
       .eq("ledger", ledger)
       .eq("active", true)
       .is("deleted_at", null),
-  ) as { id: string; title: string; amount: number; due_day: number; category: string | null; method: string | null }[];
+  ) as { id: string; title: string; amount: number; due_day: number; category: string | null; method: string | null; starts_on: string | null }[];
   const done = check(
     await supabase
       .from("transactions")
@@ -113,13 +113,13 @@ export async function launchMonthBills(fd: FormData) {
   ) as { bill_id: string }[];
   const have = new Set(done.map((d) => d.bill_id));
   const rows = bills
-    .filter((b) => !have.has(b.id))
+    .filter((b) => !have.has(b.id) && (!b.starts_on || dueDate(ym, b.due_day) >= b.starts_on))
     .map((b) => ({
       user_id: user.id,
       ledger,
       kind: "despesa",
       amount: Number(b.amount),
-      occurred_on: `${ym}-${String(Math.min(b.due_day, lastDay)).padStart(2, "0")}`,
+      occurred_on: dueDate(ym, b.due_day),
       category: b.category ?? "Contas fixas",
       description: b.title,
       method: b.method,

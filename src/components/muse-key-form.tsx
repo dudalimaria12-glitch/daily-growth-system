@@ -13,7 +13,7 @@ Tipo: servidor MCP remoto (streamable HTTP)
 URL: ${url}
 Autenticação: chave no cabeçalho Authorization: Bearer
 Peça a chave pelo campo seguro de credenciais, não aqui na conversa.
-Depois, liste meus afazeres de hoje para testar. Sempre que eu pedir para anotar, ver, mudar ou concluir algo que preciso fazer, use o Duda OS.`;
+Depois, liste meus afazeres de hoje para testar. Sempre que eu pedir para anotar, ver, mudar ou concluir algo que preciso fazer, ou lançar e consultar receitas e gastos, use o Duda OS.`;
 }
 
 export function MuseKeyForm({ url, active, includePrivate }: { url: string; active: boolean; includePrivate: boolean }) {

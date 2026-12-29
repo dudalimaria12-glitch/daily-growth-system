@@ -19,6 +19,8 @@ export type Bill = {
   method: string | null;
   notes: string | null;
   active: boolean;
+  /** Primeiro dia em que a conta vale; vazio = sempre valeu. */
+  starts_on: string | null;
 };
 
 export type Debt = {
@@ -49,7 +51,7 @@ export type LinkedTxn = {
   debt_id: string | null;
 };
 
-export type BillStatus = { state: "pago" | "lancado" | "aberto" | "pausado"; txn?: LinkedTxn; due: string };
+export type BillStatus = { state: "pago" | "lancado" | "aberto" | "pausado" | "futuro"; txn?: LinkedTxn; due: string };
 
 /** Data de vencimento num mês, respeitando meses curtos (dia 31 em fevereiro vira 28/29). */
 export function dueDate(ym: string, day: number) {
@@ -65,7 +67,8 @@ export function billStatus(bill: Bill, ym: string, monthTxns: LinkedTxn[]): Bill
   const paid = mine.find((t) => t.status === "pago");
   if (paid) return { state: "pago", txn: paid, due };
   if (mine[0]) return { state: "lancado", txn: mine[0], due };
-  return { state: bill.active ? "aberto" : "pausado", due };
+  if (!bill.active) return { state: "pausado", due };
+  return { state: bill.starts_on && due < bill.starts_on ? "futuro" : "aberto", due };
 }
 
 /** A parcela da dívida já foi paga neste mês? */

@@ -37,7 +37,12 @@ const num = (v: unknown, d: number, min = 0, max = 1e9) => {
 
 export async function getFinanceProfile(): Promise<FinanceProfile> {
   const user = await requireUser();
-  const raw = (user.metadata.finance_profile ?? {}) as Record<string, unknown>;
+  return parseFinanceProfile(user.metadata.finance_profile);
+}
+
+/** Confere o perfil salvo e completa o que falta com o padrão. */
+export function parseFinanceProfile(saved: unknown): FinanceProfile {
+  const raw = (saved ?? {}) as Record<string, unknown>;
   const d = DEFAULT_PROFILE;
   return {
     regime: typeof raw.regime === "string" && raw.regime in REGIMES ? (raw.regime as RegimeId) : d.regime,
