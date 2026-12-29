@@ -45,7 +45,7 @@ export async function deleteTransaction(fd: FormData) {
   refresh();
 }
 
-/** Copia os lançamentos recorrentes do mês anterior para o mês informado. */
+/** Copia os lançamentos recorrentes do mês anterior para o mês informado. Contas fixas ficam de fora: já se repetem na tela Contas. */
 export async function copyRecurring(fd: FormData) {
   const { supabase, user } = await getDb();
   const ledger = oneOf(fd, "ledger", keys(LEDGERS)) ?? "pessoal";
@@ -59,6 +59,7 @@ export async function copyRecurring(fd: FormData) {
       .select("kind, amount, occurred_on, category, description, method")
       .eq("ledger", ledger)
       .eq("is_recurring", true)
+      .is("bill_id", null)
       .is("deleted_at", null)
       .gte("occurred_on", from)
       .lte("occurred_on", to),
