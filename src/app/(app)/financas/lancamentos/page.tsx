@@ -194,10 +194,10 @@ export default async function LancamentosPage({ searchParams }: PageProps<"/fina
 
           <Disclosure reveal summary="Fixos e recorrentes">
             <p className="mb-3 text-sm text-muted">
-              Copia para {label} os lançamentos marcados como fixos em {prevInfo.label}, como pendentes, para você confirmar quando pagar. Para
-              organizar contas fixas com dia de vencimento, pendências e dívidas, use{" "}
-              <a href={`/financas/contas?livro=${ledger}&mes=${ym}`} className={linkCls}>
-                Contas e dívidas
+              Copia para {label} os lançamentos marcados como fixos em {prevInfo.label}, como pendentes, para você confirmar quando pagar. O que
+              tem dia certo para vencer fica melhor em{" "}
+              <a href={`/financas/fixos?livro=${ledger}&mes=${ym}`} className={linkCls}>
+                Gastos fixos
               </a>
               .
             </p>
