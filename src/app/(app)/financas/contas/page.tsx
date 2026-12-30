@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { AlertTriangle, CalendarClock, Check, ChevronDown, CreditCard, Landmark, Pause, Pencil, Play, Plus, Scale, Trash2, TrendingDown } from "lucide-react";
+import { AlertTriangle, CalendarClock, Check, ChevronDown, CreditCard, Landmark, Scale, Trash2, TrendingDown } from "lucide-react";
 import { FinanceHeader } from "@/components/finance-header";
+import { doneBtnCls, EditPanel, EditToggle, NewBlock, SheetFoot, SheetHead } from "@/components/sheet";
 import { SubmitButton } from "@/components/submit-button";
 import { Badge, btnCls, Callout, Card, Empty, Field, iconBtnCls, inputCls, Progress, Stat, Stats, type Tone } from "@/components/ui";
-import { deleteBill, deleteDebt, launchMonthBills, payBill, payDebt, reopenDebt, saveBill, saveDebt, toggleBillActive } from "@/lib/actions/bills";
+import { deleteDebt, payBill, payDebt, reopenDebt, saveDebt } from "@/lib/actions/bills";
 import { toggleTransactionStatus } from "@/lib/actions/finance";
 import { monthTransactions } from "@/lib/data/finance";
 import { monthInfo, shortDate } from "@/lib/dates";
@@ -18,80 +18,23 @@ import {
   debtProgress,
   dueItems,
   type Bill,
-  type BillStatus,
   type Debt,
   type DueItem,
   type LinkedTxn,
 } from "@/lib/finance/bills";
-import { CATEGORIES } from "@/lib/finance/categories";
 import { financeParams, lastMonths, shortMonth } from "@/lib/finance/view";
 import { formatMoney } from "@/lib/form";
-import { LEDGERS } from "@/lib/options";
 
 export const metadata: Metadata = { title: "Contas e dívidas · Finanças" };
 
-const METHODS = ["Pix", "Débito automático", "Boleto", "Cartão de crédito", "Cartão de débito", "Dinheiro", "Transferência"];
 const TXN_COLS = "id, kind, amount, occurred_on, description, category, status, bill_id, debt_id";
 
 const num = (v: unknown) => (v === null || v === undefined ? null : Number(v));
-
-/** Botão curto de "já resolvi" no fim de cada linha. */
-const doneBtnCls =
-  "inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1 rounded-lg bg-brand-soft px-2.5 text-sm font-semibold text-brand transition-colors hover:bg-brand hover:text-on-brand disabled:opacity-55";
-
-/** Cabeçalho de "planilha": só aparece quando as colunas cabem; no celular cada linha vira um cartão. */
-function SheetHead({ cols, children }: { cols: string; children: ReactNode }) {
-  return <div className={`hidden gap-3 border-b border-line pb-2 text-xs font-semibold text-muted @3xl:grid ${cols}`}>{children}</div>;
-}
-
-function SheetFoot({ cols, children }: { cols: string; children: ReactNode }) {
-  return <div className={`flex flex-wrap items-center justify-between gap-3 border-t border-field pt-3 text-sm font-bold @3xl:grid ${cols}`}>{children}</div>;
-}
-
-/** Lápis que abre o painel de edição embaixo da linha (a linha precisa de "group/row"). */
-function EditToggle({ title, label }: { title: string; label?: string }) {
-  return (
-    <details className="edit-toggle">
-      <summary
-        title={title}
-        aria-label={title}
-        className="flex min-h-[40px] min-w-[40px] cursor-pointer list-none items-center justify-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-fg in-open:bg-brand-soft in-open:text-brand"
-      >
-        <Pencil size={15} aria-hidden />
-        {label && <span className="@3xl:hidden">{label}</span>}
-      </summary>
-    </details>
-  );
-}
-
-function EditPanel({ children }: { children: ReactNode }) {
-  return <div className="col-span-full mt-1 mb-2 hidden rounded-xl bg-bg p-3 group-has-[.edit-toggle[open]]/row:block sm:p-4">{children}</div>;
-}
-
-function NewBlock({ label, open, children }: { label: string; open: boolean; children: ReactNode }) {
-  return (
-    <details className="group mt-4 border-t border-line pt-3" open={open}>
-      <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 text-sm font-semibold text-brand marker:hidden">
-        <Plus size={18} aria-hidden className="transition-transform group-open:rotate-45" />
-        {label}
-      </summary>
-      <div className="pt-3">{children}</div>
-    </details>
-  );
-}
 
 const SOURCE: Record<DueItem["source"], { label: string; tone: Tone }> = {
   fixo: { label: "Fixo", tone: "brand" },
   divida: { label: "Dívida", tone: "warn" },
   lancamento: { label: "Avulso", tone: "muted" },
-};
-
-const BILL_STATE: Record<BillStatus["state"], { label: string; tone: Tone }> = {
-  pago: { label: "pago", tone: "ok" },
-  lancado: { label: "pendente", tone: "warn" },
-  aberto: { label: "a pagar", tone: "warn" },
-  pausado: { label: "pausado", tone: "muted" },
-  futuro: { label: "ainda não", tone: "muted" },
 };
 
 export default async function ContasPage({ searchParams }: PageProps<"/financas/contas">) {
@@ -145,9 +88,7 @@ export default async function ContasPage({ searchParams }: PageProps<"/financas/
   const avgIncome = history.filter((t) => t.kind === "receita" && t.status === "pago").reduce((s, t) => s + t.amount, 0) / months.length;
   const committed = avgIncome > 0 ? ((fixedTotal + installmentsMonth) / avgIncome) * 100 : null;
   const priority = debts.filter((d) => (d.interest_rate ?? 0) > 0).sort((a, b) => (b.interest_rate ?? 0) - (a.interest_rate ?? 0))[0];
-  const cats = CATEGORIES[ledger].despesa;
 
-  const billCols = "@3xl:grid-cols-[2.25rem_minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_6.5rem_5.25rem_13rem]";
   const dueCols = "@3xl:grid-cols-[5.5rem_minmax(0,1.8fr)_5.5rem_7rem_6.5rem]";
   const debtCols = "@3xl:grid-cols-[minmax(0,1.4fr)_6.5rem_6.5rem_minmax(0,1.1fr)_3.25rem_15.5rem]";
 
@@ -164,7 +105,7 @@ export default async function ContasPage({ searchParams }: PageProps<"/financas/
       )}
 
       <Stats className="mb-5">
-        <Stat label="Gastos fixos" value={formatMoney(fixedTotal)} hint={activeBills.length ? `${fixedPaid} de ${activeBills.length} pagos em ${shortMonth(ym)}` : "nenhum cadastrado"} />
+        <Stat label="Gastos fixos" value={formatMoney(fixedTotal)} hint={activeBills.length ? `${fixedPaid} de ${activeBills.length} pagos em ${shortMonth(ym)}` : "cadastrar"} href={`/financas/fixos?${new URLSearchParams({ livro: ledger, mes: ym })}`} />
         <Stat
           label="A pagar no mês"
           value={formatMoney(toPay.reduce((s, i) => s + i.amount, 0))}
@@ -251,111 +192,6 @@ export default async function ContasPage({ searchParams }: PageProps<"/financas/
               </ul>
             </div>
           )}
-        </Card>
-
-        {/* ------------------------------ Gastos fixos ----------------------------- */}
-        <Card
-          eyebrow={`${LEDGERS[ledger]} · todo mês`}
-          title="Gastos fixos"
-          action={
-            activeBills.some((b) => statuses.get(b.id)?.state === "aberto") ? (
-              <form action={launchMonthBills}>
-                <input type="hidden" name="ledger" value={ledger} />
-                <input type="hidden" name="ym" value={ym} />
-                <SubmitButton pendingText="Lançando…" className="text-sm font-semibold text-brand underline-offset-4 hover:underline" title={`Lançar como pendentes as contas fixas de ${label}`}>
-                  Lançar todas em {shortMonth(ym)}
-                </SubmitButton>
-              </form>
-            ) : undefined
-          }
-        >
-          {bills.length === 0 ? (
-            <Empty>Cadastre aluguel, internet, plano de saúde, assinaturas… Elas aparecem todo mês sozinhas.</Empty>
-          ) : (
-            <>
-              <SheetHead cols={billCols}>
-                <span>Dia</span>
-                <span>Conta</span>
-                <span>Categoria</span>
-                <span>Meio</span>
-                <span className="text-right">Valor</span>
-                <span>Em {shortMonth(ym)}</span>
-                <span className="text-right">Ações</span>
-              </SheetHead>
-              <ul className="divide-y divide-line">
-                {bills.map((b) => {
-                  const st = statuses.get(b.id)!;
-                  return (
-                    <li
-                      key={b.id}
-                      className={`group/row grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 py-2 text-sm ${billCols} ${b.active ? "" : "text-muted"}`}
-                    >
-                      <span className="grid size-9 place-items-center rounded-lg bg-surface-2 font-semibold">{String(b.due_day).padStart(2, "0")}</span>
-                      <div className="min-w-0">
-                        <p className="truncate font-medium">{b.title}</p>
-                        <p className="truncate text-xs text-muted @3xl:hidden">{[b.category, b.method].filter(Boolean).join(" · ")}</p>
-                      </div>
-                      <span className="hidden truncate text-muted @3xl:block">{b.category ?? "—"}</span>
-                      <span className="hidden truncate text-muted @3xl:block">{b.method ?? "—"}</span>
-                      <span className="text-right font-semibold tabular-nums">{formatMoney(b.amount)}</span>
-                      <div className="col-span-full flex flex-wrap items-center justify-between gap-x-2 @3xl:contents">
-                        <span>
-                          <Badge tone={BILL_STATE[st.state].tone}>{BILL_STATE[st.state].label}</Badge>
-                        </span>
-                        <div className="ml-auto flex flex-wrap items-center justify-end">
-                          {st.state === "aberto" && (
-                            <form action={payBill} className="mr-1">
-                              <input type="hidden" name="id" value={b.id} />
-                              <input type="hidden" name="due_date" value={st.due} />
-                              <SubmitButton pendingText="…" title={`Marcar ${b.title} como pago`} className={doneBtnCls}>
-                                <Check size={14} aria-hidden /> Paguei
-                              </SubmitButton>
-                            </form>
-                          )}
-                          {st.state === "lancado" && st.txn && (
-                            <form action={toggleTransactionStatus} className="mr-1">
-                              <input type="hidden" name="id" value={st.txn.id} />
-                              <input type="hidden" name="status" value="pendente" />
-                              <SubmitButton pendingText="…" title={`Marcar ${b.title} como pago`} className={doneBtnCls}>
-                                <Check size={14} aria-hidden /> Paguei
-                              </SubmitButton>
-                            </form>
-                          )}
-                          <EditToggle title={`Editar ${b.title}`} />
-                          <form action={toggleBillActive}>
-                            <input type="hidden" name="id" value={b.id} />
-                            <input type="hidden" name="active" value={String(b.active)} />
-                            <SubmitButton pendingText="" title={b.active ? `Pausar ${b.title}` : `Reativar ${b.title}`} className={iconBtnCls}>
-                              {b.active ? <Pause size={15} aria-hidden /> : <Play size={15} aria-hidden />}
-                            </SubmitButton>
-                          </form>
-                          <form action={deleteBill}>
-                            <input type="hidden" name="id" value={b.id} />
-                            <SubmitButton pendingText="" title={`Apagar ${b.title}`} className={`${iconBtnCls} -mr-2.5`}>
-                              <Trash2 size={15} aria-hidden />
-                            </SubmitButton>
-                          </form>
-                        </div>
-                      </div>
-                      <EditPanel>
-                        <BillForm ledger={ledger} back={back} cats={cats} bill={b} />
-                      </EditPanel>
-                    </li>
-                  );
-                })}
-              </ul>
-              <SheetFoot cols={billCols}>
-                <span className="@3xl:col-span-4">
-                  Total por mês ({activeBills.length} {activeBills.length === 1 ? "ativa" : "ativas"})
-                </span>
-                <span className="text-right tabular-nums">{formatMoney(fixedTotal)}</span>
-                <span className="hidden @3xl:col-span-2 @3xl:block" />
-              </SheetFoot>
-            </>
-          )}
-          <NewBlock label="Nova conta fixa" open={bills.length === 0}>
-            <BillForm ledger={ledger} back={back} cats={cats} />
-          </NewBlock>
         </Card>
 
         {/* -------------------------------- Dívidas -------------------------------- */}
@@ -525,43 +361,6 @@ function DueRow({ item: i, today, cols }: { item: DueItem; today: string; cols: 
         )}
       </div>
     </li>
-  );
-}
-
-function BillForm({ ledger, back, cats, bill }: { ledger: string; back: string; cats: string[]; bill?: Bill }) {
-  const sfx = bill?.id ?? "new";
-  return (
-    <form action={saveBill} className="grid grid-cols-2 gap-3 lg:grid-cols-[minmax(0,1.6fr)_8rem_6rem_minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-end">
-      <input type="hidden" name="ledger" value={ledger} />
-      <input type="hidden" name="back" value={back} />
-      {bill && <input type="hidden" name="id" value={bill.id} />}
-      <Field label="Conta" className="col-span-2 lg:col-span-1">
-        <input name="title" required defaultValue={bill?.title} placeholder="Ex.: Aluguel, internet, academia" className={inputCls} />
-      </Field>
-      <Field label="Valor (R$)">
-        <input name="amount" required inputMode="decimal" defaultValue={bill ? String(bill.amount).replace(".", ",") : undefined} placeholder="0,00" className={inputCls} />
-      </Field>
-      <Field label="Vence dia">
-        <input name="due_day" type="number" min={1} max={31} required defaultValue={bill?.due_day ?? 10} className={inputCls} />
-      </Field>
-      <Field label="Categoria">
-        <input name="category" list={`bill-cats-${sfx}`} defaultValue={bill?.category ?? undefined} placeholder="Ex.: Moradia" className={inputCls} />
-        <datalist id={`bill-cats-${sfx}`}>
-          {cats.map((c) => (
-            <option key={c} value={c} />
-          ))}
-        </datalist>
-      </Field>
-      <Field label="Como paga">
-        <input name="method" list={`bill-methods-${sfx}`} defaultValue={bill?.method ?? undefined} placeholder="Pix, boleto…" className={inputCls} />
-        <datalist id={`bill-methods-${sfx}`}>
-          {METHODS.map((m) => (
-            <option key={m} value={m} />
-          ))}
-        </datalist>
-      </Field>
-      <SubmitButton className={`${btnCls} col-span-2 lg:col-span-1`}>{bill ? "Salvar" : "Adicionar"}</SubmitButton>
-    </form>
   );
 }
 
