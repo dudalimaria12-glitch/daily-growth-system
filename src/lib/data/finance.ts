@@ -12,13 +12,17 @@ export type Txn = {
   method: string | null;
   status: "pago" | "pendente";
   is_recurring: boolean;
+  /** Gasto fixo que gerou o lançamento. */
+  bill_id: string | null;
+  /** Dívida que este pagamento abateu. */
+  debt_id: string | null;
 };
 
 export async function monthTransactions(first: string, last: string, ledgers?: string[]) {
   const { supabase } = await getDb();
   let q = supabase
     .from("transactions")
-    .select("id, ledger, kind, amount, occurred_on, category, description, method, status, is_recurring")
+    .select("id, ledger, kind, amount, occurred_on, category, description, method, status, is_recurring, bill_id, debt_id")
     .is("deleted_at", null)
     .gte("occurred_on", first)
     .lte("occurred_on", last)
