@@ -3,9 +3,10 @@ import Link from "next/link";
 import { AlertTriangle, CalendarClock, ChevronRight, Landmark, PiggyBank, Plus, Sparkles, TrendingUp, type LucideIcon } from "lucide-react";
 import { MonthlyBars, RankBars, SplitBar } from "@/components/charts";
 import { FinanceHeader } from "@/components/finance-header";
-import { btnCls, Card, Empty, linkCls, Progress, Stat, Stats } from "@/components/ui";
+import { Badge, btnCls, Card, Empty, linkCls, Progress, Stat, Stats } from "@/components/ui";
 import { shortDate } from "@/lib/dates";
 import { getDb } from "@/lib/db";
+import { openBills, openInstallments } from "@/lib/finance/bills";
 import { getFinanceProfile } from "@/lib/finance/profile";
 import { REGIMES, pct } from "@/lib/finance/tax";
 import { estimateTax, financeParams, monthlySeries, shortMonth, summarize, workIncome } from "@/lib/finance/view";
@@ -26,18 +27,40 @@ const INK: Record<InsightTone, string> = {
 };
 
 export default async function FinancasPage({ searchParams }: PageProps<"/financas">) {
-  const { ledger, ym, info } = financeParams(await searchParams);
+  const { ledger, ym, today, info } = financeParams(await searchParams);
   const { label, prev, next } = info;
   const { supabase } = await getDb();
   const isPersonal = ledger === "pessoal";
 
-  const [{ months, byMonth }, budgets, profile] = await Promise.all([
+  const [{ months, byMonth }, budgets, profile, billsRes, debtsRes] = await Promise.all([
     monthlySeries(ym, 6, [ledger]),
     supabase.from("budgets").select("category, amount").eq("ledger", ledger).is("deleted_at", null),
     getFinanceProfile(),
+    supabase.from("fixed_bills").select("id, title, amount, due_day, category, active, starts_on, created_at").eq("ledger", ledger).eq("active", true).is("deleted_at", null),
+    supabase.from("debts").select("id, title, balance, installment_amount, installments_total, installments_paid, due_day").eq("ledger", ledger).is("settled_at", null).is("deleted_at", null),
   ]);
   const rows = byMonth.get(ym) ?? [];
   const s = summarize(rows);
+
+  // Todos os gastos do mês: o que foi lançado, mais os fixos e as parcelas que ainda faltam.
+  const fixedOpen = openBills(((billsRes.data ?? []) as Parameters<typeof openBills>[0]).map((b) => ({ ...b, amount: Number(b.amount) })), ym, rows);
+  const debtsOpen = openInstallments(
+    ((debtsRes.data ?? []) as Parameters<typeof openInstallments>[0]).map((d) => ({ ...d, balance: Number(d.balance), installment_amount: d.installment_amount === null ? null : Number(d.installment_amount) })),
+    ym,
+    today.slice(0, 7),
+    rows,
+  );
+  const spending = [
+    ...rows
+      .filter((r) => r.kind === "despesa")
+      .map((r) => ({ id: r.id, title: r.description ?? r.category ?? "Despesa", category: r.category, amount: r.amount, date: r.occurred_on, paid: r.status === "pago", fixed: r.is_recurring || !!r.bill_id })),
+    ...fixedOpen.map((b) => ({ id: b.id, title: b.title, category: b.category ?? "Contas fixas", amount: b.amount, date: b.due, paid: false, fixed: true })),
+    ...debtsOpen.map((d) => ({ id: d.id, title: d.title, category: "Dívidas e parcelas", amount: d.amount, date: d.due, paid: false, fixed: false })),
+  ].sort((a, b) => Number(a.paid) - Number(b.paid) || (a.paid ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)));
+  const add = (list: typeof spending) => list.reduce((t, x) => t + x.amount, 0);
+  const spent = add(spending);
+  const toPay = add(spending.filter((x) => !x.paid));
+  const fixedSpent = add(spending.filter((x) => x.fixed));
   const q = (path: string) => `${path}?${new URLSearchParams({ livro: ledger, mes: ym }).toString()}`;
 
   // Série mensal (pago + pendente para mostrar o mês inteiro).
@@ -47,7 +70,7 @@ export default async function FinancasPage({ searchParams }: PageProps<"/financa
       key: m,
       label: shortMonth(m),
       income: list.filter((r) => r.kind === "receita").reduce((t, r) => t + r.amount, 0),
-      expense: list.filter((r) => r.kind === "despesa").reduce((t, r) => t + r.amount, 0),
+      expense: m === ym ? spent : list.filter((r) => r.kind === "despesa").reduce((t, r) => t + r.amount, 0),
     };
   });
   const previous = series.slice(0, -1).filter((m) => m.income || m.expense);
@@ -56,7 +79,7 @@ export default async function FinancasPage({ searchParams }: PageProps<"/financa
 
   // Categorias x orçamento.
   const byCat = new Map<string, number>();
-  for (const r of rows) if (r.kind === "despesa") byCat.set(r.category ?? "Sem categoria", (byCat.get(r.category ?? "Sem categoria") ?? 0) + r.amount);
+  for (const x of spending) byCat.set(x.category ?? "Sem categoria", (byCat.get(x.category ?? "Sem categoria") ?? 0) + x.amount);
   const budgetList = ((budgets.data ?? []) as { category: string; amount: number }[]).map((b) => ({ ...b, amount: Number(b.amount) }));
   const catItems = [...byCat.entries()]
     .sort((a, b) => b[1] - a[1])
@@ -75,7 +98,8 @@ export default async function FinancasPage({ searchParams }: PageProps<"/financa
   const reserveMonths = monthlyCost > 0 ? profile.reservaAtual / monthlyCost : 0;
   const reserveShare = reserveGoal > 0 ? profile.reservaAtual / reserveGoal : 0;
 
-  const pending = rows.filter((r) => r.status === "pendente").sort((a, b) => a.occurred_on.localeCompare(b.occurred_on));
+  const receivable = rows.filter((r) => r.kind === "receita" && r.status === "pendente").sort((a, b) => a.occurred_on.localeCompare(b.occurred_on));
+  const pendingCount = receivable.length + spending.filter((x) => !x.paid).length;
   const income = current.income;
   const leftover = income - current.expense - taxReserve;
   const savingsRate = income > 0 ? leftover / income : 0;
@@ -113,13 +137,13 @@ export default async function FinancasPage({ searchParams }: PageProps<"/financa
       title: "Gastos acima da média",
       text: `${formatMoney(current.expense)} neste mês contra ${formatMoney(avgExpense)} de média nos últimos meses.`,
     });
-  if (pending.length)
+  if (pendingCount)
     insights.push({
       tone: "warn",
       icon: CalendarClock,
-      title: `${pending.length} ${pending.length === 1 ? "lançamento pendente" : "lançamentos pendentes"}`,
-      text: `A receber ${formatMoney(s.pendingIn)} · a pagar ${formatMoney(s.pendingOut)}.`,
-      href: q("/financas/lancamentos"),
+      title: `${pendingCount} ${pendingCount === 1 ? "conta em aberto" : "contas em aberto"}`,
+      text: `A receber ${formatMoney(s.pendingIn)} · a pagar ${formatMoney(toPay)}.`,
+      href: q("/financas/contas"),
     });
   if (isPersonal && monthlyCost > 0 && reserveMonths < profile.reservaMeses)
     insights.push({
@@ -138,7 +162,7 @@ export default async function FinancasPage({ searchParams }: PageProps<"/financa
 
       <Stats className="mb-5">
         <Stat label="Receitas" value={formatMoney(s.income)} hint={s.pendingIn ? `${formatMoney(s.pendingIn)} a receber` : "no mês"} />
-        <Stat label="Despesas" value={formatMoney(s.expense)} hint={s.pendingOut ? `${formatMoney(s.pendingOut)} a pagar` : "no mês"} />
+        <Stat label="Gastos do mês" value={formatMoney(spent)} hint={toPay ? `${formatMoney(toPay)} ainda a pagar` : spent ? "tudo pago" : "nenhum gasto"} />
         {isPersonal ? (
           <Stat
             label="Impostos a separar"
@@ -162,7 +186,45 @@ export default async function FinancasPage({ searchParams }: PageProps<"/financa
       {/* No celular as colunas somem (contents) e a ordem prioriza o assistente. */}
       <div className="grid gap-4 xl:gap-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:items-start">
         <div className="contents xl:grid xl:gap-5">
-          <Card className="order-2 xl:order-none" eyebrow="Últimos 6 meses" title={`Receitas e despesas · ${LEDGERS[ledger]}`}>
+          <Card
+            className="order-2 xl:order-none"
+            title={`Gastos de ${label}`}
+            eyebrow={spending.length ? `${formatMoney(spent - toPay)} pagos, ${formatMoney(toPay)} a pagar` : undefined}
+            action={
+              <Link href={q("/financas/lancamentos")} className={`-my-2 inline-flex min-h-10 items-center text-sm ${linkCls}`}>
+                Lançar gasto
+              </Link>
+            }
+          >
+            {spending.length === 0 ? (
+              <Empty>Nenhum gasto neste mês. Os gastos fixos cadastrados aparecem aqui sozinhos.</Empty>
+            ) : (
+              <>
+                <dl className="mb-2 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+                  <div className="flex gap-1.5">
+                    <dt className="text-muted">Fixos</dt>
+                    <dd className="font-semibold tabular-nums">{formatMoney(fixedSpent)}</dd>
+                  </div>
+                  <div className="flex gap-1.5">
+                    <dt className="text-muted">Outros</dt>
+                    <dd className="font-semibold tabular-nums">{formatMoney(spent - fixedSpent)}</dd>
+                  </div>
+                </dl>
+                <SpendingList items={spending.slice(0, 8)} today={today} />
+                {spending.length > 8 && (
+                  <details className="group border-t border-line">
+                    <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-brand">
+                      <ChevronRight size={18} aria-hidden className="transition-transform group-open:rotate-90" />
+                      Mais {spending.length - 8} {spending.length === 9 ? "gasto" : "gastos"} ({formatMoney(add(spending.slice(8)))})
+                    </summary>
+                    <SpendingList items={spending.slice(8)} today={today} />
+                  </details>
+                )}
+              </>
+            )}
+          </Card>
+
+          <Card className="order-3 xl:order-none" eyebrow="Últimos 6 meses" title={`Receitas e despesas · ${LEDGERS[ledger]}`}>
             {series.some((m) => m.income || m.expense) ? (
               <MonthlyBars data={series} highlight={ym} />
             ) : (
@@ -171,7 +233,7 @@ export default async function FinancasPage({ searchParams }: PageProps<"/financa
           </Card>
 
           {income > 0 && (
-            <Card className="order-3 xl:order-none" title="Para onde foi a receita" eyebrow="Cada real que entrou neste mês">
+            <Card className="order-4 xl:order-none" title="Para onde foi a receita" eyebrow="Cada real que entrou neste mês">
               <SplitBar
                 total={Math.max(income, current.expense + taxReserve)}
                 parts={[
@@ -222,7 +284,7 @@ export default async function FinancasPage({ searchParams }: PageProps<"/financa
           </Card>
 
           {isPersonal && (
-            <Card className="order-4 xl:order-none" title="Reserva de emergência" eyebrow={`Meta: ${profile.reservaMeses} meses de custo de vida`}>
+            <Card className="order-6 xl:order-none" title="Reserva de emergência" eyebrow={`Meta: ${profile.reservaMeses} meses de custo de vida`}>
               <p className="font-display text-4xl leading-none font-extrabold tracking-tight">{reserveGoal > 0 ? pct(Math.min(1, reserveShare), 0) : "—"}</p>
               <div className="mt-3">
                 <Progress value={reserveShare * 100} tone={reserveShare >= 1 ? "ok" : "brand"} label={false} />
@@ -247,21 +309,18 @@ export default async function FinancasPage({ searchParams }: PageProps<"/financa
             </Card>
           )}
 
-          <Card className="order-6 xl:order-none" title="A pagar e a receber">
-            {pending.length === 0 ? (
-              <Empty>Nada pendente neste mês.</Empty>
+          <Card className="order-7 xl:order-none" title="A receber">
+            {receivable.length === 0 ? (
+              <Empty>Nada a receber neste mês.</Empty>
             ) : (
               <ul className="-my-1 divide-y divide-line text-sm">
-                {pending.slice(0, 8).map((r) => (
+                {receivable.slice(0, 8).map((r) => (
                   <li key={r.id} className="flex items-center justify-between gap-3 py-2">
                     <span className="min-w-0">
                       <span className="block truncate">{r.description ?? r.category ?? "Lançamento"}</span>
                       <span className="text-xs text-muted">{shortDate(r.occurred_on)}</span>
                     </span>
-                    <span className={`shrink-0 font-semibold tabular-nums ${r.kind === "receita" ? "text-income" : ""}`}>
-                      {r.kind === "receita" ? "+" : "−"}
-                      {formatMoney(r.amount)}
-                    </span>
+                    <span className="shrink-0 font-semibold text-income tabular-nums">+{formatMoney(r.amount)}</span>
                   </li>
                 ))}
               </ul>
@@ -270,6 +329,31 @@ export default async function FinancasPage({ searchParams }: PageProps<"/financa
         </div>
       </div>
     </>
+  );
+}
+
+type Spending = { id: string; title: string; category: string | null; amount: number; date: string; paid: boolean; fixed: boolean };
+
+/** Um gasto por linha: primeiro o que falta pagar, depois o que já foi pago. */
+function SpendingList({ items, today }: { items: Spending[]; today: string }) {
+  return (
+    <ul className="divide-y divide-line">
+      {items.map((x) => {
+        const late = !x.paid && x.date < today;
+        return (
+          <li key={x.id} className="flex items-center gap-3 py-2 text-sm">
+            <span className="min-w-0 flex-1">
+              <span className="block leading-snug font-medium break-words">{x.title}</span>
+              <span className="text-xs text-muted">{[shortDate(x.date), x.category, x.fixed ? "fixo" : null].filter(Boolean).join(" · ")}</span>
+            </span>
+            <span className="flex shrink-0 flex-col items-end gap-1 sm:flex-row-reverse sm:items-center sm:gap-3">
+              <span className="font-semibold tabular-nums sm:w-24 sm:text-right">{formatMoney(x.amount)}</span>
+              <Badge tone={x.paid ? "muted" : late ? "danger" : "warn"}>{x.paid ? "pago" : late ? "atrasado" : "a pagar"}</Badge>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

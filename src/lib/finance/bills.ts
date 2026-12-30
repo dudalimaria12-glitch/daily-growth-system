@@ -1,5 +1,7 @@
 /* Contas fixas, pendências e dívidas: regras puras (sem banco), usadas pela tela Contas. */
 
+import { dateOf } from "@/lib/dates";
+
 export const DEBT_KINDS = {
   cartao: "Cartão de crédito",
   emprestimo: "Empréstimo",
@@ -76,6 +78,39 @@ export function debtPaidThisMonth(debt: Debt, monthTxns: LinkedTxn[]) {
   return monthTxns.some((t) => t.debt_id === debt.id && t.status === "pago");
 }
 
+/**
+ * Gastos fixos que valem no mês e ainda não viraram lançamento: o que falta sair.
+ * Sem data de início, a conta vale a partir do mês em que foi cadastrada (a mesma
+ * regra do resumo do Muse), para não inventar gasto em meses antigos.
+ */
+export function openBills(
+  bills: (Pick<Bill, "id" | "title" | "amount" | "due_day" | "category" | "active" | "starts_on"> & { created_at: string })[],
+  ym: string,
+  monthTxns: { bill_id: string | null }[],
+) {
+  const launched = new Set(monthTxns.map((t) => t.bill_id));
+  return bills
+    .map((b) => ({ ...b, due: dueDate(ym, b.due_day) }))
+    .filter((b) => b.active && !launched.has(b.id) && (b.starts_on ? b.due >= b.starts_on : ym >= dateOf(b.created_at).slice(0, 7)));
+}
+
+/** Parcelas de dívidas que ainda saem no mês. Só do mês atual em diante: o passado é o que foi lançado. */
+export function openInstallments(
+  debts: Pick<Debt, "id" | "title" | "balance" | "installment_amount" | "installments_total" | "installments_paid" | "due_day">[],
+  ym: string,
+  thisYm: string,
+  monthTxns: { debt_id: string | null }[],
+) {
+  if (ym < thisYm) return [];
+  const launched = new Set(monthTxns.map((t) => t.debt_id));
+  return debts.flatMap((d) => {
+    if (!d.due_day || !d.installment_amount || launched.has(d.id)) return [];
+    const { endYm } = debtForecast(d, thisYm);
+    if (endYm && ym > endYm) return [];
+    return [{ id: d.id, title: d.title, amount: Math.min(d.installment_amount, d.balance || d.installment_amount), due: dueDate(ym, d.due_day) }];
+  });
+}
+
 export type DueItem = {
   key: string;
   source: "fixo" | "divida" | "lancamento";
@@ -146,7 +181,7 @@ export function dueItems({
 }
 
 /** Parcelas que faltam e mês previsto de quitação. */
-export function debtForecast(d: Debt, ym: string) {
+export function debtForecast(d: Pick<Debt, "balance" | "installment_amount" | "installments_total" | "installments_paid">, ym: string) {
   let left: number | null = null;
   if (d.installments_total) left = Math.max(0, d.installments_total - d.installments_paid);
   else if (d.installment_amount && d.balance > 0) left = Math.ceil(d.balance / d.installment_amount);
